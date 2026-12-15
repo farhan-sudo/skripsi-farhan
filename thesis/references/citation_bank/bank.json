@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "about": "Citation bank for Review Desk. Stores source quotations with page numbers and reviewed paraphrases.",
+  "page_prefix": "hlm.",
+  "sources": {}
+}

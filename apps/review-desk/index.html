@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Review Desk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <button class="ghost" id="outlineBtn" title="Outline">☰</button>
+    <div class="brand">Review Desk<small>skripsi</small></div>
+    <div class="tabs" role="tablist">
+      <button id="tabRead" class="on" role="tab">Read</button>
+      <button id="tabPages" role="tab">Pages</button>
+      <button id="tabCites" role="tab" title="Quotations, paraphrases and the reference library">Citations</button>
+    </div>
+    <select id="refSelect" title="Branch to review"></select>
+    <button class="ghost" id="refreshBtn" title="Reload text and marks from GitHub now (keeps your place)">↻ Refresh</button>
+    <span id="status"></span>
+    <span id="updated" class="updated" title="The page checks GitHub every 25 seconds while this tab is open"></span>
+    <span class="spacer"></span>
+    <button id="marksBtn" title="Review marks">Marks<span class="count" id="markCount">0</span></button>
+    <button class="ghost" id="settingsBtn" title="Settings">⚙︎</button>
+  </header>
+
+  <main>
+    <nav class="outline" id="outline"></nav>
+    <div id="viewport">
+      <div class="doc" id="doc"><p class="muted" style="text-align:center">Loading…</p></div>
+      <div id="pages" class="hidden"></div>
+      <div id="cites" class="hidden"></div>
+      <div id="selbar" class="hidden">
+        <button id="selMark">Mark</button>
+        <button id="selEdit">Edit</button>
+      </div>
+    </div>
+    <aside class="side" id="side"></aside>
+  </main>
+
+  <div id="editor" class="hidden">
+    <div class="bar">
+      <button id="edClose">← Back</button>
+      <span class="file" id="edFile"></span>
+      <span class="muted" id="edLines"></span>
+      <input id="edMessage" placeholder="Describe the change (becomes the commit and PR title)">
+      <button class="primary" id="edSave">Propose change</button>
+    </div>
+    <div class="warn hidden" id="edWarn"></div>
+    <div class="split">
+      <div class="src"><textarea id="edText" spellcheck="true" lang="id"></textarea></div>
+      <div class="preview"><div class="doc" id="edPreview"></div></div>
+    </div>
+  </div>
+
+  <dialog id="uses" aria-labelledby="usesTitle">
+    <h2 id="usesTitle"></h2>
+    <p class="muted">Click a sentence to open it in the Read view.</p>
+    <div id="usesList"></div>
+    <div class="row"><button id="usesClose">Close</button></div>
+  </dialog>
+
+  <dialog id="pdfDlg" aria-labelledby="pdfTitle">
+    <div class="pdf-bar">
+      <h2 id="pdfTitle"></h2>
+      <span id="pdfOther"></span>
+      <button id="pdfPrev" title="Halaman sebelumnya">‹</button>
+      <span id="pdfPage" class="muted"></span>
+      <button id="pdfNext" title="Halaman berikutnya">›</button>
+      <a id="pdfOpen" target="_blank" rel="noopener">Buka di tab baru</a>
+      <button id="pdfClose">Tutup</button>
+    </div>
+    <blockquote id="pdfQuote" class="cite-quote"></blockquote>
+    <div id="pdfView" class="pdf-view"></div>
+  </dialog>
+
+  <dialog id="settings">
+    <h2>Connect to GitHub</h2>
+    <p class="muted">The Review Desk reads the thesis straight from your private repository and saves marks as issues and edits as pull requests. Your token stays in this browser only.</p>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>.</li>
+      <li>Repository access: <b>Only select repositories</b> → <code>skripsi-farhan</code>.</li>
+      <li>Permissions: <b>Contents</b>, <b>Issues</b> and <b>Pull requests</b> set to <i>Read and write</i>.</li>
+      <li>Generate, then paste it below.</li>
+    </ol>
+    <label for="setToken">Token</label>
+    <input id="setToken" type="password" autocomplete="off" placeholder="github_pat_…">
+    <label for="setRepo">Repository</label>
+    <input id="setRepo" placeholder="owner/name">
+    <label for="setBase">Main branch</label>
+    <input id="setBase" placeholder="main">
+    <fieldset>
+      <legend>Source PDFs (Supabase, optional)</legend>
+      <p class="muted">The reference books and articles live in a private Supabase Storage bucket. Sign in with your Supabase user; the PDF pop-up then gets short-lived links to them. Only the project URL, the anon (publishable) key and your session are kept in this browser, never the password. Without it, PDFs load from the local folders through <code>make review</code>.</p>
+      <label for="sbUrl">Project URL</label>
+      <input id="sbUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
+      <label for="sbAnon">Anon / publishable key</label>
+      <input id="sbAnon" type="password" autocomplete="off" placeholder="eyJ… or sb_publishable_…">
+      <label for="sbBucket">Bucket</label>
+      <input id="sbBucket" placeholder="thesis-references">
+      <label for="sbEmail">E-mail</label>
+      <input id="sbEmail" type="email" autocomplete="username">
+      <label for="sbPass">Password</label>
+      <input id="sbPass" type="password" autocomplete="current-password">
+      <p class="muted" id="sbStatus"></p>
+      <div class="row">
+        <button id="sbSignOut" class="ghost">Sign out</button>
+        <button id="sbSignIn">Sign in to Supabase</button>
+      </div>
+    </fieldset>
+    <p class="err" id="setErr"></p>
+    <div class="row">
+      <button id="setForget" class="ghost">Forget token</button>
+      <button id="setCancel">Cancel</button>
+      <button id="setSave" class="primary">Connect</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="hidden"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

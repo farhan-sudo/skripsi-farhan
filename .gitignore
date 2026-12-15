@@ -1,0 +1,52 @@
+# Private raw material and manuscript copies stay outside version control.
+thesis/source/*
+!thesis/source/SOURCE_MANIFEST.md
+!thesis/source/SHA256SUMS.json
+# Inputs the build scripts and cloud threads need (approved 2026-11-26).
+!thesis/source/audit/
+!thesis/source/model_drafts/
+!thesis/source/figma_versions/
+!thesis/source/app_screenshots/
+!thesis/source/car_versions/
+!thesis/source/repository/
+!thesis/source/researcher/
+!thesis/source/extracted/
+thesis/source/extracted/*
+!thesis/source/extracted/Abrar_*.xml
+!thesis/source/validation/
+thesis/source/validation/application_completed/
+thesis/source/validation/drafts/
+thesis/guidelines/*.pdf
+thesis/guidelines/*.docx
+thesis/manuscript/**/*.docx
+thesis/preview/
+thesis/methodology/data/
+thesis/references/*.ris
+thesis/references/*original*
+.DS_Store
+
+!thesis/source/DRIVE_SOURCE_INVENTORY.md
+thesis/references/*.json
+!thesis/references/*.csl.json
+!thesis/references/REFERENCES_REVIEWED.ris
+
+# Generated review documents embed private research assets.
+thesis/context/*.docx
+!thesis/context/ELIOS_MODEL_DRAFT_1_2_3.docx
+
+# Cloud editor uses its own private Sites source repository.
+/apps/elios-thesis-editor/
+
+# Secrets, dependencies and generated files.
+.env
+.env.*
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+build/
+
+# Source PDFs on the researcher's Mac: copyrighted, never committed (approved 2026-11-29, U26).
+/books/

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "WORKING_LOCK",
+  "sources": [
+    "Template skripsi Typst untuk Review Desk"
+  ],
+  "bibliography_source": "thesis/references/REFERENCES_REVIEWED.csl.json",
+  "bibliography": "../../build/references.bib",
+  "uncited_bibliography": {
+    "note": "Daftar pustaka hanya memuat sumber yang disitasi di naskah.",
+    "ids": []
+  },
+  "unnumbered": [
+    {"part": "Sampul", "file": "front/sampul.typ", "heading": null},
+    {"part": "Pengesahan Skripsi", "file": "front/persetujuan.typ", "heading": "LEMBAR PENGESAHAN SKRIPSI"}
+  ],
+  "front_matter": [
+    {"part": "Abstract", "file": "front/abstract.typ", "heading": "ABSTRACT"},
+    {"part": "Abstrak", "file": "front/abstrak.typ", "heading": "ABSTRAK"},
+    {"part": "Kata Pengantar", "file": "front/kata-pengantar.typ", "heading": "KATA PENGANTAR"},
+    {"part": "Keaslian", "file": "front/keaslian.typ", "heading": "SURAT PERNYATAAN KEASLIAN KARYA"},
+    {"part": "Persembahan", "file": "front/persembahan.typ", "heading": "HALAMAN PERSEMBAHAN"},
+    {"part": "Daftar Isi", "generated": "contents", "heading": "DAFTAR ISI"},
+    {"part": "Daftar Tabel", "generated": "tables", "heading": "DAFTAR TABEL"},
+    {"part": "Daftar Gambar", "generated": "figures", "heading": "DAFTAR GAMBAR"},
+    {"part": "Daftar Istilah", "file": "front/daftar-istilah.typ", "heading": "DAFTAR ISTILAH"},
+    {"part": "Daftar Lampiran", "generated": "appendices", "heading": "DAFTAR LAMPIRAN"}
+  ],
+  "chapters": [
+    {"number": "I", "heading": "PENDAHULUAN", "file": "chapters/bab-1.typ", "title_state": "DRAFT", "frozen_sha256": null},
+    {"number": "II", "heading": "KAJIAN TEORI", "file": "chapters/bab-2.typ", "title_state": "DRAFT", "frozen_sha256": null},
+    {"number": "III", "heading": "METODE PENELITIAN", "file": "chapters/bab-3.typ", "title_state": "DRAFT", "frozen_sha256": null},
+    {"number": "IV", "heading": "HASIL PENELITIAN DAN PEMBAHASAN", "file": "chapters/bab-4.typ", "title_state": "DRAFT", "frozen_sha256": null},
+    {"number": "V", "heading": "PENUTUP", "file": "chapters/bab-5.typ", "title_state": "DRAFT", "frozen_sha256": null}
+  ],
+  "back_matter": [
+    {"part": "Daftar Pustaka", "generated": "bibliography", "heading": "DAFTAR PUSTAKA"},
+    {"part": "Lampiran", "file": "back/lampiran.typ", "heading": "LAMPIRAN"},
+    {"part": "Riwayat Hidup", "file": "back/riwayat-hidup.typ", "heading": "DAFTAR RIWAYAT HIDUP"}
+  ]
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "contoh-referensi-2025",
+    "type": "article-journal",
+    "title": "Contoh Artikel Referensi untuk Uji Sitasi Review Desk",
+    "author": [
+      {
+        "family": "Pratama",
+        "given": "Adi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "Jurnal Contoh Akademik",
+    "volume": "1",
+    "issue": "1",
+    "page": "1-10",
+    "DOI": "10.0000/contoh.2025.001"
+  }
+]
