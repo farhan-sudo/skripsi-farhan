@@ -76,20 +76,28 @@
   </dialog>
 
   <dialog id="settings">
-    <h2>Connect to GitHub</h2>
-    <p class="muted">The Review Desk reads the thesis straight from your private repository and saves marks as issues and edits as pull requests. Your token stays in this browser only.</p>
-    <ol>
-      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>.</li>
-      <li>Repository access: <b>Only select repositories</b> → <code>skripsi-farhan</code>.</li>
-      <li>Permissions: <b>Contents</b>, <b>Issues</b> and <b>Pull requests</b> set to <i>Read and write</i>.</li>
-      <li>Generate, then paste it below.</li>
-    </ol>
-    <label for="setToken">Token</label>
-    <input id="setToken" type="password" autocomplete="off" placeholder="github_pat_…">
-    <label for="setRepo">Repository</label>
-    <input id="setRepo" placeholder="owner/name">
-    <label for="setBase">Main branch</label>
-    <input id="setBase" placeholder="main">
+    <h2>Pengaturan Penyimpanan</h2>
+    <label for="setMode">Mode penyimpanan</label>
+    <select id="setMode">
+      <option value="local">Lokal — Komputer ini (tanpa GitHub)</option>
+      <option value="github">GitHub — Repository online</option>
+    </select>
+    <p class="muted" id="localHint">Mode Lokal aktif: semua perubahan naskah, catatan (Marks), dan sitasi langsung tersimpan di folder komputer Anda tanpa perlu akun atau token GitHub.</p>
+    <div id="ghFields">
+      <p class="muted">Review Desk membaca naskah dari repository GitHub Anda, menyimpan Marks sebagai Issues dan edit sebagai Pull Request. Token hanya tersimpan di browser ini.</p>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>.</li>
+        <li>Repository access: <b>Only select repositories</b> → <code>skripsi-farhan</code>.</li>
+        <li>Permissions: <b>Contents</b>, <b>Issues</b> and <b>Pull requests</b> set to <i>Read and write</i>.</li>
+        <li>Generate, then paste it below.</li>
+      </ol>
+      <label for="setToken">Token</label>
+      <input id="setToken" type="password" autocomplete="off" placeholder="github_pat_…">
+      <label for="setRepo">Repository</label>
+      <input id="setRepo" placeholder="owner/name">
+      <label for="setBase">Main branch</label>
+      <input id="setBase" placeholder="main">
+    </div>
     <fieldset>
       <legend>Source PDFs (Supabase, optional)</legend>
       <p class="muted">The reference books and articles live in a private Supabase Storage bucket. Sign in with your Supabase user; the PDF pop-up then gets short-lived links to them. Only the project URL, the anon (publishable) key and your session are kept in this browser, never the password. Without it, PDFs load from the local folders through <code>make review</code>.</p>
@@ -113,7 +121,7 @@
     <div class="row">
       <button id="setForget" class="ghost">Forget token</button>
       <button id="setCancel">Cancel</button>
-      <button id="setSave" class="primary">Connect</button>
+      <button id="setSave" class="primary">Simpan &amp; Hubungkan</button>
     </div>
   </dialog>
 

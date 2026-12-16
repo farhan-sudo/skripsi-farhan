@@ -1,4 +1,5 @@
 import { GitHub, encodePath } from "./lib/github.js";
+import { LocalClient } from "./lib/local.js";
 import { renderThesis, renderFile, resolveRefs, escapeHtml } from "./lib/typst-html.js";
 import { MARK_KINDS, LABELS, kindLabel, buildIssue, parseIssue, locateMark, partLabel, sortMarks } from "./lib/marks.js";
 import { refUrl, findQuote, hasText } from "./lib/pdfquote.js";
@@ -11,7 +12,7 @@ const BUILD_BRANCH = "review-build";
 const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
 const PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
 const CFG_KEY = "reviewDesk.cfg";
-const DEFAULTS = { token: "", repo: "farhan-sudo/skripsi-farhan", base: "main" };
+const DEFAULTS = { mode: "local", token: "", repo: "farhan-sudo/skripsi-farhan", base: "main" };
 // Supabase (U44): project URL, anon/publishable key, bucket, e-mail and the session. Never the password.
 const SB_KEY = "reviewDesk.supabase";
 const LANG_NAMES = { ru: "Rusia", de: "Jerman", fr: "Prancis", ar: "Arab", zh: "Mandarin", ja: "Jepang" };
@@ -57,7 +58,16 @@ function decodeBase64Utf8(b64) {
 
 // ---------- settings / connection ----------
 
+function syncModeUi(mode) {
+  const isGh = mode === "github";
+  $("ghFields").classList.toggle("hidden", !isGh);
+  $("localHint").classList.toggle("hidden", isGh);
+  $("setForget").classList.toggle("hidden", !isGh);
+}
+
 function openSettings(message = "") {
+  $("setMode").value = S.cfg.mode || "local";
+  syncModeUi($("setMode").value);
   $("setToken").value = S.cfg.token;
   $("setRepo").value = S.cfg.repo;
   $("setBase").value = S.cfg.base;
@@ -70,6 +80,7 @@ function openSettings(message = "") {
   sbStatus();
   $("settings").showModal();
 }
+$("setMode").onchange = () => syncModeUi($("setMode").value);
 
 const saveSb = () => localStorage.setItem(SB_KEY, JSON.stringify(S.sb));
 function sbStatus(text) {
@@ -94,13 +105,35 @@ $("settingsBtn").onclick = () => openSettings();
 $("setCancel").onclick = () => $("settings").close();
 $("setForget").onclick = () => { S.cfg.token = ""; localStorage.setItem(CFG_KEY, JSON.stringify(S.cfg)); $("setToken").value = ""; toast("Token removed from this browser."); };
 $("setSave").onclick = async () => {
-  S.cfg = { token: $("setToken").value.trim(), repo: $("setRepo").value.trim() || DEFAULTS.repo, base: $("setBase").value.trim() || DEFAULTS.base };
+  S.cfg = {
+    mode: $("setMode").value || "local",
+    token: $("setToken").value.trim(),
+    repo: $("setRepo").value.trim() || DEFAULTS.repo,
+    base: $("setBase").value.trim() || DEFAULTS.base,
+  };
   localStorage.setItem(CFG_KEY, JSON.stringify(S.cfg));
   $("settings").close();
   await connect();
 };
 
 async function connect() {
+  if ((S.cfg.mode || "local") === "local") {
+    const local = new LocalClient();
+    try {
+      status("Memuat folder lokal…");
+      await local.repoInfo();
+      S.gh = local;
+      $("refSelect").classList.add("hidden");
+      await loadBranches("local");
+      restartPolling();
+      await loadRef("local");
+      return;
+    } catch {
+      // Not served by scripts/review_server.py (e.g. static host): fall back to GitHub mode.
+      S.cfg.mode = "github";
+    }
+  }
+  $("refSelect").classList.remove("hidden");
   if (!S.cfg.token) return openSettings();
   const [owner, repo] = S.cfg.repo.split("/");
   S.gh = new GitHub({ token: S.cfg.token, owner, repo });
@@ -112,6 +145,7 @@ async function connect() {
     return openSettings(e.status === 401 ? "GitHub rejected this token." : e.status === 404 ? "The token cannot see that repository." : e.message);
   }
   await loadBranches();
+  restartPolling();
   const wanted = new URLSearchParams(location.hash.slice(1)).get("ref") || S.cfg.base;
   await loadRef([...$("refSelect").options].some((o) => o.value === wanted) ? wanted : S.cfg.base);
 }
@@ -433,6 +467,12 @@ $("refreshBtn").onclick = async () => {
 // the reading position; a half-typed mark or an open editor is never touched.
 
 const POLL_MS = 25000;
+const LOCAL_POLL_MS = 3000;
+let pollTimer = null;
+function restartPolling() {
+  clearInterval(pollTimer);
+  pollTimer = setInterval(poll, S.gh?.isLocal ? LOCAL_POLL_MS : POLL_MS);
+}
 
 function markUpdated(text) {
   const el = $("updated");
@@ -540,7 +580,6 @@ async function poll() {
     polling = false;
   }
 }
-setInterval(poll, POLL_MS);
 document.addEventListener("visibilitychange", poll);
 
 function unwrap(node) {
@@ -660,7 +699,7 @@ function showMarks() {
         <div style="margin-top:6px">${escapeHtml((m.comment || "(no comment)").split(/\n\n\*\*(?:Question|Pertanyaan):\*\*/)[0])}</div>
         ${m.question ? `<div class="question"><b>Pertanyaan:</b> ${escapeHtml(m.question.text)}</div>` : ""}
         ${m.quote ? `<blockquote>${escapeHtml(m.quote.length > 220 ? m.quote.slice(0, 219) + "…" : m.quote)}</blockquote>` : ""}
-        <div class="meta">${escapeHtml(partName(m.file))} · line ${m.startLine}${m.endLine !== m.startLine ? `–${m.endLine}` : ""} · <a href="${m.url}" target="_blank" rel="noopener">#${m.number}</a>${m.blockId ? "" : " · <i>text not found on this branch</i>"}</div>
+        <div class="meta">${escapeHtml(partName(m.file))} · line ${m.startLine}${m.endLine !== m.startLine ? `–${m.endLine}` : ""} · ${m.url ? `<a href="${m.url}" target="_blank" rel="noopener">#${m.number}</a>` : `#${m.number}`}${m.blockId ? "" : " · <i>text not found on this branch</i>"}</div>
         <div class="actions">
           ${m.blockId ? '<button data-act="go">Go to</button>' : ""}
           <button data-act="edit">Edit text</button>
@@ -856,7 +895,7 @@ function showMarkForm(sel) {
       window.getSelection()?.removeAllRanges();
       applyMarks();
       showMarks();
-      toast(`Saved as <a href="${issue.html_url}" target="_blank" rel="noopener">issue #${issue.number}</a>.`);
+      toast(issue.html_url ? `Saved as <a href="${issue.html_url}" target="_blank" rel="noopener">issue #${issue.number}</a>.` : `Mark #${issue.number} tersimpan lokal.`);
     } catch (e) {
       $("mSave").disabled = false;
       $("mMsg").className = "err";
@@ -943,7 +982,8 @@ async function openEditor(file, line, mark = null) {
   if (S.ref.startsWith("review/")) warn.push(`You are on <b>${escapeHtml(S.ref)}</b>: saving adds a commit to this branch and its open pull request.`);
   $("edWarn").innerHTML = warn.join("<br>");
   $("edWarn").classList.toggle("hidden", !warn.length);
-  $("edSave").textContent = S.ref.startsWith("review/") ? "Save to branch" : "Propose change";
+  $("edMessage").classList.toggle("hidden", !!S.gh?.isLocal);
+  $("edSave").textContent = S.gh?.isLocal ? "Simpan" : S.ref.startsWith("review/") ? "Save to branch" : "Propose change";
   $("edText").value = text;
   $("editor").classList.remove("hidden");
   $("selbar").classList.add("hidden");
@@ -985,6 +1025,13 @@ function changedLines(a, b) {
 // Every write goes to a review/… branch: from the main branch a new branch and pull request
 // are made; on a review/… branch the commit is added to it. Then the page switches to that branch.
 async function commitFile({ path, text, sha, message, branchName, prBody }) {
+  if (S.gh?.isLocal) {
+    await S.gh.putFile({ path, text, message, branch: "local", sha });
+    S.gh.etags?.clear();
+    await loadRef("local");
+    toast(`Tersimpan langsung ke <code>${escapeHtml(path)}</code>.`, 5000);
+    return;
+  }
   let branch = S.ref;
   let pr = null;
   const fresh = !S.ref.startsWith("review/");
@@ -1003,7 +1050,7 @@ async function commitFile({ path, text, sha, message, branchName, prBody }) {
 }
 
 function writeError(e) {
-  toast(e.status === 409 ? "The file changed on GitHub since you opened it. Copy your text, reload, and try again." : e.status === 403 ? "The token needs Contents and Pull requests: Read and write." : escapeHtml(e.message), 9000);
+  toast(e.status === 409 ? (S.gh?.isLocal ? "File berubah di komputer sejak Anda membukanya. Salin teks Anda, refresh, lalu coba simpan lagi." : "The file changed on GitHub since you opened it. Copy your text, reload, and try again.") : e.status === 403 ? "The token needs Contents and Pull requests: Read and write." : escapeHtml(e.message), 9000);
 }
 
 $("edSave").onclick = async () => {
@@ -1054,6 +1101,21 @@ $("tabRead").onclick = () => setView("read");
 $("tabPages").onclick = () => setView("pages");
 $("tabCites").onclick = () => setView("cites");
 
+async function triggerLocalBuild() {
+  const btn = $("buildPdfBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "Meng-compile PDF…"; }
+  try {
+    await S.gh.buildPdf();
+    S.gh.etags?.clear();
+    S.pdfLoadedFor = null;
+    await loadPages();
+    toast("PDF berhasil di-compile secara lokal.");
+  } catch (e) {
+    toast(escapeHtml(e.message), 9000);
+    if (btn) { btn.disabled = false; btn.textContent = "Compile PDF"; }
+  }
+}
+
 async function loadPages() {
   if (S.pdfLoadedFor === S.commit) return;
   const box = $("pages");
@@ -1061,18 +1123,26 @@ async function loadPages() {
   let build;
   try { build = JSON.parse(await S.gh.fileText(`${S.ref}/build.json`, BUILD_BRANCH)); }
   catch {
-    box.innerHTML = `<p class="info">No compiled PDF for <b>${escapeHtml(S.ref)}</b> yet. The <i>Review build</i> GitHub Action makes one on every push to the main branch and to <code>review/…</code> branches; it can also be started by hand from the Actions tab.</p>`;
+    if (S.gh?.isLocal) {
+      box.innerHTML = `<p class="info">Belum ada PDF lokal. Klik tombol di bawah untuk meng-compile naskah Typst langsung di komputer Anda.<br><br><button id="buildPdfBtn" class="primary">Compile PDF Sekarang</button></p>`;
+      $("buildPdfBtn").onclick = triggerLocalBuild;
+    } else {
+      box.innerHTML = `<p class="info">No compiled PDF for <b>${escapeHtml(S.ref)}</b> yet. The <i>Review build</i> GitHub Action makes one on every push to the main branch and to <code>review/…</code> branches; it can also be started by hand from the Actions tab.</p>`;
+    }
     return;
   }
   const stale = build.sha !== S.commit;
   const verifyCls = build.verify === "PASSED" ? "okmsg" : "err";
-  const head = `<p class="info">Built by Typst ${escapeHtml(build.typst || "")} from ${short(build.sha)} on ${new Date(build.built_at).toLocaleString()}. <span class="${verifyCls}">make verify: ${escapeHtml(build.verify)}</span>${stale ? ` · <b>Older than ${short(S.commit)}</b>; a new build should appear in a few minutes.` : ""}${build.verify !== "PASSED" && build.verify_tail ? `<br><code style="white-space:pre-wrap">${escapeHtml(build.verify_tail)}</code>` : ""}</p>`;
+  const localBtn = S.gh?.isLocal ? ` <button id="buildPdfBtn" style="margin-left:8px">Compile Ulang PDF</button>` : "";
+  const head = `<p class="info">Built by Typst ${escapeHtml(build.typst || "")} from ${short(build.sha)} on ${new Date(build.built_at).toLocaleString()}. <span class="${verifyCls}">verify: ${escapeHtml(build.verify)}</span>${stale ? ` · <b>Naskah berubah sejak build terakhir</b>${S.gh?.isLocal ? "" : "; a new build should appear in a few minutes."}` : ""}${localBtn}${build.verify !== "PASSED" && build.verify_tail ? `<br><code style="white-space:pre-wrap">${escapeHtml(build.verify_tail)}</code>` : ""}</p>`;
   box.innerHTML = head + '<p class="info">Downloading pages…</p>';
+  if (S.gh?.isLocal && $("buildPdfBtn")) $("buildPdfBtn").onclick = triggerLocalBuild;
   try {
     const [pdfjs, data] = await Promise.all([import(PDFJS), S.gh.fileBytes(`${S.ref}/thesis.pdf`, BUILD_BRANCH)]);
     pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
     const pdf = await pdfjs.getDocument({ data }).promise;
     box.innerHTML = head;
+    if (S.gh?.isLocal && $("buildPdfBtn")) $("buildPdfBtn").onclick = triggerLocalBuild;
     const obs = new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) { obs.unobserve(en.target); drawPage(pdf, en.target); }
     }, { root: $("viewport"), rootMargin: "1200px" });
