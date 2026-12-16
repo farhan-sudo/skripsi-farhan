@@ -29,6 +29,12 @@ test("highlightTypst highlights Typst keywords, functions, strings, numbers, com
   assert.match(html, /class="tok-lbl">&lt;alezzi2022&gt;</);
 });
 
+test("highlightTypst does not highlight prose words before space-parenthesis like 'fotovoltaik (PV)'", () => {
+  const html = highlightTypst("Sel fotovoltaik (PV) memakai text(size: 10pt)[ok].");
+  assert.doesNotMatch(html, /class="tok-fn">fotovoltaik</);
+  assert.match(html, /class="tok-fn">text</);
+});
+
 test("highlightTypst handles multi-line block comments and preserves blank line height", () => {
   const html = highlightTypst("/* start\nend */\n\n#v(1fr)");
   assert.equal((html.match(/class="hl-ln"/g) || []).length, 4);

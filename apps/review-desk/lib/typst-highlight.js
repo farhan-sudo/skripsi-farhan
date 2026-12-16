@@ -11,7 +11,7 @@ const KEYWORDS = new Set([
 
 function highlightCodeSegment(seg) {
   // Single-pass tokenizer for Typst syntax tokens inside a line (outside block comments)
-  const re = /(\/\/.*$)|("(?:\\.|[^"\\])*")|(\$[^$\n]*\$)|(<[A-Za-z][\w:.-]*>)|(@[A-Za-z][\w:.-]*)|(\\[\\#$@<>*_\[\]])|(#[A-Za-z_][\w.-]*)|(\b(?:set|let|show|import|include|if|else|for|while|in|return|break|continue|none|auto|true|false)\b)|(\b[A-Za-z_][\w.-]*(?=\s*\())|(-?\b\d+(?:\.\d+)?(?:pt|cm|mm|em|fr|in|deg|rad|%)?\b)/g;
+  const re = /(\/\/.*$)|("(?:\\.|[^"\\])*")|(\$[^$\n]*\$)|(<[A-Za-z][\w:.-]*>)|(@[A-Za-z][\w:.-]*)|(\\[\\#$@<>*_\[\]])|(#[A-Za-z_][\w.-]*)|(\b(?:set|let|show|import|include|if|else|for|while|in|return|break|continue|none|auto|true|false)\b)|(\b[A-Za-z_][\w.-]*(?=\())|(-?\b\d+(?:\.\d+)?(?:pt|cm|mm|em|fr|in|deg|rad|%)?\b)/g;
   let out = "";
   let last = 0;
   let m;
