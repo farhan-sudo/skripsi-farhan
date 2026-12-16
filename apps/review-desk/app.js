@@ -8,6 +8,7 @@ import { BANK_PATH, MENDELEY_PATH, UNREVIEWED, REVIEWED_LABEL, insertSnippet, ci
 import { t, kindText } from "./lib/i18n.js";
 import { wrapSelection, prefixLines, insertAtCursor, buildTableTypst, buildFigureTypst, buildEquationTypst, MATH_SYMBOLS, MATH_TEMPLATES } from "./lib/editor-tools.js";
 import { sliceLines, spliceFileLines, insertAfterLine, classifyBlock, extractHeadingParts, typstInlineToVisualHtml, visualNodesToTypst } from "./lib/visual-editor.js";
+import { highlightTypst } from "./lib/typst-highlight.js";
 
 const LOCK_PATH = "thesis/typst/structure.lock.json";
 const CSL_PATH = "thesis/references/REFERENCES_REVIEWED.csl.json";
@@ -1154,17 +1155,26 @@ function syncPreviewToCursor() {
   $("edLines").textContent = `Line ${line}`;
 }
 
+function syncHighlight() {
+  const hl = $("edHighlight");
+  if (!hl) return;
+  hl.innerHTML = highlightTypst($("edText").value);
+  hl.scrollTop = $("edText").scrollTop;
+  hl.scrollLeft = $("edText").scrollLeft;
+}
+
 function scrollTextareaToLine(line) {
   const ta = $("edText");
   const lines = ta.value.split("\n");
   const offset = lines.slice(0, line - 1).reduce((n, l) => n + l.length + 1, 0);
   const mirror = document.createElement("div");
   const cs = getComputedStyle(ta);
-  Object.assign(mirror.style, { position: "absolute", visibility: "hidden", whiteSpace: "pre-wrap", overflowWrap: "anywhere", width: `${ta.clientWidth}px`, font: cs.font, padding: cs.padding, lineHeight: cs.lineHeight });
+  Object.assign(mirror.style, { position: "absolute", visibility: "hidden", whiteSpace: "pre-wrap", overflowWrap: "anywhere", width: `${ta.clientWidth}px`, font: cs.font, padding: cs.padding, lineHeight: cs.lineHeight, boxSizing: "border-box" });
   mirror.textContent = ta.value.slice(0, offset) || " ";
   document.body.appendChild(mirror);
   ta.scrollTop = Math.max(0, mirror.scrollHeight - 80);
   mirror.remove();
+  if ($("edHighlight")) $("edHighlight").scrollTop = ta.scrollTop;
   ta.focus({ preventScroll: true });
   ta.setSelectionRange(offset, offset);
 }
@@ -1190,6 +1200,7 @@ async function openEditor(file, line, mark = null) {
   $("edMessage").classList.toggle("hidden", !!S.gh?.isLocal);
   $("edSave").textContent = S.gh?.isLocal ? tr("saveLocal") : S.ref.startsWith("review/") ? tr("saveBranch") : tr("proposeChange");
   $("edText").value = text;
+  syncHighlight();
   $("editor").classList.remove("hidden");
   $("selbar").classList.add("hidden");
   renderPreview();
@@ -1199,7 +1210,13 @@ async function openEditor(file, line, mark = null) {
 }
 
 let previewTimer;
-$("edText").addEventListener("input", () => { clearTimeout(previewTimer); previewTimer = setTimeout(renderPreview, 250); });
+$("edText").addEventListener("input", () => { syncHighlight(); clearTimeout(previewTimer); previewTimer = setTimeout(renderPreview, 250); });
+$("edText").addEventListener("scroll", () => {
+  const hl = $("edHighlight");
+  if (!hl) return;
+  hl.scrollTop = $("edText").scrollTop;
+  hl.scrollLeft = $("edText").scrollLeft;
+});
 ["click", "keyup"].forEach((ev) => $("edText").addEventListener(ev, syncPreviewToCursor));
 
 function closeEditor() {
@@ -1848,6 +1865,7 @@ async function saveBank(change, message, details) {
 function applyEditResult(res) {
   const ta = $("edText");
   ta.value = res.text;
+  syncHighlight();
   ta.focus();
   ta.setSelectionRange(res.selStart, res.selEnd);
   renderPreview();
