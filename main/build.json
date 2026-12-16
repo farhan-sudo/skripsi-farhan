@@ -1,0 +1,8 @@
+{
+  "branch": "main",
+  "sha": "32b15ac6de06ab1db288c4ab190b471c771c9f17",
+  "verify": "PASSED",
+  "typst": "0.15.2",
+  "built_at": "2026-12-16T05:48:42.962313+00:00",
+  "verify_tail": ".venv/bin/python thesis/typst/verify.py selftest\n[PASS] bibliography: 87 records from thesis/references/REFERENCES_REVIEWED.csl.json -> build/references.bib\n-- fixture with one real citation and one cross-reference label (expect PASS)\n[PASS] citation keys: 1 cited, all present in bibliography (87 keys)\n[PASS] compile: build/selftest-ok.pdf (66700 bytes), 0 errors, 0 warnings\n[NOTE] font: Times New Roman not installed here; rendered with metric-compatible ['liberation serif']\n-- fixture citing a key absent from the bibliography (expect FAIL)\n[FAIL] citation keys: 1 not in bibliography: ['kunci-tidak-ada-2026']\nSELFTEST: PASSED\n.venv/bin/python thesis/typst/verify.py verify\nTypst 0.15.1\n[PASS] bibliography: 87 records from thesis/references/REFERENCES_REVIEWED.csl.json -> build/references.bib\n[PASS] lock files: 15 section files present\n[PASS] frozen chapters: 0 frozen, none modified\n[PASS] citation keys: 55 cited, all present in bibliography (87 keys)\n[PASS] compile: build/thesis.pdf (2839877 bytes), 0 errors, 0 warnings\n[NOTE] font: Times New Roman not installed here; rendered with metric-compatible ['liberation serif']\n[PASS] structure: 19 top-level sections match structure.lock.json (5 chapters)\nRESULT: PASSED\n"
+}
