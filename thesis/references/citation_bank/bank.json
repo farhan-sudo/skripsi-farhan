@@ -1,6 +1,2285 @@
 {
   "version": 1,
-  "about": "Citation bank for Review Desk. Stores source quotations with page numbers and reviewed paraphrases.",
+  "about": "Citation bank for Review Desk. Quotes and PDF page locators extracted directly from the reference PDFs in Skripsi/jurnal.",
   "page_prefix": "hlm.",
-  "sources": {}
+  "sources": {
+    "abdulrahim2024modeling": {
+      "label": "Abdul Rahim et al. (2024)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "abdulrahimetal20-p5-1",
+          "page": "5",
+          "quote": "(2021) ► Hybrid PV/T Bi-fluid Cooling System ► Uses both water and air cooling ► Water droplets cool and clean the PV front surface ► Forced air circulation cools the PV backside ► No closed-loop water system ► No controller for water flow ► Continuous fan motor power consumption Gomaa et al.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Sejumlah sistem pendingin PV, seperti pendinginan semprot berdenyut dan pendinginan lapisan air, juga tergolong sistem loop terbuka karena tidak memiliki umpan balik suhu untuk mengoptimalkan aliran air .",
+          "thesis_location": "BAB II (bab-2.typ baris 217)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Abdul Rahim dkk. (2024) - Modeling, experimental investigation and real-time control of active water cooling system for photovoltaic module.pdf",
+            "page": 5
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "abdulrahimetal20-p2-2",
+          "page": "2",
+          "quote": "The research demonstrates that the controller-based cooling approach is a sustainable option, delivering power output comparable to the free-flow method, yet significantly lowering water consumption.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pendekatan pendinginan berbasis pengendali ini menghasilkan daya keluaran yang sebanding dengan metode aliran bebas (free flow), tetapi dengan konsumsi air yang jauh lebih rendah .",
+          "thesis_location": "BAB II (bab-2.typ baris 228)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Abdul Rahim dkk. (2024) - Modeling, experimental investigation and real-time control of active water cooling system for photovoltaic module.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "abdulrahimetal20-p5-3",
+          "page": "5",
+          "quote": "Parameter estimation employs the RLS method, focusing on the convergence of ARX model parameters.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Ketiga parameter tersebut saling bergantung, sehingga mengubah salah satunya dapat memengaruhi perilaku parameter lainnya",
+          "thesis_location": "BAB II (bab-2.typ baris 240)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Abdul Rahim dkk. (2024) - Modeling, experimental investigation and real-time control of active water cooling system for photovoltaic module.pdf",
+            "page": 5
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "adejumo2019development": {
+      "label": "Adejumo & Azeez (2019)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "adejumoazeez2019-p2-1",
+          "page": "2",
+          "quote": "Azeez DOI: 10.4236/wjet.2019.74046 635 World Journal of Engineering and Technology simple and easy method is the use of pulse width modulation, PWM technique, which can be achieved by driving the DC motor with a number of “on” and “off” pulses and varying the duty cycle of the pulses while the frequency is kept constant [4].",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Semakin lama pulsa berada pada keadaan pada keadaan hidup, semakin besar tegangan rata-rata yang sampai ke terminal motor, semakin kuat fluks magnet pada kumparan jangkar, dan semakin cepat motor berputar .",
+          "thesis_location": "BAB II (bab-2.typ baris 247)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Adejumo & Azeez (2019) - Development of a Microcontroller Based DC Motor Speed Control System.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "alezzi2022photovoltaic": {
+      "label": "Al-Ezzi & Ansari (2022)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "alezziansari2022-p2-1",
+          "page": "2",
+          "quote": "The Working Principle of PV Cells A PV cell is the essential unit of a solar energy generation system in which sunlight is promptly converted to electrical energy.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Sel fotovoltaik (PV) atau sel surya merupakan unit dasar dari system pembangkit listrik tenaga surya yang berfungsi mengubah cahaya matahari secara langsung menjadi energi Listrik .",
+          "thesis_location": "BAB II (bab-2.typ baris 7)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Al-Ezzi & Ansari (2022) - Photovoltaic Solar Cells - A Review.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "alezziansari2022-p3-2",
+          "page": "3",
+          "quote": "Formation of the Depletion Region A solar cell in a basic term is a semiconductor diode that has been carefully designed to generate power from the sunlight.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Secara fisik, sel surya pada dasarnya adalah diode semikonduktor yang dirancang untuk menghasilkan daya dari Cahaya matahari, sehingga sel ini tergolong perangkat sambungan p-n (p-n junction) .",
+          "thesis_location": "BAB II (bab-2.typ baris 7)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Al-Ezzi & Ansari (2022) - Photovoltaic Solar Cells - A Review.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "alezziansari2022-p1-3",
+          "page": "1",
+          "quote": "Thin ﬁlm technology is an alternative technique that uses usually amorphous silicon (a-Si) or other semiconductor materials (i.e., cadmium telluride (CdTe), copper indium gallium selenide (CIGS), or gallium arsenide (GaAs)) in its structure.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada strukturnya, lapisan tipe-n dibuat lebih tipis daripada lapisan tipe -p dan diatasnya diberi lapisan antirefleksi .",
+          "thesis_location": "BAB II (bab-2.typ baris 9)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Al-Ezzi & Ansari (2022) - Photovoltaic Solar Cells - A Review.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "alezziansari2022-p3-4",
+          "page": "3",
+          "quote": "Thus, the electrons can pass through the circuit in a short time and generate current before they recombine with the holes.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Oleh karena itu, sel-sel tersebut dihubungkan secara seri untuk menaikkan tegangan dan secara parallel untuk menaikkan arus .",
+          "thesis_location": "BAB II (bab-2.typ baris 14)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Al-Ezzi & Ansari (2022) - Photovoltaic Solar Cells - A Review.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "alezziansari2022-p2-5",
+          "page": "2",
+          "quote": "Absorption of photons in a p-n junction electronic semiconductor to generate the charge carriers (electron-hole pairs).",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Ketiga, elektron melewati rangkaian luar, melakukan kerja, lalu bergabung Kembali dengan hole .",
+          "thesis_location": "BAB II (bab-2.typ baris 20)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Al-Ezzi & Ansari (2022) - Photovoltaic Solar Cells - A Review.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "alezziansari2022-p9-6",
+          "page": "9",
+          "quote": "The output power of solar cells is affected by many input factors, such as the shading effects, employed PV materials, temperature, the intensity of radiation received, parasitic resistances, weather conditions, solar cell design (e.g., p-i-n or double heterojunction), doping level, material properties and quality, etc.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Daya keluaran sel surya diperngaruhi oleh banyak factor masukan, seperti efek bayangan, material PV yang digunakan, suhu , intensitas radiasi yang diterima, resistansi parasitik, kondisi cuaca, desain sel surya (misalnya p-i-n atau heterojunction ganda), Tingkat doping, serta sifat dan kualitas material",
+          "thesis_location": "BAB II (bab-2.typ baris 47)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Al-Ezzi & Ansari (2022) - Photovoltaic Solar Cells - A Review.pdf",
+            "page": 9
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "bachri2026real": {
+      "label": "Bachri et al. (2026)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "bachrietal2026-p1-1",
+          "page": "1",
+          "quote": "This study developed a compact Internet of Things monitoring prototype using an ESP32 microcontroller, an INA219 sensor for voltage, current, and power, an LM35 sensor for battery temperature, and a light-dependent resistor for lamp-state detection.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Persamaan daya tersebut juga digunakan pada sistem pemantauan baterai surya berbasis ESP32 untuk menghitung daya dari hasil pengukuran tegangan dan arus",
+          "thesis_location": "BAB II (bab-2.typ baris 322)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Bachri dkk. (2026) - Real-Time Monitoring of Solar Battery and Lamp Conditions Using Internet of Things.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "bachrietal2026-p1-2",
+          "page": "1",
+          "quote": "The INA219 achieved average accuracies of 99.69% for voltage, 99.32% for current, and 99.49% for power, while the LM35 reached 97.08% accuracy.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada sistem pemantauan baterai surya, INA219 yang dihubungkan ke ESP32 melalui I2C untuk mengukur tegangan bus dan arus shunt menghasilkan akurasi rata-rata 99,69% untuk tegangan, 99,32% untuk arus, dan 99,49% untuk daya dibandingkan alat ukur acuan .",
+          "thesis_location": "BAB II (bab-2.typ baris 332)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Bachri dkk. (2026) - Real-Time Monitoring of Solar Battery and Lamp Conditions Using Internet of Things.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "bououd2024mitigating": {
+      "label": "Bououd et al. (2024)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "bououdetal2024-p2-1",
+          "page": "2",
+          "quote": "(2009) took the concept one step further by adding a pinch-off circuit that enables all of the current to flow directly into the extra Schottky diode thus eliminating any reverse recovery effect.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Sebaliknya, dioda Schottky hampir tidak memiliki rugi pemulihan balik dan umumnya memiliki tegangan ambang yang lebih rendah daripada dioda bawaan MOSFET, sehingga penambahannya dapat menurunkan rugi daya rangkaian pensaklaran",
+          "thesis_location": "BAB II (bab-2.typ baris 396)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Bououd dkk. (2024) - Mitigating reverse recovery power losses in MOSFET switching cell using extra Schottky diodes - Application to voltage source inverter.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "calderon2024implementation": {
+      "label": "Calderón & et al. (2024)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "caldernetal2024-p4-1",
+          "page": "4",
+          "quote": "In particular, the user must indicate the Internet Protocol (IP) address and the logical port of the IoT server as well as their credentials (username and password) to establish a connection over the network.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pengguna cukup membuka browser di komputer atau ponsel lalu masuk memakai alamat IP, port server, serta username dan password tanpa perlu memasang aplikasi tambahan .",
+          "thesis_location": "BAB II (bab-2.typ baris 426)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Calderón dkk. (2024) - Implementation and Experimental Application of Industrial IoT Architecture Using Automation and IoT Hardware-Software.pdf",
+            "page": 4
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "caldernetal2024-p6-2",
+          "page": "6",
+          "quote": "An IoT-based SCADA system for large-scale PV plants is described in [61], employing Prometheus for alerting tasks and Grafana for monitoring systems.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Grafana turut dilengkapi fitur peringatan (alert) ketika suatu nilai melewati batas tertentu, pengaturan hak akses pengguna, serta berbagai plugin gratis dari komunitas untuk tampilan tambahan seperti histogram dan heatmap .",
+          "thesis_location": "BAB II (bab-2.typ baris 432)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Calderón dkk. (2024) - Implementation and Experimental Application of Industrial IoT Architecture Using Automation and IoT Hardware-Software.pdf",
+            "page": 6
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "cenky2026from": {
+      "label": "Cenky et al. (2026)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "cenkyetal2026-p7-1",
+          "page": "7",
+          "quote": "Open-Meteo was queried for a broader irradiance suite than GHI alone—direct_radiation, diffuse_radiation, direct_normal_irradiance, and global_tilted_irradiance—although only GHI enters the analysis, so that every source passes through the identical decomposition.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Open-Meteo menyediakan kumpulan variabel iradiasi berupa shortwave_radiation, direct_radiation, diffuse_radiation, direct_normal_irradiance, dan global_tilted_irradiance",
+          "thesis_location": "BAB II (bab-2.typ baris 284)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Cenky dkk. (2026) - From Hourly Irradiance Discrepancy to Day-Ahead Photovoltaic Energy - Evaluating Free Weather APIs for Urban Energy Management.pdf",
+            "page": 7
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "cenkyetal2026-p8-2",
+          "page": "8",
+          "quote": "Open-Meteo blends several NWP models (ICON, ECMWF-IFS, GFS), while the CAMS Radiation Service builds all-sky irradiance on the McClear clear-sky model driven by CAMS/IFS aerosols [25–27]; the shared ECMWF lineage could in principle correlate Open-Meteo’s GHI errors with the reference and flatter its scores.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Open-Meteo mendistribusikan keluaran dari beberapa pusat model prediksi cuaca numerik seperti ICON, ECMWF-IFS, dan GFS, lalu memilih gabungannya secara otomatis sesuai wilayah dan rentang waktu prakiraan .",
+          "thesis_location": "BAB II (bab-2.typ baris 286)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Cenky dkk. (2026) - From Hourly Irradiance Discrepancy to Day-Ahead Photovoltaic Energy - Evaluating Free Weather APIs for Urban Energy Management.pdf",
+            "page": 8
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "cenkyetal2026-p15-3",
+          "page": "15",
+          "quote": "Source Own-Window RMSE Own-Window MBE Matched RMSE Matched 95% CI Matched Days (W·m−2) (W·m−2) (W·m−2) (W·m−2) Open-Meteo 84.0 −3.3 121 [111, 132] 62 Visual Crossing 128.7 −11.1 128 [117, 140] 62 https://doi.org/10.3390/urbansci10080445",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Sumber galat terbesar pada prakiraan iradiasi berasal dari tutupan awan; pada evaluasi periode musim semi hingga awal musim panas terhadap referensi satelit CAMS, prakiraan GHI per jam Open-Meteo mencatat RMSE sebesar 121 W/m² (turun menjadi 84,0 W/m² pada rentang data yang mencakup musim dingin), dengan MAE energi PV harian sebesar 10–11% atau sekitar 13% bila bulan musim dingin ikut dihitung .",
+          "thesis_location": "BAB II (bab-2.typ baris 286)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Cenky dkk. (2026) - From Hourly Irradiance Discrepancy to Day-Ahead Photovoltaic Energy - Evaluating Free Weather APIs for Urban Energy Management.pdf",
+            "page": 15
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "cenkyetal2026-p11-4",
+          "page": "11",
+          "quote": "Plane-of-array irradiance is obtained with the Perez anisotropic sky model [33–35] as the sum of beam, sky-diffuse, and ground-reflected components, GPOA = DNI cos θAOI + Gd,sky + ρ GHI 1 − cos β 2 , (9) with θAOI the angle of incidence, β = 12◦ the surface tilt, and ρ = 0.20 the albedo.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Untuk memperoleh GTI dari GHI, radiasi horizontal terlebih dahulu dipisahkan (separation atau decomposition) menjadi fraksi difus (diffuse horizontal irradiance/DHI) dan fraksi langsung (beam horizontal irradiance/BHI atau direct normal irradiance/DNI), kemudian diproyeksikan ke permukaan miring melalui model transposisi .",
+          "thesis_location": "BAB II (bab-2.typ baris 292)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Cenky dkk. (2026) - From Hourly Irradiance Discrepancy to Day-Ahead Photovoltaic Energy - Evaluating Free Weather APIs for Urban Energy Management.pdf",
+            "page": 11
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "cenkyetal2026-p4-5",
+          "page": "4",
+          "quote": "Transposition relies on anisotropic sky models such as Hay–Davies, Reindl, and Perez [32–34], whose accuracy on inclined surfaces has been empirically validated [35]; cell temperature can be represented by models such as Faiman’s [36]; and module or array behavior can be represented with models such as Sandia or PVWatts [37].",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Untuk memperhitungkan distribusi radiasi difus yang tidak seragam di kubah langit, sejumlah penelitian juga menerapkan model transposisi anisotropik seperti Hay & Davies dan Perez1990 yang melibatkan faktor transposisi difus terhadap sudut kemiringan bidang .",
+          "thesis_location": "BAB II (bab-2.typ baris 298)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Cenky dkk. (2026) - From Hourly Irradiance Discrepancy to Day-Ahead Photovoltaic Energy - Evaluating Free Weather APIs for Urban Energy Management.pdf",
+            "page": 4
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "dibartolomeo2025metal": {
+      "label": "Di Bartolomeo et al. (2025)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "dibartolomeoetal-p2-1",
+          "page": "2",
+          "quote": "As a standalone device, known for its fast switching speed and low forward voltage drop, the Schottky diode plays a crucial role in various electronic applications, including frequency mixers, power rectiﬁers, clamp diodes, logic gates and solar cells [2, 4].",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Dioda Schottky dikenal memiliki kecepatan pensaklaran yang tinggi dan tegangan jatuh maju yang rendah, sehingga banyak digunakan sebagai penyearah daya, dioda penjepit (clamp), gerbang logika, hingga sel surya",
+          "thesis_location": "BAB II (bab-2.typ baris 390)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Di Bartolomeo (2025) - Metal-semiconductor Schottky diode with Landauer's formalism.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "edaris2024review": {
+      "label": "Edaris et al. (2024)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "edarisetal2024-p3-1",
+          "page": "3",
+          "quote": "The control design techniques developed and proposed from the researchers in a PV cooling control system generally can be viewed from two control schemes of: Open-loop control and Closedloop control.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Rancangan kendali yang dikembangkan para peneliti untuk sistem pendingin PV pada dasarnya dapat dikelompokkan ke dalam dua skema, yaitu kendali loop terbuka dan kendali loop tertutup .",
+          "thesis_location": "BAB II (bab-2.typ baris 201)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Edaris dkk. (2024) - Review of Control Strategies for Improving the Photovoltaic Electrical Efficiency by Hybrid Active Cooling.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "edarisetal2024-p4-2",
+          "page": "4",
+          "quote": "The types of open loop control in PV/T cooling control are the water, air and heat pipe system.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada pendinginan PV/T, kendali loop terbuka diterapkan pada sistem aliran air, aliran udara, dan heat pipe .",
+          "thesis_location": "BAB II (bab-2.typ baris 211)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Edaris dkk. (2024) - Review of Control Strategies for Improving the Photovoltaic Electrical Efficiency by Hybrid Active Cooling.pdf",
+            "page": 4
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "edarisetal2024-p6-3",
+          "page": "6",
+          "quote": "The air flow implies the technology of active hybrid PV cooling system.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pendinginan aktif dengan air ini umumnya digerakkan oleh pompa sentrifugal yang menyedot air melalui pipa atau kolektor; pada salah satu penelitian yang ditinjau, laju aliran air bahkan dibuat konstan dan diatur secara manual melalui alat ukur aliran yang terpasang .",
+          "thesis_location": "BAB II (bab-2.typ baris 217)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Edaris dkk. (2024) - Review of Control Strategies for Improving the Photovoltaic Electrical Efficiency by Hybrid Active Cooling.pdf",
+            "page": 6
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "edarisetal2024-p4-4",
+          "page": "4",
+          "quote": "Control schemes for PV cooling control system 2.1 Open-loop Control The open-loop control had been widely used by numerous researchers and engineers, included for control of the PV temperature for the PV cooling system.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Sebagian besar peneliti pendinginan PV lebih memilih strategi loop terbuka, padahal strategi ini umumnya terpengaruh oleh gangguan luar seperti angin .",
+          "thesis_location": "BAB II (bab-2.typ baris 217)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Edaris dkk. (2024) - Review of Control Strategies for Improving the Photovoltaic Electrical Efficiency by Hybrid Active Cooling.pdf",
+            "page": 4
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "edarisetal2024-p11-5",
+          "page": "11",
+          "quote": "The PV cooling system [29] The classical control design of ON-OFF controllers using the micro-controller was then further investigated by Leow et al., [30].",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada sistem kendali pendingin PV, pengendali P, PI, dan ON-OFF tergolong kendali klasik yang rancangannya sederhana dan memberikan tanggapan yang efektif untuk sistem orde rendah yang stabil, sedangkan teknik kecerdasan buatan seperti logika fuzzy, jaringan saraf tiruan, dan metaheuristik umumnya dipakai untuk melengkapi pengendali PID",
+          "thesis_location": "BAB II (bab-2.typ baris 232)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Edaris dkk. (2024) - Review of Control Strategies for Improving the Photovoltaic Electrical Efficiency by Hybrid Active Cooling.pdf",
+            "page": 11
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "emery1999rating": {
+      "label": "Emery (1999)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "emery1999-p1-1",
+          "page": "1",
+          "quote": "The most serious compromise was to rate PV cells or modules at 25 C, even though modules typically operate at 40–70 C under clearsky conditions.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Kompromi paling serius dala kondisi acuan standar adalah pemberian rating sel atau modul PV pada suhu 25 °C, padahal modul umumnnya beroperasi pada suhu 40 – 70 °C dalam kondisi langit cerah .",
+          "thesis_location": "BAB II (bab-2.typ baris 55)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Emery (1999) - The rating of photovoltaic performance.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "erdogan2024experimental": {
+      "label": "Erdoğan et al. (2024)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "erdoanetal2024-p5-1",
+          "page": "5",
+          "quote": "The general properties of the circulation pump are scroll pump, 2 m discharge head and 75% efficiency.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "dengan mw adalah laju aliran massa air (kg/s), gadalah percepatan gravitasi (m/s²), H adalah ketinggian pengangkatan air oleh pompa (m), ηpump adalah efisiensi pompa, dan Δt adalah durasi operasi pompa .",
+          "thesis_location": "BAB II (bab-2.typ baris 187)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Erdogan dkk. (2024) - Experimental investigation of the efficiency of solar panel over which water film flows.pdf",
+            "page": 5
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "grzesik2020comparative": {
+      "label": "Grzesik & Mrozek (2020)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "grzesikmrozek202-p3-1",
+          "page": "3",
+          "quote": "3 Time-Series Databases Time series database (TSDB) is a database type designed and optimized to handle timestamped or time-series data, which is characterized by a low number of relationships between data and temporal ordering of records.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Time-series database (TSDB) adalah jenis database yang dirancang khusus untuk menyimpan data pengukuran yang berurutan menurut waktu (timestamp), dengan jumlah penulisan data yang tinggi dan jarang diubah lagi setelah tersimpan .",
+          "thesis_location": "BAB II (bab-2.typ baris 414)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Grzesik & Mrozek (2020) - Comparative Analysis of Time Series Databases in the Context of Edge Computing for Low Power Sensor Networks.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "grzesikmrozek202-p7-2",
+          "page": "7",
+          "quote": "Data model used for the performance experiments Value Type Temperature Float Pressure Float Humidity Float PM2.5 Float PM10 Float NO2 Float Sensor ID String Location String Time Timestamp (Integer) 4.1 Data Model Each data point sent by the sensor consists of air quality metrics in the form of NO2 and dust particle size metrics – PM2.5 and PM10.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Setiap data yang masuk ke InfluxDB terdiri atas timestamp, nilai pengukuran, dan label (tag) berbentuk pasangan kunci-nilai agar pencarian serta penyaringan data sensor berlangsung cepat",
+          "thesis_location": "BAB II (bab-2.typ baris 414)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Grzesik & Mrozek (2020) - Comparative Analysis of Time Series Databases in the Context of Edge Computing for Low Power Sensor Networks.pdf",
+            "page": 7
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "grzesikmrozek202-p12-3",
+          "page": "12",
+          "quote": "However, when features such as data retention policies, time bucketing, automatic aggregations are crucial for the developed solution, dedicated time-series databases such as TimescaleDB and InﬂuxDB become a better choice.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "InfluxDB juga menyediakan fungsi perhitungan rata-rata per rentang waktu (time bucketing), kueri otomatis berkala, dan aturan lama simpan data (retention policy)",
+          "thesis_location": "BAB II (bab-2.typ baris 416)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Grzesik & Mrozek (2020) - Comparative Analysis of Time Series Databases in the Context of Edge Computing for Low Power Sensor Networks.pdf",
+            "page": 12
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "he2024open": {
+      "label": "He et al. (2024)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "heetal2024-p4-1",
+          "page": "4",
+          "quote": "Using Java as middleware, the designed system provides communication and control functions between the central controller and the upper monitoring system.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Kinerja tersebut berpadu dengan tersedianya library komunikasi Wi-Fi, HTTP, dan MQTT untuk pembacaan sensor berkala dan kendali umpan balik .",
+          "thesis_location": "BAB II (bab-2.typ baris 410)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "He dkk. (2024) - An Open-Source Supervisory Control and Data Acquisition Architecture for Photovoltaic System Monitoring.pdf",
+            "page": 4
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "hercog2023design": {
+      "label": "Hercog et al. (2023)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "hercogetal2023-p5-1",
+          "page": "5",
+          "quote": "ESP32 has the following features: (1) a dual-core processor, (2) integrated Wi-Fi and Bluetooth connectivity, (3) a large number of general purpose input/output (GPIO) pins, and (4) low power consumption.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Sebagai platform pengembangan IoT yang bertenaga sekaligus berbiaya rendah, ESP32 memiliki empat ciri utama, yaitu prosesor dua inti (dual-core), konektivitas Wi-Fi dan Bluetooth terintegrasi, jumlah pin masukan/keluaran serbaguna (GPIO) yang banyak, dan konsumsi daya yang rendah",
+          "thesis_location": "BAB II (bab-2.typ baris 304)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Hercog dkk. (2023) - Design and Implementation of ESP32-Based IoT Devices.pdf",
+            "page": 5
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "hercogetal2023-p13-2",
+          "page": "13",
+          "quote": "In order to reduce power consumption, a low-power mode has been implemented on the ESP32 microcontroller.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Untuk menekan konsumsi daya, ESP32 juga menyediakan mode tidur (sleep mode) dan fitur manajemen daya sehingga sesuai untuk perangkat bertenaga baterai atau yang sumber energinya terbatas .",
+          "thesis_location": "BAB II (bab-2.typ baris 310)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Hercog dkk. (2023) - Design and Implementation of ESP32-Based IoT Devices.pdf",
+            "page": 13
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "hercogetal2023-p9-3",
+          "page": "9",
+          "quote": "The Arduino IDE provides a user-friendly interface and includes a (1) code editor, (2) library manager, (3) board manager, (4) serial monitor, and (5) compile and upload tools.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Di dalamnya sudah tersedia code editor, board manager untuk menambahkan papan seperti ESP32, library manager untuk memasang pustaka sensor, serta serial monitor untuk melihat keluaran data dan melacak kesalahan program .",
+          "thesis_location": "BAB II (bab-2.typ baris 402)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Hercog dkk. (2023) - Design and Implementation of ESP32-Based IoT Devices.pdf",
+            "page": 9
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "hercogetal2023-p9-4",
+          "page": "9",
+          "quote": "Arduino IDE and the ESP32 Libraries The Arduino IDE (integrated development environment) software application provides a platform for writing, compiling, and uploading code to Arduino-supported boards.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Dibandingkan IDE konvensional, VS Code berjalan lebih ringan di komputer dan memudahkan pengelolaan kode firmware yang tersusun secara modular .",
+          "thesis_location": "BAB II (bab-2.typ baris 404)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Hercog dkk. (2023) - Design and Implementation of ESP32-Based IoT Devices.pdf",
+            "page": 9
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "hercogetal2023-p5-5",
+          "page": "5",
+          "quote": "The most commonly used programming language is C++, and it can be programmed using the Arduino IDE or PlatformIO.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Baik Arduino IDE maupun PlatformIO memprogram ESP32 menggunakan bahasa C/C++ yang berjalan di atas FreeRTOS dan mendukung penuh seluruh periferal ESP32 lewat pustaka resmi Espressif .",
+          "thesis_location": "BAB II (bab-2.typ baris 410)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Hercog dkk. (2023) - Design and Implementation of ESP32-Based IoT Devices.pdf",
+            "page": 5
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "infineon2026irlz44n": {
+      "label": "? (2026)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "2026-p1-1",
+          "page": "1",
+          "quote": "0.022 ID 47A Features • Logic Level Gate Drive • Advanced Process Technology • Dynamic dv/dt Rating • 175°C Operating Temperature • Fast Switching • Fully Avalanche Rated • Lead-Free Description Fifth Generation HEXFET Power MOSFETs utilizes the advanced processing techniques to achieve extremely low onresistance per silicon area.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "IRLZ44N merupakan MOSFET daya kanal-N generasi kelima keluaran Infineon yang dirancang memiliki hambatan yang sangat rendah saat menyala, mampu berpindah keadaan dengan cepat, dan memiliki konstruksi yang kokoh, sehingga efisien dan andal untuk berbagai aplikasi",
+          "thesis_location": "BAB II (bab-2.typ baris 352)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_datasheet/IRLZ44N (Infineon) - Datasheet.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "2026-p2-2",
+          "page": "2",
+          "quote": "Units Conditions V(BR)DSS Drain-to-Source Breakdown Voltage 55 ––– ––– V VGS = 0V, ID = 250µA V(BR)DSS/TJ Breakdown Voltage Temp.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Tegangan ambangnya berada pada kisaran 1–2 V",
+          "thesis_location": "BAB II (bab-2.typ baris 363)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_datasheet/IRLZ44N (Infineon) - Datasheet.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "2026-p2-3",
+          "page": "2",
+          "quote": "10  LD Internal Drain Inductance ––– 4.5 ––– nH Between lead, 6mm (0.25in.) LS Internal Source Inductance ––– 7.5 ––– from package and center of die contact Ciss Input Capacitance ––– 1700 ––– VGS = 0V Coss Output Capacitance ––– 400 ––– pF VDS = 25V Crss Reverse Transfer Capacitance ––– 150 ––– ƒ = 1.0MHz, See Fig.5 Diode Characteristics Parameter Min.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Di dalamnya juga terdapat dioda bawaan (body diode) di antara drain dan source",
+          "thesis_location": "BAB II (bab-2.typ baris 365)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_datasheet/IRLZ44N (Infineon) - Datasheet.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "jin2026engineering": {
+      "label": "Jin et al. (2026)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "jinetal2026-p7-1",
+          "page": "7",
+          "quote": "In contrast to active cooling, passive methods rely on favorable heat transfer pathways and environmental driving forces rather than externally imposed control, and therefore typically deliver moderate but robust thermal regulation.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Berbeda dengan pendinginan aktif, emtode pasif mengandalkan jalu perpndahan panas yang menguntukan dan gaya penggerak dari lingkungan, bukan kendali yang diberikan dari luar .",
+          "thesis_location": "BAB II (bab-2.typ baris 67)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Jin dkk. (2026) - Engineering-oriented review of photovoltaic cooling technologies - From performance metrics to strategy selection.pdf",
+            "page": 7
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "jinetal2026-p6-2",
+          "page": "6",
+          "quote": "These results highlight the capability of liquid cooling not only to suppress PV temperature, but also to enable energy cascade utilization by recovering thermal energy for secondary applications.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Karena aliran udaranya bertahan denagn sendirinya akibat perbedaan suhu dan gravitasi, proses pendinginan berlangsung tanpa masukan energi tambahan .",
+          "thesis_location": "BAB II (bab-2.typ baris 69)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Jin dkk. (2026) - Engineering-oriented review of photovoltaic cooling technologies - From performance metrics to strategy selection.pdf",
+            "page": 6
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "jinetal2026-p8-3",
+          "page": "8",
+          "quote": "Latent heat and phase-change-based passive cooling Phase-change-based passive cooling strategies mitigate photovoltaic (PV) temperature rise by exploiting latent heat effects during material phase transitions or evaporation processes, thereby enabling substantial thermal buffering and heat dissipation without external energy input.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Heat pipe memindahkan panas melalui siklus penguapan-pengembungan internal tanpa daya tambahan, sedangkan pendinginan berbasis penguapan memanfaatkan kalor laten penguapan air yang tinggi untuk membuat panas dari modul PV secaa pasif tanpa masukan energi eksternal .",
+          "thesis_location": "BAB II (bab-2.typ baris 75)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Jin dkk. (2026) - Engineering-oriented review of photovoltaic cooling technologies - From performance metrics to strategy selection.pdf",
+            "page": 8
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "jinetal2026-p12-4",
+          "page": "12",
+          "quote": "Compared with active cooling, passive approaches typically deliver moderate but robust temperature regulation, characterized by zero parasitic power consumption, minimal operation and maintenance (O&M) requirements, and high long-term reliability.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Secara umum, pendinginan pasif memiliki konsumsi daya parasitik nol, kebutuhan operasi dan perawatan yang menimal, serta keandalan jangak Panjang yang tinggi, tetap efektivitasnya peka terhadap kondisi iklim, tata letak pemasangan, dan variasi beban termal terhadap waktu .",
+          "thesis_location": "BAB II (bab-2.typ baris 81)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Jin dkk. (2026) - Engineering-oriented review of photovoltaic cooling technologies - From performance metrics to strategy selection.pdf",
+            "page": 12
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "jinetal2026-p5-5",
+          "page": "5",
+          "quote": "However, the deployment of active cooling systems inevitably introduces additional engineering penalties, including auxiliary power consumption, increased system complexity, and higher operation and maintenance (O&M) requirements.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Namun, penerapa system pendingin aktif menimbulkan konsekuensi tambahan berupa konsumsi daya bantu, kompleksitas sistem yang meningkat, serta kebutuhan operasi dan perawatan (O&M) yang lebih tinggi .",
+          "thesis_location": "BAB II (bab-2.typ baris 85)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Jin dkk. (2026) - Engineering-oriented review of photovoltaic cooling technologies - From performance metrics to strategy selection.pdf",
+            "page": 5
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "jinetal2026-p5-6",
+          "page": "5",
+          "quote": "The cooling effectiveness is strongly influenced by airflow velocity, channel geometry, and module spacing, as these factors determine the extent of boundary layer disruption and convective heat transfer enhancement.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Efektivitas pendinginannya sangat dipengaruhi oleh kecepatan aliran udara, geometri saluran, dan jarak antarmodul",
+          "thesis_location": "BAB II (bab-2.typ baris 87)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Jin dkk. (2026) - Engineering-oriented review of photovoltaic cooling technologies - From performance metrics to strategy selection.pdf",
+            "page": 5
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "kharangate2015computational": {
+      "label": "Kharangate & et al. (2015)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "kharangateetal20-p8-1",
+          "page": "8",
+          "quote": "Eddy diffusivity and velocity proﬁles Analytical modeling of the ﬁlm’s ﬂuid ﬂow and heat transfer depends highly on the ability to accurately model turbulence structure across the ﬁlm.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Hal ini disebabkan oleh tiga factor, yaitu teredamnya eddy turbulen di antarmuka akibat tegangan permukaan, sulitnya menentukan karekteristik transisi aliran film, dan rumitnya pengaruh gelombang antarmuka terhadap eddy turbulen . turbulensi teredam sepenuhnya di antarmuka dan mencapat nilai maksimum diantara keduanya .",
+          "thesis_location": "BAB II (bab-2.typ baris 153)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Kharangate dkk. (2015) - Computational modeling of turbulent evaporating falling films.pdf",
+            "page": 8
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "kharangateetal20-p1-2",
+          "page": "1",
+          "quote": "Falling-ﬁlm heat transfer literature Free-falling liquid ﬁlms are found in a variety of industries, including chemical, pharmaceutical, and power generation.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Film jatuh bebas banyak dimanfaatkan di industri kimia, farmasi, dan pembangkit listrik karena mampu menghasilkan koefisien perpindahan panas yang tinggi dengan memanfaatkan gravitasi sebagai penggeark cairan .",
+          "thesis_location": "BAB II (bab-2.typ baris 161)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Kharangate dkk. (2015) - Computational modeling of turbulent evaporating falling films.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "korkua2026perfect": {
+      "label": "Korkua et al. (2026)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "korkuaetal2026-p3-1",
+          "page": "3",
+          "quote": "At every 10 s interval it enumerates 51 candidate pump flow rates, predicts the outlet temperature one fixed horizon ahead with a single forward-Euler step of the eight-layer plant model, selects the candidate minimising a quadratic tracking cost, and—crucially—is supplied with the actual future irradiance at the horizon.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pengendali umpan balik murni seperti PID baru bereaksi setelah gangguan iradiasi mengubah suhu terukur, sehingga timbul jeda tanggapan sebelum laju aliran pompa menyesuaikan kondisi baru .",
+          "thesis_location": "BAB II (bab-2.typ baris 274)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Korkua dkk. (2026) - Perfect-Foresight Flow-Rate Control of a Photovoltaic-Thermal Collector for Thermochemical Storage - An Exergy Upper Bound.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "korkuaetal2026-p8-2",
+          "page": "8",
+          "quote": "The second is a glazed, copper-tube photovoltaic–thermal prototype—a Jinko JKM355PP-72 module (JinkoSolar, Shanghai, China) fitted with a back-mounted copper absorber tube, foam rear insulation, and a glass cover over an air gap, regulated by a PIDcontrolled pump acting on the outlet water temperature—instrumented over four days in September 2024.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Penambahan informasi kondisi dan prakiraan cuaca ke dalam logika keputusan membantu pengendali menilai apakah penyalaan pompa layak secara energi sebelum gangguan cuaca memengaruhi suhu modul .",
+          "thesis_location": "BAB II (bab-2.typ baris 274)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Korkua dkk. (2026) - Perfect-Foresight Flow-Rate Control of a Photovoltaic-Thermal Collector for Thermochemical Storage - An Exergy Upper Bound.pdf",
+            "page": 8
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "kristi2025energy": {
+      "label": "Kristi et al. (2025)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "kristietal2025-p1-1",
+          "page": "1",
+          "quote": "This research discusses a comparative experimental study of three pump activation controls in cooling of PV module with the aim of evaluating specifically the PV output power, net energy gain, water flow rate, and module temperature reduction.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Kenaikan debit air memperbesar kapasitas pembuangan panas sehingga suhu sel PV turun dan daya keluaran kotornya naik, namun hubungan antara penurunan suhu modul dan laju aliran bersifat nonlinier sehingga melewati batas tertentu penambahan debit tidak lagi menurunkan suhu secara berarti .",
+          "thesis_location": "BAB II (bab-2.typ baris 189)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Kristi dkk. (2025) - Energy analysis of active photovoltaic cooling system using water flow.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "kristietal2025-p1-2",
+          "page": "1",
+          "quote": "Nevertheless, PWM control of cooling pump has resulted the percentage of net energy gain of 9.94%, greater than other controls, and with an average flow rate of 2.17 L/min, more efficient than the others.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pengaturan tegangan pompa secara bertahap menggunakan PWM juga meningkatkan energi bersih menjadi +36,83 Wh (+9,94%) dengan debit rata-rata 2,17 L/menit, lebih hemat air dan energi daripada mode kontinu maupun sakelar dua posisi .",
+          "thesis_location": "BAB II (bab-2.typ baris 195)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Kristi dkk. (2025) - Energy analysis of active photovoltaic cooling system using water flow.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "kurtz2000outdoor": {
+      "label": "Kurtz & et al. (2000)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "kurtzetal2000-p4-1",
+          "page": "4",
+          "quote": "Using data from the NREL National Solar Radiation Database (NSRDB) [10,11], the direct-normal irradiance, temperature, and wind speed were compiled for conditions in which the global irradiance was at or near ($25 W/m2) 1000 W/m2.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Kinerja modul PV bergantung pada kondisi lingkungan tempa modul tersebut beroperasi, terutama iradiasi dan suhu sel .",
+          "thesis_location": "BAB II (bab-2.typ baris 47)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Kurtz dkk. (2000) - Outdoor rating conditions for photovoltaic modules and systems.pdf",
+            "page": 4
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "lameirinhas2022photovoltaic": {
+      "label": "Marques Lameirinhas et al. (2022)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "marqueslameirinh-p1-1",
+          "page": "1",
+          "quote": "Historical Notes The photovoltaic effect was ﬁrst observed in 1839, by Alexandre Edmond Becquerel, a young French physicist.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Efek fotovoltaik pertama kali diamati pada tahun 1839 oleh Alexandre Edmond Bacquerel, seorang fisikawan muda asal prancis, Ketika melakukan eksperimen elektrokiia dengan elektroda perak dan platina yang disinari matahari .",
+          "thesis_location": "BAB II (bab-2.typ baris 18)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Lameirinhas dkk. (2022) - A Photovoltaic Technology Review - History, Fundamentals and Applications.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "marqueslameirinh-p2-2",
+          "page": "2",
+          "quote": "Despite this, only in 1954, Calvin Fuller, a chemist from Bell Labs, developed a process to dope silicon [1,2,5].",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada tahun 1954, Calvin Fuller mengembangkan proses doping silikon dan rekannya, Geral Pearso, membuat diode sambungan p-n dengan efisiensi sekitar 6%",
+          "thesis_location": "BAB II (bab-2.typ baris 18)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Lameirinhas dkk. (2022) - A Photovoltaic Technology Review - History, Fundamentals and Applications.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "marqueslameirinh-p5-3",
+          "page": "5",
+          "quote": "Third generation photovoltaic cells were built upon thin ﬁlm technology, but diverged from the previous, as it was no longer reliant on a standard p-n junction [12], in the sense that they were built with new and different materials such as organic compounds, hence the name.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pemisahan pembawa muatan tersebut terjadi karena adanya medan Listrik internal yang mengarah dari sisi n ke sisi p dan hanya terdapat pada daerah transisi yang tipis di sekitar sambungan .",
+          "thesis_location": "BAB II (bab-2.typ baris 20)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Lameirinhas dkk. (2022) - A Photovoltaic Technology Review - History, Fundamentals and Applications.pdf",
+            "page": 5
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "marqueslameirinh-p15-4",
+          "page": "15",
+          "quote": "In Figure 5, the characteristic curve (in blue) with the representation of the short-circuit current ISC and the open-circuit voltage VOC is observed, as well as the (DC) operating point Q deﬁned by a given voltage V and current I, that have to follow the Ohm’s law for the load resistance [65,70,74–76].",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Saat sel disinari, ars yang dibangkitkan Cahaya kurang lebih sama dengan Isc, dan daya Listrik dihasilkan ketika tegangan dan arus sama-sama bernilai positif .",
+          "thesis_location": "BAB II (bab-2.typ baris 22)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Lameirinhas dkk. (2022) - A Photovoltaic Technology Review - History, Fundamentals and Applications.pdf",
+            "page": 15
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "marqueslameirinh-p23-5",
+          "page": "23",
+          "quote": "On the case of 1M5P, it is also assumed a linear dependence between short-circuit current and irradiance, as described by Expression (25), as well as a logarithmic dependence on the open-circuit voltage, as presented on Expression (26) [65,70,74–76].",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Dalam pemodelan sel surya, arus hubung singkat diasumsikan memiliki hubunga linear dengan iradiasi, yaitu Isc(G) = (G/Gref) · Isc,ref, sedangkan tegangan rangkaian terbuka memiliki ketergantungan logaritmik terhadap iradiasi .",
+          "thesis_location": "BAB II (bab-2.typ baris 49)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Lameirinhas dkk. (2022) - A Photovoltaic Technology Review - History, Fundamentals and Applications.pdf",
+            "page": 23
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "marqueslameirinh-p13-6",
+          "page": "13",
+          "quote": "That voltage is observed even when the junction is not connected to any other electrical circuit (null current), being known as open circuit voltage VOC.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada rangkaian seri, tegangan yang dihasilkan merupakan jumlah tegang seluruh sel, tetapi arusnya mengikuti arus yang terkecil .",
+          "thesis_location": "BAB II (bab-2.typ baris 57)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Lameirinhas dkk. (2022) - A Photovoltaic Technology Review - History, Fundamentals and Applications.pdf",
+            "page": 13
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "lisboa2025design": {
+      "label": "Lisboa et al. (2025)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "lisboaetal2025-p10-1",
+          "page": "10",
+          "quote": "Power Module The electrical energy of the embedded system is generated from a 12 V photovoltaic module from the manufacturer Resun (Aarau, Switzerland) [32], similar to the one shown in Figure 6.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Dalam penerapannya, catu daya perlu diperhatikan; pada sistem tertanam yang memperoleh energi dari modul fotovoltaik 12 V, ESP32 beserta sensor dan baterai tidak dapat menerima tegangan tersebut secara langsung sehingga digunakan regulator tegangan LM317T untuk menyediakan 5 V bagi rangkaian elektronik .",
+          "thesis_location": "BAB II (bab-2.typ baris 312)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Lisboa dkk. (2025) - Design and Implementation of a Sustainable IoT Embedded System for Monitoring Temperature and Humidity in Photovoltaic Power Plants in the Amazon.pdf",
+            "page": 10
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "lubis2022implementasi": {
+      "label": "Lubis & Yanie (2022)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "lubisyanie2022-p3-1",
+          "page": "3",
+          "quote": "Misalkan suatu PWM memiliki resolusi 8 bit berarti PWM ini memiliki variasi perubahan nilai sebanyak 28 = 256 variasi mulai dari 0 – 255 perubahan nilai yang mewakili duty cycle 0 – 100% dari keluaran PWM tersebut.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada PWM digital, kehalusan perubahan ditentukan oleh resolusinya; resolusi 8 bit memberikan 28 = 256 variasi nilai, yaitu 0-255, yang mewakili duty cycle 0-100%",
+          "thesis_location": "BAB II (bab-2.typ baris 249)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Lubis & Yanie (2022) - Implementasi Pulse Width Modulation (PWM) Pada Penyaluran Limbah Cair Pupuk Kelapa Sawit Berbasis Arduino.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "lubisyanie2022-p6-2",
+          "page": "6",
+          "quote": "2.Duty cycle 35% V out = Duty Cycle x V in = 35% x 12 Volt = 4,2 Volt Tegangan output dihasilkan dari representasi nilai tiap duty cycle dengan tegangan total.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Sebagai contoh, dengan tegangan masukan 12 V, duty cycle 35% menghasilkan teganan keluaran 4,2 V dan duty cycle 75% menghasilkan 9 V .",
+          "thesis_location": "BAB II (bab-2.typ baris 259)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Lubis & Yanie (2022) - Implementasi Pulse Width Modulation (PWM) Pada Penyaluran Limbah Cair Pupuk Kelapa Sawit Berbasis Arduino.pdf",
+            "page": 6
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "mah2019investigating": {
+      "label": "Mah et al. (2019)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "mahetal2019-p1-1",
+          "page": "1",
+          "quote": "Besides, the cooling system with an optimal cooling water flow rate of 6 L/min can improve the power output by 32 W per 260-W-rated-PV-module (15% improvement) and with the net energy gain of 0.0178 kWh/hour/panel at 1150 W/m2 solar irradiance.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Konsumsi energi tambahan ini bersifat parasitik (parasitic energy consumption) yang memangkas sebagian peningkatan keluaran listrik dari penurunan suhu panel, sehingga evaluasi kinerja pendinginan aktif perlu meninjau daya dan efisiensi bersihnya, bukan hanya daya keluaran kotornya",
+          "thesis_location": "BAB II (bab-2.typ baris 169)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Mah dkk. (2019) - Investigating the Performance Improvement of a Photovoltaic System in a Tropical Climate using Water Cooling Method.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "mahetal2019-p3-2",
+          "page": "3",
+          "quote": "The temperature was higher at the middle and towards the top of the solar panel because the heat dissipation rate is low at the middle and hot air tends to flow upwards following the 10° tilted angle of the solar panel.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Kenaikan debit air memperbesar kapasitas pembuangan panas sehingga suhu sel PV turun dan daya keluaran kotornya naik, namun hubungan antara penurunan suhu modul dan laju aliran bersifat nonlinier sehingga melewati batas tertentu penambahan debit tidak lagi menurunkan suhu secara berarti .",
+          "thesis_location": "BAB II (bab-2.typ baris 189)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Mah dkk. (2019) - Investigating the Performance Improvement of a Photovoltaic System in a Tropical Climate using Water Cooling Method.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "mahetal2019-p5-3",
+          "page": "5",
+          "quote": "It is found that the optimal cooling water flow rate is 6 L/min which can improve the power generated by 32 W per 260-W-rated-PV-module at 1150 W/m2 solar irradiance.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada pengujian lapisan air permukaan depan untuk modul 260 W di iklim tropis pada iradiasi 1150 W/m², tambahan daya mencapai 32 W pada debit 6 L/menit dan hanya bertambah menjadi 32,4 W saat debit dinaikkan ke 20 L/menit, sehingga peningkatan debit lebih lanjut justru menjadi beban bagi sistem .",
+          "thesis_location": "BAB II (bab-2.typ baris 189)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Mah dkk. (2019) - Investigating the Performance Improvement of a Photovoltaic System in a Tropical Climate using Water Cooling Method.pdf",
+            "page": 5
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "mah2019performance": {
+      "label": "Mah et al. (2019)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "mahetal2019-p2-1",
+          "page": "2",
+          "quote": "D-WCPV has two advantages over C-WCPV as follows: 1) the energy consumption of the water pump operating at flow rate of 8 L/min has been reduced by 86.7% from 0.057 kWh/h to 0.0076 kWh/h and (2) the net energy gain (NEG) of the system at solar irradiation ranging from 806 Wh/m2 to 950 Wh/m2 has been increased by 80.2% from 5.5% to 10.0%.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pemutusan aliran secara diskret berbasis ambang suhu 45 °C pada debit 8 L/menit memangkas konsumsi energi pompa sebesar 86,7% dan menaikkan peningkatan energi bersih dari 5,5% menjadi 10,0% dibandingkan sistem aliran kontinu pada debit optimumnya (6 L/menit) .",
+          "thesis_location": "BAB II (bab-2.typ baris 195)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Mah dkk. (2019) - Performance Improvement Optimisation of a Photovoltaic System located at the Tropical Climate using Water-Film Cooling Method.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "mahdafiqia2026pengaturan": {
+      "label": "Mahdafiqia et al. (2026)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "mahdafiqiaetal20-p2-1",
+          "page": "2",
+          "quote": "Sensor ini menggunakan teknologi 1-Wire, yang memungkinkan komunikasi data dengan mikrokontroler atau sistem lainnya menggunakan satu jalur data (selain daya dan ground).",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "DS18B20 berkomunikasi dengan mikrokontroler melalui jalur 1-Wire, yaitu komunikasi yang hanya membutuhkan satu jalur data selain jalur daya dan ground .",
+          "thesis_location": "BAB II (bab-2.typ baris 338)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Mahdafiqia dkk. (2026) - Pengaturan Kecepatan Pompa Air pada Media Tanam Hidroponik Berbasis IoT.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "manowska2023mqtt": {
+      "label": "Manowska & et al. (2023)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "manowskaetal2023-p7-1",
+          "page": "7",
+          "quote": "Through a program written in the Node-Red environment (Figure 8), the measurements from the sensors are sent to the InfluxDB timer database.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "InfluxDB merupakan TSDB open-source yang ditulis menggunakan bahasa Go dan berjalan mandiri tanpa bergantung pada database lain, sehingga cukup dipasang sebagai satu program tunggal di berbagai sistem operasi .",
+          "thesis_location": "BAB II (bab-2.typ baris 414)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Manowska dkk. (2023) - The Use of the MQTT Protocol in Measurement, Monitoring and Control Systems as Part of the Implementation of Energy Management Systems.pdf",
+            "page": 7
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "manowskaetal2023-p3-2",
+          "page": "3",
+          "quote": "The central element of communication is the MQTT broker (acts as a server), which is responsible for sending all messages between senders and waiting recipients.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pengguna cukup membuka browser di komputer atau ponsel lalu masuk memakai alamat IP, port server, serta username dan password tanpa perlu memasang aplikasi tambahan .",
+          "thesis_location": "BAB II (bab-2.typ baris 426)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Manowska dkk. (2023) - The Use of the MQTT Protocol in Measurement, Monitoring and Control Systems as Part of the Implementation of Energy Management Systems.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "mascarenhas2013a": {
+      "label": "Mascarenhas & Mudawar (2013)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "mascarenhasmudaw-p1-1",
+          "page": "1",
+          "quote": "Interfacial dampening is complicated by the uncertainty in determining transitions between ﬁlm ﬂow regimes and especially by interfacial waves, evidenced by the characterizations of ﬁlm ﬂows into smooth-laminar for Ref < 30, wavy-laminar for 30 < Ref < 1800, and turbulent for Ref > 1800 [2].",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Berdasarkan pengelompokkan yang digunakan, film dikategorikan laminar halus pada Re < 30, laminar bergelombang pada 30 < Re < 1800, dan turbulen pada Re > 1800 .",
+          "thesis_location": "BAB II (bab-2.typ baris 147)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Mascarenhas & Mudawar (2013) - Investigation of eddy diffusivity and heat transfer coefficient for free-falling turbulent liquid films subjected to sensible heating.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "mascarenhasmudaw-p1-2",
+          "page": "1",
+          "quote": "Three primary reasons for this difﬁculty are: (1) Dampening of turbulent eddies at the ﬁlm interface due to surface tension, (2) Difﬁculty ascertaining the transitional characteristics of falling ﬁlm ﬂows, and (3) Complex inﬂuence of interfacial waves on turbulence eddies.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Hal ini disebabkan oleh tiga factor, yaitu teredamnya eddy turbulen di antarmuka akibat tegangan permukaan, sulitnya menentukan karekteristik transisi aliran film, dan rumitnya pengaruh gelombang antarmuka terhadap eddy turbulen . turbulensi teredam sepenuhnya di antarmuka dan mencapat nilai maksimum diantara keduanya .",
+          "thesis_location": "BAB II (bab-2.typ baris 153)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Mascarenhas & Mudawar (2013) - Investigation of eddy diffusivity and heat transfer coefficient for free-falling turbulent liquid films subjected to sensible heating.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "mascarenhasmudaw-p13-3",
+          "page": "13",
+          "quote": "The waves become more chaotic with increasing Reynolds number, while the ﬁlm’s substrate grows thicker.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Ketika bilangan reynolds semakin besar, gelombang menjadi semakin acak sementara lapisan dasar film semakin tebal .",
+          "thesis_location": "BAB II (bab-2.typ baris 159)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Mascarenhas & Mudawar (2013) - Investigation of eddy diffusivity and heat transfer coefficient for free-falling turbulent liquid films subjected to sensible heating.pdf",
+            "page": 13
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "mascarenhas2013b": {
+      "label": "Mascarenhas & Mudawar (2013)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "mascarenhasmudaw-p1-1",
+          "page": "1",
+          "quote": "Increasing the ﬁlm’s Reynolds number increases the mean thickness and wave amplitude, and decreases the wave period, but results in appreciable attenuation in the measured liquid temperature response to the large waves.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Gelombang antarmuak memperkuat proses perpindahan pada film karena memperluas bidang antamuka, menipiskan ketebalan rata-rata film, dan memperkuat turbulensi .",
+          "thesis_location": "BAB II (bab-2.typ baris 159)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Mascarenhas & Mudawar (2013) - Study of the influence of interfacial waves on heat transfer in turbulent falling films.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "mascarenhasmudaw-p1-2",
+          "page": "1",
+          "quote": "They provide impressive heat transfer performance by (i) minimizing conduction resistance across the ﬁlm (especially for thin, laminar ﬁlms), (ii) capitalizing upon turbulent eddies (especially for high liquid ﬂow rates), and (iii) taking advantage of the added mixing provided by interfacial waves.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Kinerja perpindahan panas yang baik tersebut diperoleh melalui tiga mekanisme, yaitu kecilnya hambatan konduksi pada film tipis, pemanfaatan eddy turbulen pada laju aliran cairan yang tinggi, serta pencampuran tambahan yang dihasilkan oleh gelombang antarmuka .",
+          "thesis_location": "BAB II (bab-2.typ baris 161)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Mascarenhas & Mudawar (2013) - Study of the influence of interfacial waves on heat transfer in turbulent falling films.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "mostafa2022scits": {
+      "label": "Mostafa & et al. (2022)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "mostafaetal2022-p5-1",
+          "page": "5",
+          "quote": "For our tests, we consider the following table schema for all databases where we store all measurements and data points in one table: (timestamp, sensor_id, value).",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Setiap data yang masuk ke InfluxDB terdiri atas timestamp, nilai pengukuran, dan label (tag) berbentuk pasangan kunci-nilai agar pencarian serta penyaringan data sensor berlangsung cepat",
+          "thesis_location": "BAB II (bab-2.typ baris 414)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Mostafa dkk. (2022) - SciTS - A Benchmark for Time-Series Databases in Scientific Experiments and Industrial Internet of Things.pdf",
+            "page": 5
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "mostafaetal2022-p7-2",
+          "page": "7",
+          "quote": "SciTS: A Benchmark for Time-Series Databases in Scientific Experiments and Industrial Internet of Things SSDBM 2022, July 6–8, 2022, Copenhagen, Denmark 1 2 4 8 12 18 24 36 48 Clients Number 0.2 0.4 0.6 0.8 1.0 1.2 Ingestion Rate ×106 ClickHouse InﬂuxDB PostgreSQL TimescaleDB Figure 3: Ingestion Rate (in records per second) as Function of the Number of Concurrent Clients CPU usage and userspace usage.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "InfluxDB juga menyediakan fungsi perhitungan rata-rata per rentang waktu (time bucketing), kueri otomatis berkala, dan aturan lama simpan data (retention policy)",
+          "thesis_location": "BAB II (bab-2.typ baris 416)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Mostafa dkk. (2022) - SciTS - A Benchmark for Time-Series Databases in Scientific Experiments and Industrial Internet of Things.pdf",
+            "page": 7
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "mudawar1993mass": {
+      "label": "Mudawar & Houpt (1993)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "mudawarhoupt1993-p1-1",
+          "page": "1",
+          "quote": "These viscous solutions yielded smooth laminar films at Reynolds numbers as high as 4997, contrary to commonly accepted criteria for transition between falling film regimes.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Dalam praktik rekayasa, film cairan jatuh umumnya dikelompokkan ke dalam beberapa rezim aliran hanya berdaarkan bilangan Reynolds film , yang dinyatakan sebagai berikut.",
+          "thesis_location": "BAB II (bab-2.typ baris 111)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Mudawar & Houpt (1993) - Mass and momentum transport in smooth falling liquid films laminarized at relatively high Reynolds numbers.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "mudawarhoupt1993-p2-2",
+          "page": "2",
+          "quote": "dimensionless film thickness parameter defined in equation (11) I mass flow rate per unit film width for a planar film 6 film thickness r1 dimensionless variable defined in equation (5) Ii dynamic viscosity I’ kinen~atic viscosity P liquid density Pg density of ambient gas * dimensionless variable defined in equation (6).",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Dengan Re adalah bilangan Reynolds film, Γ adalah laju aliran massa per satuan lebar film untuk film datar (kg/m·s), dan μ adalah viskositas dinamik cairan (kg/m·s) .",
+          "thesis_location": "BAB II (bab-2.typ baris 115)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Mudawar & Houpt (1993) - Mass and momentum transport in smooth falling liquid films laminarized at relatively high Reynolds numbers.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "mudawarhoupt1993-p12-3",
+          "page": "12",
+          "quote": "Roy, On laminar thin-film flow along a vertical wall, J.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Film laminar yang telah berkembang penuh tidak mengalam percepatan karena tegangan geser viskos menyeimbangkan gaya berat, dan penurunan solusi ini mengasumsikan aliran tunak serta kondisi tanpa slip (no slip) pada dinding .",
+          "thesis_location": "BAB II (bab-2.typ baris 139)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Mudawar & Houpt (1993) - Mass and momentum transport in smooth falling liquid films laminarized at relatively high Reynolds numbers.pdf",
+            "page": 12
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "nguyen2018labonachip": {
+      "label": "Nguyen & et al. (2018)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "nguyenetal2018-p6-1",
+          "page": "6",
+          "quote": "Here, an Arduino Nano connected to a Raspberry Pi computer is located at the heart of a 3D printed open-source platform for fluorescence microscopy and optogenetics, including heat control of the (A) (B) Figure 4.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Dukungan papan berbiaya rendah dengan bootloader bawaan, dokumentasi yang terbuka, dan banyaknya library komunitas membuat ekosistem Arduino banyak dipakai untuk merancang prototipe pengukuran dan kendali aktuator .",
+          "thesis_location": "BAB II (bab-2.typ baris 402)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Nguyen dkk. (2018) - From Lab on a Chip to Point of Care Devices - The Role of Open Source Microcontrollers.pdf",
+            "page": 6
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "nizetic2016water": {
+      "label": "Nižetić & et al. (2016)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "nietietal2016-p3-1",
+          "page": "3",
+          "quote": "Besides the convenient magnitude of speciﬁc heat rejection, water spray also acts as a self-cleaning element, which can solve one of the major practical problems in the case of PV technology utilization and that is related to dust accumulation on the front surface of a PV panel (depending from the circumstances, it can signiﬁcantly reduce the power output of a PV system).",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Selain mampu membuatn panas dalam jumlah yang memadai, semprotan air juga berfungsi sebagai elemen pembersih mandiri (self-cleaning) yang dapat mengatasi salah satu masalah utama dalam pemanfaatan teknologi PV, yaitu akumulasi debu pada permukaan depan panel .",
+          "thesis_location": "BAB II (bab-2.typ baris 95)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Nizetic dkk. (2016) - Water spray cooling technique applied on a photovoltaic panel - The performance response.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "novak2023energy": {
+      "label": "Novak et al. (2023)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "novaketal2023-p9-1",
+          "page": "9",
+          "quote": "As discussed in Section 7, the raw PV panel output power increase is 14%.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada instalasi skala kecil atau rumah tangga, biaya dan konsumsi energi operasi yang mengabaikan perubahan cuaca mendadak dapat melampaui tambahan daya yang dihasilkan panel",
+          "thesis_location": "BAB II (bab-2.typ baris 272)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Novak dkk. (2023) - Energy-efficient smart solar system cooling for real-time dynamic weather changes in mild-climate regions.pdf",
+            "page": 9
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "novaketal2023-p1-2",
+          "page": "1",
+          "quote": "Parameters such as the amount of cooling medium (rainwater), its temperature, flow control, panel temperature, and the current prediction of local weather conditions based on the rapid changes in barometric pressure are monitored and then used for intelligent automation.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Penambahan informasi kondisi dan prakiraan cuaca ke dalam logika keputusan membantu pengendali menilai apakah penyalaan pompa layak secara energi sebelum gangguan cuaca memengaruhi suhu modul .",
+          "thesis_location": "BAB II (bab-2.typ baris 274)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Novak dkk. (2023) - Energy-efficient smart solar system cooling for real-time dynamic weather changes in mild-climate regions.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "novak2026energy": {
+      "label": "Novak & Landkamer (2026)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "novaklandkamer20-p1-1",
+          "page": "1",
+          "quote": "Several studies have demonstrated that active water cooling is an effective method for reducing panel temperature and increasing electrical output, typically achieving power improvements in the range of 14–20% [3,4].",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pendekatan ambang statis mengabaikan hubungan dinamis antara iradiasi matahari, inersia termal panel, konsumsi daya pompa, dan perubahan cuaca yang berlangsung cepat, sehingga pompa berisiko tetap bekerja saat cuaca mendung atau menjelang hujan ketika pendinginan alami sudah berlangsung .",
+          "thesis_location": "BAB II (bab-2.typ baris 272)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Novak & Landkamer (2026) - Energy-aware IoT architecture for active cooling of photovoltaic panels under dynamic weather conditions.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "novaklandkamer20-p1-2",
+          "page": "1",
+          "quote": "When accounting for measured pump consumption (6 W), the resulting Energy ROI reached ROI𝐸 = 1.07 on representative days of high-irradiance, confirming a positive net energy balance under real operating conditions.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Lapisan kendali menggabungkan pembacaan suhu panel, kondisi air pendingin, dan estimasi tren cuaca jangka pendek untuk memutuskan penyalaan pompa, sehingga menghasilkan kenaikan energi harian sebesar 7,38% dengan rasio pengembalian energi bersih positif sebesar 1,07 pada hari beriradiasi tinggi .",
+          "thesis_location": "BAB II (bab-2.typ baris 276)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Novak & Landkamer (2026) - Energy-aware IoT architecture for active cooling of photovoltaic panels under dynamic weather conditions.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "onsemi20211n5817": {
+      "label": "? (2021)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "2021-p1-1",
+          "page": "1",
+          "quote": "11 1 Publication Order Number: 1N5817/D Axial Lead Rectifiers SCHOTTKY BARRIER RECTIFIERS 1.0 AMPERE 20, 30 and 40 VOLTS 1N5817, 1N5818, 1N5819 This series employs the Schottky Barrier principle in a large area metal−to−silicon power diode.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Secara fisik, 1N5819 dikemas dalam badan epoksi dengan dua kaki aksial, dan kaki katodanya ditandai dengan pita/garis pada badan dioda",
+          "thesis_location": "BAB II (bab-2.typ baris 392)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_datasheet/1N5817 (onsemi) - Datasheet.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "pastuszak2022photovoltaic": {
+      "label": "Pastuszak & Węgierek (2022)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "pastuszakwgierek-p6-1",
+          "page": "6",
+          "quote": "A picture showing (a) the Czochralski process for monocrystalline blocks and (b) the process of directional solidification for multicrystalline blocks [21].",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Generasi pertama sel pv didasarkan pad alapoisan silikon Kristal yang tebal, baik monokristalin maupun polikristalin, serta gallium arsnida (GaAs) satu sambungan, yang seluruhnya merupakan sel berbasis sambungan p-n .",
+          "thesis_location": "BAB II (bab-2.typ baris 29)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Pastuszak & Wegierek (2022) - Photovoltaic Cell Generations and Current Research Directions for Their Development.pdf",
+            "page": 6
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "pastuszakwgierek-p2-2",
+          "page": "2",
+          "quote": "Cell efﬁciency results are given for each semiconductor family: multi-junction cells; gallium arsenide single-junction cells; crystalline silicon cells; thin ﬁlm technologies; emerging photovoltaic technologies.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Balok silikonnya ditumbuhkan dari benih (seed) monokristalin berukuran kecil melalui proses Czochralski, kemudian dipotong menjadi wafer, dengan material dasar yang umumnnya berupa silikon tipe-p yang didoping boron .",
+          "thesis_location": "BAB II (bab-2.typ baris 35)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Pastuszak & Wegierek (2022) - Photovoltaic Cell Generations and Current Research Directions for Their Development.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "pastuszakwgierek-p2-3",
+          "page": "2",
+          "quote": "The efﬁciency combines multiple component characteristics of the system, such as short-circuit current, open-circuit voltage, and ﬁll factor, which in turn are dependent upon basic material features and manufacturing defects [4].",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Karena tidak ada orientasi Kristal acuan yang diterapkan dalam proses ini, material yang dihasilkan tersusun atas butiran (grain) dengan orientasi yang berbeda-beda .",
+          "thesis_location": "BAB II (bab-2.typ baris 37)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Pastuszak & Wegierek (2022) - Photovoltaic Cell Generations and Current Research Directions for Their Development.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "pastuszakwgierek-p4-4",
+          "page": "4",
+          "quote": "Second Generation: This generation includes the development of first-generation photovoltaic cell technology, as well as the development of thin film photovoltaic cell technology from “microcrystalline silicon (µc-Si) and amorphous silicon (a-Si), copper indium gallium selenide (CIGS) and cadmium telluride/cadmium sulfide (CdTe/CdS) photovoltaic cells”.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Sel surya lapis tipis merupakan generasi kedua sel PV yang dikembangkan sebagai alternatif berbiaya lebih rendah dari silikon Kristal dan memiliki sifat mekanis yang mendukung penggunaan fleksibel .",
+          "thesis_location": "BAB II (bab-2.typ baris 43)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Pastuszak & Wegierek (2022) - Photovoltaic Cell Generations and Current Research Directions for Their Development.pdf",
+            "page": 4
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "pastuszakwgierek-p13-5",
+          "page": "13",
+          "quote": "Amorphous silicon is usually deposited by plasma-enhanced vapor phase deposition (PECVD) at comparatively low substrate temperatures of 150–300 ◦C.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada sel lapis tipis berbasis a-Si, lapisan penyerap Cahaya hanya setebal sekitar 10 µm dan umumnya dideposisikan dengan metode plasma-enhanced chemical vapour deposition (PECVD) pada suhu sekitar 150-300 °C",
+          "thesis_location": "BAB II (bab-2.typ baris 43)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Pastuszak & Wegierek (2022) - Photovoltaic Cell Generations and Current Research Directions for Their Development.pdf",
+            "page": 13
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "plauska2023performance": {
+      "label": "Plauska & et al. (2023)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "plauskaetal2023-p2-1",
+          "page": "2",
+          "quote": "Ta¸stan and Gökozan [7] proposed a real-time indoor air quality monitoring system, where air quality data is measured by the sensor array monitored via the 32-bit ESP32 Wi-Fi controller.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Kinerja tersebut berpadu dengan tersedianya library komunikasi Wi-Fi, HTTP, dan MQTT untuk pembacaan sensor berkala dan kendali umpan balik .",
+          "thesis_location": "BAB II (bab-2.typ baris 410)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Plauska dkk. (2023) - Performance Evaluation of C-C++, MicroPython, Rust and TinyGo Programming Languages on ESP32 Microcontroller.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "raad2026enhancing": {
+      "label": "Raad et al. (2026)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "raadetal2026-p3-1",
+          "page": "3",
+          "quote": "Theoretical framework for photovoltaic cooling technologies The efficiency of photovoltaic (PV) panels is significantly affected by operation temperature; increased cell temperatures lead to semiconductor band gap narrowing, which raises carrier recombination rates and diminishes open-circuit voltage.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Daya keluaran kotor (gross output power) merupakan daya listrik yang dibangkitkan modul fotovoltaik dari hasil perkalian tegangan dan arus pada titik kerja maksimum, sedangkan efisiensi listrik kotornya menyatakan rasio daya keluaran tersebut terhadap daya radiasi matahari yang datang pada luas permukaan modul",
+          "thesis_location": "BAB II (bab-2.typ baris 167)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Raad dkk. (2026) - Enhancing photovoltaic performance through water-based cooling - A comprehensive review of passive and active techniques.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "raadetal2026-p2-2",
+          "page": "2",
+          "quote": "However, as the temperature of a photovoltaic panel increases, its thermal and electrical efficiency decreases, leading to a reduction in power output.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Konsumsi energi tambahan ini bersifat parasitik (parasitic energy consumption) yang memangkas sebagian peningkatan keluaran listrik dari penurunan suhu panel, sehingga evaluasi kinerja pendinginan aktif perlu meninjau daya dan efisiensi bersihnya, bukan hanya daya keluaran kotornya",
+          "thesis_location": "BAB II (bab-2.typ baris 169)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Raad dkk. (2026) - Enhancing photovoltaic performance through water-based cooling - A comprehensive review of passive and active techniques.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "raadetal2026-p23-3",
+          "page": "23",
+          "quote": "While active systems (such as PVT and jet-impingement) provide enhanced cooling performance, their parasitic power consumption and pumping expenses sometimes negate the electrical efficiency benefits, hence generating significant concerns about their costeffectiveness and energy payback period.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pembatasan operasi pompa agar hanya aktif pada periode beban termal atau iradiasi tinggi dinilai mampu mempertahankan manfaat pendinginan sambil menekan konsumsi daya parasitik .",
+          "thesis_location": "BAB II (bab-2.typ baris 195)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Raad dkk. (2026) - Enhancing photovoltaic performance through water-based cooling - A comprehensive review of passive and active techniques.pdf",
+            "page": 23
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "razykov2011solar": {
+      "label": "Razykov & et al. (2011)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "razykovetal2011-p1-1",
+          "page": "1",
+          "quote": "The PV eﬀect was discovered in 1839 by Becquerel while studying the eﬀect of light on electrolytic cells.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Fenomena yang mendasari kerja sel ini, yaitu efek fotovoltaik, pertama kali ditemukan oleh Becquerel pada tahun 1839 saat mempelajari pengaruh Cahaya terhadap sel elektrolit .",
+          "thesis_location": "BAB II (bab-2.typ baris 7)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Razykov dkk. (2011) - Solar photovoltaic electricity - Current status and future prospects.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "razykovetal2011-p4-2",
+          "page": "4",
+          "quote": "Crystalline Si solar cells Most commercial Si solar cells have used boron-doped single-crystal wafers (around 400 lm thick) grown by the Czochralski (CZ) process.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Sebagian besar sel surya silikon komersial menggunakan wafer Kristal Tunggal yang didopin boron dengan tebal sekitar 400 µm .",
+          "thesis_location": "BAB II (bab-2.typ baris 35)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Razykov dkk. (2011) - Solar photovoltaic electricity - Current status and future prospects.pdf",
+            "page": 4
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "rittiphet2026energy": {
+      "label": "Rittiphet et al. (2026)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "rittiphetetal202-p18-1",
+          "page": "18",
+          "quote": "Fixed-Flow Operation Figure 12 compares the PID-controlled HTF outlet temperature against four fixedflow benchmarks (u = 0.5, 1.0, 2.0, 5.0 L min−1) under identical stochastic irradiance forcing; the three highest rates exceed the controlled pump’s own umax = 0.5 L min−1 and represent alternative fixed-speed design points typical of conventional PVT practice, not the modelled actuator.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pengendali umpan balik murni seperti PID baru bereaksi setelah gangguan iradiasi mengubah suhu terukur, sehingga timbul jeda tanggapan sebelum laju aliran pompa menyesuaikan kondisi baru .",
+          "thesis_location": "BAB II (bab-2.typ baris 274)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Rittiphet dkk. (2026) - Energy and Exergy Potential of a Flow-Controlled Photovoltaic-Thermal Collector for Charging Thermochemical Energy Storage Under Intermittent Tropical Irradiance.pdf",
+            "page": 18
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "rittiphetetal202-p6-2",
+          "page": "6",
+          "quote": "Stochastic global horizontal irradiance Gh (GHI) and plane-of-array irradiance Gtilt (POA) used as forcing input to the PID controller (seed = 1, synthetic day nd = 81; time axes in hh:mm local solar time here and in all clock-time figures), together with the deterministic clear-sky envelope Gclear of Equation (1) and the diffuse component DHI = df Gh of Equation (3a).",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "dengan BHI = Gh − DHI adalah komponen langsung horizontal, DHI = df·Gh adalah komponen difus horizontal, Rb adalah faktor geometri sudut datang terhadap sudut zenit, βt adalah sudut kemiringan panel, dan ρ adalah albedo permukaan tanah .",
+          "thesis_location": "BAB II (bab-2.typ baris 298)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Rittiphet dkk. (2026) - Energy and Exergy Potential of a Flow-Controlled Photovoltaic-Thermal Collector for Charging Thermochemical Energy Storage Under Intermittent Tropical Irradiance.pdf",
+            "page": 6
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "sitompul2024implementation": {
+      "label": "Sitompul et al. (2024)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "sitompuletal2024-p1-1",
+          "page": "1",
+          "quote": "The control loop consisted of a microcontroller, water flow rate sensor, and submersible DC water pump with a supporting motor driver.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Keluaran tersebut diubah oleh mikrokontroler menjadi sinyal PWM dan dikirim ke aktuator yang terdiri atas driver motor dan pompa air .",
+          "thesis_location": "BAB II (bab-2.typ baris 223)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Sitompul dkk. (2024) - Implementation of Digital Feedback Control with Change Rate Limiter in Regulating Water Flow Rate Using Arduino.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "sitompuletal2024-p2-2",
+          "page": "2",
+          "quote": "PID controller is of linear origin where the controller output (𝑢) is calculated based on the magnitude, sum, and change of the control error (𝑒), which is the difference between the reference value or set point (𝑟) and the measured process output (𝑦).",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "PID merupakan pengendali linear yang menghitung keluaran kendali (u) dari tiga hal, yaitu besar, jumlah (akumulasi), dan perubahan error kendali (e), yakni selisih antara nilai acuan atau set point (r) dengan keluaran proses yang terukur (y) .",
+          "thesis_location": "BAB II (bab-2.typ baris 232)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Sitompul dkk. (2024) - Implementation of Digital Feedback Control with Change Rate Limiter in Regulating Water Flow Rate Using Arduino.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "skoplaki2009temperature": {
+      "label": "Skoplaki & Palyvos (2009)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "skoplakipalyvos2-p2-1",
+          "page": "2",
+          "quote": "It turns out that both the open circuit voltage and the ﬁll factor decrease substantially with temperature (as the thermally excited electrons begin to dominate the electrical properties of the semi-conductor), while the short-circuit current increases, but only slightly (Zondag, 2007).",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Kenaikan suhu menyebabkan tegangan rangakaian terbuka dan factor pengisian menurun secara signifikan karena elektron yang tereksitasi secara termal mulai mendominasi sifat listrik semikonduktor, sedangakan arus hubung singkat hanya meningkat sedikit",
+          "thesis_location": "BAB II (bab-2.typ baris 55)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Skoplaki & Palyvos (2009) - On the temperature dependence of photovoltaic module electrical performance - A review of efficiency-power correlations.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "stoica2025open": {
+      "label": "Stoica et al. (2025)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "stoicaetal2025-p9-1",
+          "page": "9",
+          "quote": "Microcontroller As the main processor, we chose an ESP32 [36] microcontroller due to its low power consumption in deep sleep mode and high performance in active state.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "ESP32 juga dipilih pada perangkat sensor surya karena konsumsi dayanya rendah ketika berada dalam mode deep sleep, tetapi kinerjanya tinggi ketika aktif .",
+          "thesis_location": "BAB II (bab-2.typ baris 312)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Stoica dkk. (2025) - Open-Source Smart Wireless IoT Solar Sensor.pdf",
+            "page": 9
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "switalski2025evolution": {
+      "label": "Świtalski & Górecki (2025)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "witalskigrecki20-p3-1",
+          "page": "3",
+          "quote": "Section 8 presents a selected control application using the OpenCPLC controller.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Dukungan papan berbiaya rendah dengan bootloader bawaan, dokumentasi yang terbuka, dan banyaknya library komunitas membuat ekosistem Arduino banyak dipakai untuk merancang prototipe pengukuran dan kendali aktuator .",
+          "thesis_location": "BAB II (bab-2.typ baris 402)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Świtalski & Górecki (2025) - Evolution of Programmable Boards as a Response to Market Changes and Technological Paradigm Developments.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "witalskigrecki20-p9-2",
+          "page": "9",
+          "quote": "VSCode (Visual Studio Code) [24] is gaining popularity, distinguished by its speed, intuitiveness, and open architecture.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Untuk proyek yang lebih besar dan memakai banyak library tambahan, pengembang mikrokontroler kini banyak beralih ke editor terbuka berbasis ekstensi seperti Visual Studio Code (VS Code) .",
+          "thesis_location": "BAB II (bab-2.typ baris 404)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Świtalski & Górecki (2025) - Evolution of Programmable Boards as a Response to Market Changes and Technological Paradigm Developments.pdf",
+            "page": 9
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "witalskigrecki20-p15-3",
+          "page": "15",
+          "quote": "The planned ecosystem will include publicly available documentation, hardware design files, and firmware source code, allowing future development of the tool with community participation.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Dibandingkan IDE konvensional, VS Code berjalan lebih ringan di komputer dan memudahkan pengelolaan kode firmware yang tersusun secara modular .",
+          "thesis_location": "BAB II (bab-2.typ baris 404)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Świtalski & Górecki (2025) - Evolution of Programmable Boards as a Response to Market Changes and Technological Paradigm Developments.pdf",
+            "page": 15
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "ti2022ina228": {
+      "label": "? (2022)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "2022-p1-1",
+          "page": "1",
+          "quote": "Oscillator Voltage Current Power Energy Charge Temp + – Out-of-range Threshold SCL SDA A0 A1 VS Power GND ALERT IN+ INVBUS I2C20 Bit ADC Reference MUX Simplified Block Diagram INA228 SLYS021A – JANUARY 2021 – REVISED MAY 2022 An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications, intellectual property matters and other important disclaimers.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Data pengukuran dikirim ke mikrokontroler melalui I2C, yaitu jalur komunikasi yang hanya menggunakan dua kabel, satu untuk data (SDA) dan satu untuk sinyal detak (SCL) .",
+          "thesis_location": "BAB II (bab-2.typ baris 324)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_datasheet/INA228 (Texas Instruments) - Datasheet.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "valdestirado2025enhanced": {
+      "label": "Valdés-Tirado et al. (2025)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "valdstiradoetal2-p6-1",
+          "page": "6",
+          "quote": "The custom IMU board’s supply line is instrumented with an INA228 precision current sensor (Texas Instruments, Dallas, USA) interfaced to an ESP32 microcontroller (Espressif Systems, Shanghai, China) for data acquisition.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada pengukuran konsumsi daya sebuah perangkat elektronik, INA228 dipasang pada jalur catu daya perangkat tersebut, kemudian ESP32 mencuplik arusnya dengan laju 1 kHz dan mengirimkan datanya ke komputer, sehingga lonjakan arus yang sangat singkat ikut terekam dan konsumsi daya rata-rata maupun arus puncak dapat dikarakterisasi .",
+          "thesis_location": "BAB II (bab-2.typ baris 332)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Valdes-Tirado dkk. (2025) - Enhanced Design and Characterization of a Wearable IMU for High-Frequency Motion Capture.pdf",
+            "page": 6
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "xu2024novel": {
+      "label": "Xu et al. (2024)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "xuetal2024-p3-1",
+          "page": "3",
+          "quote": "Areviewoftheliteraturerevealsthattheapplicationofawaterlayer tothesurfaceofPVpanelscaneffectivelyreducethetemperatureand enhancetheperformanceofpowergeneration.Previousstudieshave employed water cooling to dissipate heat from PV panels, typically utilising simulation and experimental methods.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Sistem pendingin pasif memanfaatkan konveksi alami atau konduksi untuk membuat kelebihan panas dari panel PV tanpa mengonsumsi energi tambahan, shingga menjadi solusi yang hemat biaya dan hemat energi .",
+          "thesis_location": "BAB II (bab-2.typ baris 67)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Xu dkk. (2024) - A novel prediction model for the solar radiation absorptivity and reflectivity of cooling photovoltaic panels with water layer.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "xuetal2024-p3-2",
+          "page": "3",
+          "quote": "Thenoveltyofthisstudyliesinprovidingmoreaccurateradiation absorptivity and reflectivity parameters for PV panel water cooling simulation.Inordertoachievemoreaccuratesimulationresults,the calculation of absorptivity and reflectivity of direct solar radiation, diffusesolarradiationandtotalsolarradiationisspecifiedseparately.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Sistem pendingin aktif memerlukan kerja untuk menggerakkan fluida menuju panel PV, misalnya kipas untuk sirkulasi udara dan pompa untuk sikulasi air pada panel guna membuang panas .",
+          "thesis_location": "BAB II (bab-2.typ baris 85)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Xu dkk. (2024) - A novel prediction model for the solar radiation absorptivity and reflectivity of cooling photovoltaic panels with water layer.pdf",
+            "page": 3
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "yu2014experimental": {
+      "label": "Yu & Cheng (2014)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "yucheng2014-p1-1",
+          "page": "1",
+          "quote": "Re ¼ 4G m (2) d ¼ /C183 4 /C191=3 Re1=3 /C18n2 g /C191=3 (3) where G is the linear mass velocity (kg/m s), Re is Reynolds number and y is dynamic viscosity of ﬁlm ﬂow (m2/s).",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "dengan Uz(y) adalah kecepatan aliran film pada jarak y dari dinding, ρ adalah massa jenis cairan, g adalah percepatan gravitasi, δ adalah ketebalan film, μ adalah visositas dinamik Γ adalah laju massa linear (kg/m.s), dan v adalah viskositas film (m2/s) .",
+          "thesis_location": "BAB II (bab-2.typ baris 139)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Yu & Cheng (2014) - Experimental study of water film flow on large vertical and inclined flat plate.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "yucheng2014-p10-2",
+          "page": "10",
+          "quote": "The third transition point indicates that the ﬁlm ﬂow turns from semi-turbulent to fully turbulent.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Pada film air yang mengalir di atas pelat datar, titik transisi ketiga menandai perubahan aliran film dari semi-turbulen menjadi turbulen penuh",
+          "thesis_location": "BAB II (bab-2.typ baris 161)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "_lebih_dari_10_tahun/Yu & Cheng (2014) - Experimental study of water film flow on large vertical and inclined flat plate.pdf",
+            "page": 10
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "zakaria2023simple": {
+      "label": "Zakaria et al. (2023)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "zakariaetal2023-p1-1",
+          "page": "1",
+          "quote": "There are two kinds of control system: open loop control and closed loop control.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Secara umum, sistem kendali dibagi menjadi dua jenis utama, yaitu sistem kendali loop terbuka dan sistem kendali loop tertutup .",
+          "thesis_location": "BAB II (bab-2.typ baris 199)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Zakaria dkk. (2023) - Simple Control System Training for Students and Teachers of Vocational School in Purwakarta.pdf",
+            "page": 1
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "zakariaetal2023-p2-2",
+          "page": "2",
+          "quote": "In mechanical education, students must learn how to control the speed of a motorcycle or car based on how much pressure is put on the pedal.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Contohnya adalah pedal gas kendaraan: ketika pedal ditekan, kendaraan bertambah cepat sebanding dengan besar gaya yang diberikan pada pedal tanpa ada pengukuran kecepatan yang dikembalikan ke pengendali .",
+          "thesis_location": "BAB II (bab-2.typ baris 209)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Zakaria dkk. (2023) - Simple Control System Training for Students and Teachers of Vocational School in Purwakarta.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        },
+        {
+          "id": "zakariaetal2023-p2-3",
+          "page": "2",
+          "quote": "Then, the air conditioner's control system will activate the cooling system to produce the intended room temperature.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Contohnya adalah pendingin ruangan yang memakai sensor suhu untuk memantau kondisi ruangan secara langsung: ketika suhu sudah melewati batas yang ditetapkan, pendingin ruangan berhenti bekerja, dan ketika suhu kembali naik, pendingin ruangan menyala lagi agar suhu yang diinginkan tercapai .",
+          "thesis_location": "BAB II (bab-2.typ baris 221)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Zakaria dkk. (2023) - Simple Control System Training for Students and Teachers of Vocational School in Purwakarta.pdf",
+            "page": 2
+          },
+          "paraphrase": null
+        }
+      ]
+    },
+    "zhao2022performance": {
+      "label": "Zhao et al. (2022)",
+      "library": "IN_REVIEWED_LIBRARY",
+      "passages": [
+        {
+          "id": "zhaoetal2022-p7-1",
+          "page": "7",
+          "quote": "Under the current conditions, For SC and WC, the optimal water flow rate is 0.48 L/min and 195 L/min, respectively, the power consumption is 0.28 W and 1.57 W, respectively, and the peak net output power was 55.45 W and 50.40 W, respectively.",
+          "origin": "read-from-pdf",
+          "quote_checked": true,
+          "support": "ya",
+          "thesis_sentence": "Ketika debit diperbesar, daya listrik yang diserap sistem pendingin terus bertambah sementara laju kenaikan daya keluaran PV makin melandai, sehingga daya bersih mencapai nilai puncak pada suatu laju aliran optimum (optimal flow rate)",
+          "thesis_location": "BAB II (bab-2.typ baris 189)",
+          "added": "2026-12-16",
+          "pdf": {
+            "root": "referensi",
+            "path": "Zhao dkk. (2022) - Performance analysis of a solar photovoltaic power generation system with spray cooling.pdf",
+            "page": 7
+          },
+          "paraphrase": null
+        }
+      ]
+    }
+  }
 }

@@ -230,6 +230,8 @@ dialog#uses { max-width: 680px; max-height: 80vh; overflow: auto; }
 .add-form button { font-size: 12px; padding: 2px 8px; }
 
 /* ---------- source PDF viewer ---------- */
+.cite[data-cite].has-pdf { cursor: pointer; text-decoration: underline dotted rgba(192, 57, 43, .45); text-underline-offset: 2px; border-radius: 2px; }
+.cite[data-cite].has-pdf:hover { background: rgba(192, 57, 43, .09); }
 .pdf-btn { display: inline-block; width: 18px; height: 20px; padding: 0; margin: 0 2px; vertical-align: -4px; border: 0; cursor: pointer;
   background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 20'%3E%3Cpath d='M2 1h9l5 5v13H2z' fill='%23fff' stroke='%23c0392b' stroke-width='1.4'/%3E%3Cpath d='M11 1v5h5' fill='none' stroke='%23c0392b' stroke-width='1.4'/%3E%3Crect x='0' y='10' width='15' height='7' rx='1.5' fill='%23c0392b'/%3E%3Ctext x='7.5' y='15.6' font-size='5.6' font-family='Arial' font-weight='700' fill='%23fff' text-anchor='middle'%3EPDF%3C/text%3E%3C/svg%3E"); }
 .pdf-btn:hover { filter: brightness(.85); }

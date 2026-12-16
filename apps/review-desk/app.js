@@ -221,21 +221,38 @@ function markUnverified(root) {
   }
 }
 
-// Passages of `key` that have a PDF locator, those on the cited page(s) first.
-function pdfPassages(key, supp = "") {
+// Passages of `key` that have a PDF locator, prioritising the passage matching the clicked
+// paragraph's thesis_sentence, then those on the cited page(s).
+function pdfPassages(key, supp = "", contextText = "") {
   const all = (S.bank?.sources?.[key]?.passages || []).filter((p) => p.pdf && p.quote);
+  const ctxNorm = (contextText || "").toLowerCase().replace(/[^a-z0-9]+/g, " ");
   const want = (supp.match(/\d+/g) || []).map(Number);
-  const onPage = (p) => (String(p.page).split("(")[0].match(/\d+/g) || []).map(Number).some((n) => want.includes(n));
-  return [...all.filter(onPage), ...all.filter((p) => !onPage(p))];
+  const score = (p) => {
+    let s = 0;
+    if (ctxNorm && p.thesis_sentence) {
+      const words = p.thesis_sentence.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter((w) => w.length > 4);
+      if (words.length) {
+        const hits = words.filter((w) => ctxNorm.includes(w)).length;
+        if (hits / words.length >= 0.45) s += 100 + hits;
+      }
+    }
+    if ((String(p.page).split("(")[0].match(/\d+/g) || []).map(Number).some((n) => want.includes(n))) s += 50;
+    return s;
+  };
+  return [...all].sort((a, b) => score(b) - score(a));
 }
 
-// A small PDF button after each citation whose source has a stored quotation with a PDF page.
-// The button has no text of its own (the icon is CSS), so sentences read from the page stay the same.
+// A small PDF button after each citation whose source has a stored quotation with a PDF page,
+// and marks the citation text itself as directly clickable.
 function addPdfIcons(root) {
   if (!S.bank) return;
   for (const el of root.querySelectorAll(".cite[data-cite]")) {
-    const list = pdfPassages(el.dataset.cite, el.dataset.supp || "");
+    const ctx = el.closest(".blk")?.textContent || "";
+    const list = pdfPassages(el.dataset.cite, el.dataset.supp || "", ctx);
     if (!list.length) continue;
+    el.classList.add("has-pdf");
+    const hint = `Klik untuk buka PDF sumber di hlm. ${list[0].page}`;
+    el.title = el.title ? `${el.title}\n${hint}` : hint;
     const b = document.createElement("button");
     b.className = "pdf-btn cite-pdf";
     b.dataset.key = el.dataset.cite;
@@ -257,7 +274,19 @@ function decorate(root) {
 
 $("doc").addEventListener("click", (ev) => {
   const pdfBtn = ev.target.closest(".cite-pdf");
-  if (pdfBtn) { const list = pdfPassages(pdfBtn.dataset.key, pdfBtn.dataset.supp); openSource(pdfBtn.dataset.key, list, 0); return; }
+  if (pdfBtn) {
+    const list = pdfPassages(pdfBtn.dataset.key, pdfBtn.dataset.supp, pdfBtn.closest(".blk")?.textContent || "");
+    if (list.length) openSource(pdfBtn.dataset.key, list, 0);
+    return;
+  }
+  const citeEl = ev.target.closest(".cite[data-cite]");
+  if (citeEl && !window.getSelection()?.toString()) {
+    const list = pdfPassages(citeEl.dataset.cite, citeEl.dataset.supp || "", citeEl.closest(".blk")?.textContent || "");
+    if (list.length) { openSource(citeEl.dataset.cite, list, 0); return; }
+    const rec = (S.csl || []).find((r) => r.id === citeEl.dataset.cite);
+    toast(rec ? `<b>${escapeHtml(rec.title || citeEl.dataset.cite)}</b> — PDF sumber belum tersedia di folder jurnal/.` : `Sumber <code>${escapeHtml(citeEl.dataset.cite)}</code> belum memiliki PDF.`, 5000);
+    return;
+  }
   const hl = ev.target.closest("mark.q-hl");
   if (hl && !window.getSelection()?.toString()) { S.sideRequested = true; S.markBlock = hl.closest(".blk").id; S.markState = "open"; showMarks(); return; }
   const btn = ev.target.closest(".gutter button, .badge");
