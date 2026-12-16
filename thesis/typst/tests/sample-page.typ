@@ -6,7 +6,7 @@
 
 == Latar Belakang
 
-Halaman ini adalah contoh uji sistem untuk memastikan templat, sitasi, dan daftar pustaka terkompilasi dengan baik @contoh-referensi-2025[hlm. 1].
+Halaman ini adalah contoh uji sistem untuk memastikan templat, sitasi, dan daftar pustaka terkompilasi dengan baik @alezzi2022photovoltaic[hlm. 1].
 
 #figure(table(columns: 2, [Komponen], [Status uji], [Templat Skripsi], [Siap], [Sitasi contoh], [1 kunci]),
   caption: [Contoh tabel uji sistem]) <tab:contoh>

@@ -30,7 +30,7 @@ table(
   caption: [rekap skor validasi.],
 )
 
-(Pratama, 2025)
+(Al-Ezzi & Ansari, 2022)
 """
 
 
@@ -68,10 +68,10 @@ class Rules(unittest.TestCase):
         self.assertFalse(any("computer vision" in t for t in terms))
 
     def test_plain_citation_resolves_only_from_the_library(self):
-        pratama = [f for f in self.found if f["check"] == "C01" and "Pratama" in f["message"]][0]
-        self.assertIn("#cite(<", pratama["fix"]["with"])
+        alezzi = [f for f in self.found if f["check"] == "C01" and "Al-Ezzi" in f["message"]][0]
+        self.assertIn("#cite(<", alezzi["fix"]["with"])
         lib_ids = {r["id"] for r in R._library()}
-        self.assertIn(pratama["fix"]["with"].split("<")[1].split(">")[0], lib_ids)
+        self.assertIn(alezzi["fix"]["with"].split("<")[1].split(">")[0], lib_ids)
 
     def test_every_finding_names_its_basis(self):
         for f in self.found:

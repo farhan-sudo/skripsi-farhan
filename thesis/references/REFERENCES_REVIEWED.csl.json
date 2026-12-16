@@ -1,12 +1,75 @@
 [
   {
-    "id": "contoh-referensi-2025",
+    "id": "abdulrahim2024modeling",
     "type": "article-journal",
-    "title": "Contoh Artikel Referensi untuk Uji Sitasi Review Desk",
+    "title": "Modeling, experimental investigation and real-time control of active water cooling system for photovoltaic module",
     "author": [
       {
-        "family": "Pratama",
-        "given": "Adi"
+        "family": "Abdul Rahim",
+        "given": "Mohamad Shukor"
+      },
+      {
+        "family": "Tajuddin",
+        "given": "Mohammad Faridun Naim Bin"
+      },
+      {
+        "family": "Saad",
+        "given": "Mohd Sazli"
+      },
+      {
+        "family": "Hasanuzzaman",
+        "given": "Md."
+      },
+      {
+        "family": "Azmi",
+        "given": "Azralmukmin"
+      },
+      {
+        "family": "Mohammed",
+        "given": "Mohd Fayzul Bin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Energy Sources, Part A: Recovery, Utilization, and Environmental Effects",
+    "volume": "46",
+    "issue": "1",
+    "page": "3979-3995",
+    "DOI": "10.1080/15567036.2024.2326194"
+  },
+  {
+    "id": "abouakrouch2025advancements",
+    "type": "article-journal",
+    "title": "Advancements in cooling techniques for enhanced efficiency of solar photovoltaic panels: A detailed comprehensive review and innovative classification",
+    "author": [
+      {
+        "family": "Abou Akrouch",
+        "given": "Mohamad"
+      },
+      {
+        "family": "Chahine",
+        "given": "Khaled"
+      },
+      {
+        "family": "Faraj",
+        "given": "Jalal"
+      },
+      {
+        "family": "Hachem",
+        "given": "Farouk"
+      },
+      {
+        "family": "Castelain",
+        "given": "Cathy"
+      },
+      {
+        "family": "Khaled",
+        "given": "Mahmoud"
       }
     ],
     "issued": {
@@ -16,10 +79,2783 @@
         ]
       ]
     },
-    "container-title": "Jurnal Contoh Akademik",
-    "volume": "1",
+    "container-title": "Energy and Built Environment",
+    "volume": "6",
+    "issue": "2",
+    "page": "248-276",
+    "DOI": "10.1016/j.enbenv.2023.11.002"
+  },
+  {
+    "id": "adejumo2019development",
+    "type": "article-journal",
+    "title": "Development of a Microcontroller Based DC Motor Speed Control System",
+    "author": [
+      {
+        "family": "Adejumo",
+        "given": "O. O."
+      },
+      {
+        "family": "Azeez",
+        "given": "W. A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "World Journal of Engineering and Technology",
+    "volume": "7",
+    "issue": "4",
+    "page": "634-639",
+    "DOI": "10.4236/wjet.2019.74046"
+  },
+  {
+    "id": "alezzi2022photovoltaic",
+    "type": "article-journal",
+    "title": "Photovoltaic Solar Cells: A Review",
+    "author": [
+      {
+        "family": "Al-Ezzi",
+        "given": "Athil S."
+      },
+      {
+        "family": "Ansari",
+        "given": "Mohamed Nainar M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Applied System Innovation",
+    "volume": "5",
+    "issue": "4",
+    "page": "67",
+    "DOI": "10.3390/asi5040067"
+  },
+  {
+    "id": "alomar2022data",
+    "type": "article-journal",
+    "title": "Data-driven models for atmospheric air temperature forecasting at a continental climate region",
+    "author": [
+      {
+        "family": "Alomar",
+        "given": "Mohamed Khalid"
+      },
+      {
+        "family": "Khaleel",
+        "given": "Faidhalrahman"
+      },
+      {
+        "family": "Aljumaily",
+        "given": "Mustafa M."
+      },
+      {
+        "family": "Masood",
+        "given": "Adil"
+      },
+      {
+        "family": "Razali",
+        "given": "Siti Fatin Mohd"
+      },
+      {
+        "family": "AlSaadi",
+        "given": "Mohammed Abdulhakim"
+      },
+      {
+        "family": "Al-Ansari",
+        "given": "Nadhir"
+      },
+      {
+        "family": "Hameed",
+        "given": "Mohammed Majeed"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "PLOS ONE",
+    "volume": "17",
+    "issue": "11",
+    "page": "e0277079",
+    "DOI": "10.1371/journal.pone.0277079"
+  },
+  {
+    "id": "alsarraj2026modeling",
+    "type": "article-journal",
+    "title": "Modeling and Optimization of Solar Panel Cooling using Machine Learning and Deep Learning Techniques",
+    "author": [
+      {
+        "family": "Alsarraj",
+        "given": "Mohammed F."
+      },
+      {
+        "family": "Ahmed",
+        "given": "Yaareb E."
+      },
+      {
+        "family": "B. Ezzat",
+        "given": "Sarah"
+      },
+      {
+        "family": "Pasupuleti",
+        "given": "Jagadeesh"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "NTU Journal of Renewable Energy",
+    "volume": "10",
     "issue": "1",
     "page": "1-10",
-    "DOI": "10.0000/contoh.2025.001"
+    "DOI": "10.56286/zczemr04"
+  },
+  {
+    "id": "ayadi2022photovoltaic",
+    "type": "article-journal",
+    "title": "Ayadi et al. (2022) — perlu lengkapi metadata PDF",
+    "author": [
+      {
+        "family": "Ayadi",
+        "given": ""
+      },
+      {
+        "family": "et al.",
+        "given": ""
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    }
+  },
+  {
+    "id": "bachri2026real",
+    "type": "article-journal",
+    "title": "Real-Time Monitoring of Solar Battery and Lamp Conditions Using Internet of Things",
+    "author": [
+      {
+        "family": "Bachri",
+        "given": "Affan"
+      },
+      {
+        "family": "Laksono",
+        "given": "Arief Budi"
+      },
+      {
+        "family": "Santoso",
+        "given": "Eko Wahyu"
+      },
+      {
+        "family": "Firmansyah",
+        "given": "Achmad Rifqi Adi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Journal of Electrical Engineering and Computer (JEECOM)",
+    "volume": "8",
+    "issue": "1",
+    "page": "204-210",
+    "DOI": "10.33650/jeecom.v8i1.16851"
+  },
+  {
+    "id": "bououd2024mitigating",
+    "type": "article-journal",
+    "title": "Mitigating reverse recovery power losses in MOSFET switching cell using extra Schottky diodes—Application to voltage source inverter",
+    "author": [
+      {
+        "family": "Bououd",
+        "given": "Mohammed"
+      },
+      {
+        "family": "Lai",
+        "given": "Yiyu"
+      },
+      {
+        "family": "Voldoire",
+        "given": "Adrien"
+      },
+      {
+        "family": "Hoang",
+        "given": "Emmanuel"
+      },
+      {
+        "family": "Béthoux",
+        "given": "Olivier"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Power Electronic Devices and Components",
+    "volume": "8",
+    "page": "100066",
+    "DOI": "10.1016/j.pedc.2024.100066"
+  },
+  {
+    "id": "calderon2024implementation",
+    "type": "article-journal",
+    "title": "Implementation and Experimental Application of Industrial IoT Architecture Using Automation and IoT Hardware-Software",
+    "author": [
+      {
+        "family": "Calderón",
+        "given": "A."
+      },
+      {
+        "family": "et al.",
+        "given": ""
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    }
+  },
+  {
+    "id": "carlak2026integration",
+    "type": "article-journal",
+    "title": "Integration of Machine-Learning Weather Forecasts into Photovoltaic Power Plant Modeling: Analysis of Forecast Accuracy and Energy Output Impact",
+    "author": [
+      {
+        "family": "Carlak",
+        "given": "Hamza Feza"
+      },
+      {
+        "family": "Karabanova",
+        "given": "Kira"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Energies",
+    "volume": "19",
+    "issue": "2",
+    "page": "318",
+    "DOI": "10.3390/en19020318"
+  },
+  {
+    "id": "cenky2026from",
+    "type": "article-journal",
+    "title": "From Hourly Irradiance Discrepancy to Day-Ahead Photovoltaic Energy: Evaluating Free Weather APIs for Urban Energy Management",
+    "author": [
+      {
+        "family": "Cenky",
+        "given": "Matej"
+      },
+      {
+        "family": "Bendik",
+        "given": "Jozef"
+      },
+      {
+        "family": "Janiga",
+        "given": "Peter"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Urban Science",
+    "volume": "10",
+    "issue": "8",
+    "page": "445",
+    "DOI": "10.3390/urbansci10080445"
+  },
+  {
+    "id": "denner2018solitary",
+    "type": "article-journal",
+    "title": "Solitary waves on falling liquid films in the inertia-dominated regime",
+    "author": [
+      {
+        "family": "Denner",
+        "given": "Fabian"
+      },
+      {
+        "family": "Charogiannis",
+        "given": "Alexandros"
+      },
+      {
+        "family": "Pradas",
+        "given": "Marc"
+      },
+      {
+        "family": "Markides",
+        "given": "Christos N."
+      },
+      {
+        "family": "van Wachem",
+        "given": "Berend G. M."
+      },
+      {
+        "family": "Kalliadasis",
+        "given": "Serafim"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Journal of Fluid Mechanics",
+    "volume": "837",
+    "page": "491-519",
+    "DOI": "10.1017/jfm.2017.867"
+  },
+  {
+    "id": "dibartolomeo2025metal",
+    "type": "article-journal",
+    "title": "Metal-semiconductor Schottky diode with Landauer’s formalism",
+    "author": [
+      {
+        "family": "Di Bartolomeo",
+        "given": "Antonio"
+      },
+      {
+        "family": "Intonti",
+        "given": "Kimberly"
+      },
+      {
+        "family": "Peluso",
+        "given": "Luciano"
+      },
+      {
+        "family": "Di Marco",
+        "given": "Rosangela"
+      },
+      {
+        "family": "Vocca",
+        "given": "Gerardo"
+      },
+      {
+        "family": "Romeo",
+        "given": "Francesco"
+      },
+      {
+        "family": "Giubileo",
+        "given": "Filippo"
+      },
+      {
+        "family": "Grillo",
+        "given": "Alessandro"
+      },
+      {
+        "family": "Orhan",
+        "given": "Elif"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "Nano Express",
+    "volume": "6",
+    "issue": "2",
+    "page": "022501",
+    "DOI": "10.1088/2632-959X/ade460"
+  },
+  {
+    "id": "dirawi2025comprehensive",
+    "type": "article-journal",
+    "title": "Comprehensive performance analysis of a novel closed-loop hydronic cooling of photovoltaic panel with a controlled intermittent flow strategy",
+    "author": [
+      {
+        "family": "Dirawi",
+        "given": "Hazim"
+      },
+      {
+        "family": "Wang",
+        "given": "Qiliang"
+      },
+      {
+        "family": "Hu",
+        "given": "Mingke"
+      },
+      {
+        "family": "Su",
+        "given": "Yuehong"
+      },
+      {
+        "family": "Riffat",
+        "given": "Saffa"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "Renewable Energy",
+    "volume": "239",
+    "page": "122185",
+    "DOI": "10.1016/j.renene.2024.122185"
+  },
+  {
+    "id": "edaris2024review",
+    "type": "article-journal",
+    "title": "Review of Control Strategies for Improving the Photovoltaic Electrical Efficiency by Hybrid Active Cooling",
+    "author": [
+      {
+        "family": "Edaris",
+        "given": "Zahratul Laily"
+      },
+      {
+        "family": "Saad",
+        "given": "Mohd Sazli"
+      },
+      {
+        "family": "Tajuddin",
+        "given": "Mohammad Faridun Naim"
+      },
+      {
+        "family": "Abdul Rahim",
+        "given": "Mohamad Shukor"
+      },
+      {
+        "family": "Ali",
+        "given": "Md. Hazrat"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Journal of Advanced Research in Fluid Mechanics and Thermal Sciences",
+    "volume": "117",
+    "issue": "2",
+    "page": "192-210",
+    "DOI": "10.37934/arfmts.117.2.192210"
+  },
+  {
+    "id": "elfouas2022numerical",
+    "type": "article-journal",
+    "title": "Numerical and Parametric Analysis for Enhancing Performances of Water Photovoltaic/Thermal System",
+    "author": [
+      {
+        "family": "El Fouas",
+        "given": "Chaimae"
+      },
+      {
+        "family": "Cherecheș",
+        "given": "Nelu Cristian"
+      },
+      {
+        "family": "Hudișteanu",
+        "given": "Sebastian Valeriu"
+      },
+      {
+        "family": "Hajji",
+        "given": "Bekkay"
+      },
+      {
+        "family": "Țurcanu",
+        "given": "Emilian Florin"
+      },
+      {
+        "family": "Cherecheș",
+        "given": "Monica Lilioara"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Applied Sciences",
+    "volume": "12",
+    "issue": "2",
+    "page": "646",
+    "DOI": "10.3390/app12020646"
+  },
+  {
+    "id": "emery1999rating",
+    "type": "article-journal",
+    "title": "The rating of photovoltaic performance",
+    "author": [
+      {
+        "family": "Emery",
+        "given": "K."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    }
+  },
+  {
+    "id": "erdogan2024experimental",
+    "type": "article-journal",
+    "title": "Experimental Investigation of the Efficiency of Solar Panel Over Which Water Film Flows",
+    "author": [
+      {
+        "family": "Erdoğan",
+        "given": "İsmail"
+      },
+      {
+        "family": "Bilen",
+        "given": "Kemal"
+      },
+      {
+        "family": "Kıvrak",
+        "given": "Sinan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Journal of Polytechnic",
+    "volume": "27",
+    "issue": "2",
+    "page": "699-707",
+    "DOI": "10.2339/politeknik.1163785"
+  },
+  {
+    "id": "gimenosales2020pv",
+    "type": "article-journal",
+    "title": "PV Monitoring System for a Water Pumping Scheme with a Lithium-Ion Battery Using Free Open-Source Software and IoT Technologies",
+    "author": [
+      {
+        "family": "Gimeno-Sales",
+        "given": "Francisco José"
+      },
+      {
+        "family": "Orts-Grau",
+        "given": "Salvador"
+      },
+      {
+        "family": "Escribá-Aparisi",
+        "given": "Alejandro"
+      },
+      {
+        "family": "González-Altozano",
+        "given": "Pablo"
+      },
+      {
+        "family": "Balbastre-Peralta",
+        "given": "Ibán"
+      },
+      {
+        "family": "Martínez-Márquez",
+        "given": "Camilo Itzame"
+      },
+      {
+        "family": "Gasque",
+        "given": "María"
+      },
+      {
+        "family": "Seguí-Chilet",
+        "given": "Salvador"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Sustainability",
+    "volume": "12",
+    "issue": "24",
+    "page": "10651",
+    "DOI": "10.3390/su122410651"
+  },
+  {
+    "id": "glavas2022application",
+    "type": "article-journal",
+    "title": "Application of Infrared Thermography in an Adequate Reusability Analysis of Photovoltaic Modules Affected by Hail",
+    "author": [
+      {
+        "family": "Glavaš",
+        "given": "Hrvoje"
+      },
+      {
+        "family": "Žnidarec",
+        "given": "Matej"
+      },
+      {
+        "family": "Šljivac",
+        "given": "Damir"
+      },
+      {
+        "family": "Veić",
+        "given": "Nikola"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Applied Sciences",
+    "volume": "12",
+    "issue": "2",
+    "page": "745",
+    "DOI": "10.3390/app12020745"
+  },
+  {
+    "id": "grzesik2020comparative",
+    "type": "article-journal",
+    "title": "Comparative Analysis of Time Series Databases in the Context of Edge Computing for Low Power Sensor Networks",
+    "author": [
+      {
+        "family": "Grzesik",
+        "given": "P."
+      },
+      {
+        "family": "Mrozek",
+        "given": "D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hadipour2021efficient",
+    "type": "article-journal",
+    "title": "An efficient pulsed-spray water cooling system for photovoltaic panels: Experimental study and cost analysis",
+    "author": [
+      {
+        "family": "Hadipour",
+        "given": "Amirhosein"
+      },
+      {
+        "family": "Rajabi Zargarabadi",
+        "given": "Mehran"
+      },
+      {
+        "family": "Rashidi",
+        "given": "Saman"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Renewable Energy",
+    "volume": "164",
+    "page": "867-875",
+    "DOI": "10.1016/j.renene.2020.09.021"
+  },
+  {
+    "id": "he2024open",
+    "type": "article-journal",
+    "title": "An Open-Source Supervisory Control and Data Acquisition Architecture for Photovoltaic System Monitoring Using ESP32, Banana Pi M4, and Node-RED",
+    "author": [
+      {
+        "family": "He",
+        "given": "Wei"
+      },
+      {
+        "family": "Baig",
+        "given": "Mirza Jabbar Aziz"
+      },
+      {
+        "family": "Iqbal",
+        "given": "Mohammad Tariq"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Energies",
+    "volume": "17",
+    "issue": "10",
+    "page": "2295",
+    "DOI": "10.3390/en17102295"
+  },
+  {
+    "id": "hercog2023design",
+    "type": "article-journal",
+    "title": "Design and Implementation of ESP32-Based IoT Devices",
+    "author": [
+      {
+        "family": "Hercog",
+        "given": "Darko"
+      },
+      {
+        "family": "Lerher",
+        "given": "Tone"
+      },
+      {
+        "family": "Truntič",
+        "given": "Mitja"
+      },
+      {
+        "family": "Težak",
+        "given": "Oto"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "Sensors",
+    "volume": "23",
+    "issue": "15",
+    "page": "6739",
+    "DOI": "10.3390/s23156739"
+  },
+  {
+    "id": "huang2022effect",
+    "type": "article-journal",
+    "title": "Effect of Structural Optimization of Scrubbing Cooling Rings on Vertical Falling Film Flow Characteristics",
+    "author": [
+      {
+        "family": "Huang",
+        "given": "Xuanxuan"
+      },
+      {
+        "family": "Wang",
+        "given": "Yifei"
+      },
+      {
+        "family": "Wang",
+        "given": "Liang"
+      },
+      {
+        "family": "Yu",
+        "given": "Guangsuo"
+      },
+      {
+        "family": "Wang",
+        "given": "Fuchen"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "ACS Omega",
+    "volume": "7",
+    "issue": "24",
+    "page": "21291-21305",
+    "DOI": "10.1021/acsomega.2c02492"
+  },
+  {
+    "id": "hudisteanu2021analysis",
+    "type": "article-journal",
+    "title": "Analysis of an innovative water-cooling solution for photovoltaic-thermal systems",
+    "author": [
+      {
+        "family": "Hudişteanu",
+        "given": "V S"
+      },
+      {
+        "family": "Cherecheş",
+        "given": "N C"
+      },
+      {
+        "family": "Verdeş",
+        "given": "M"
+      },
+      {
+        "family": "Ciocan",
+        "given": "V"
+      },
+      {
+        "family": "Popovici",
+        "given": "C G"
+      },
+      {
+        "family": "Ţurcanu",
+        "given": "F E"
+      },
+      {
+        "family": "Balan",
+        "given": "M C"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "IOP Conference Series: Earth and Environmental Science",
+    "volume": "664",
+    "issue": "1",
+    "page": "012025",
+    "DOI": "10.1088/1755-1315/664/1/012025"
+  },
+  {
+    "id": "infineon2026irlz44n",
+    "type": "report",
+    "title": "IRLZ44NPbF: HEXFET Power MOSFET (55 V, 47 A, Logic-Level Gate Drive)",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  },
+  {
+    "id": "ishigai1972hydrodynamics",
+    "type": "article-journal",
+    "title": "Ishigai et al. (1972) — perlu lengkapi metadata PDF",
+    "author": [
+      {
+        "family": "Ishigai",
+        "given": "S."
+      },
+      {
+        "family": "et al.",
+        "given": ""
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1972
+        ]
+      ]
+    }
+  },
+  {
+    "id": "jin2026engineering",
+    "type": "article-journal",
+    "title": "Engineering-oriented review of photovoltaic cooling technologies: From performance metrics to strategy selection",
+    "author": [
+      {
+        "family": "Jin",
+        "given": "Qianqian"
+      },
+      {
+        "family": "Yan",
+        "given": "Ming"
+      },
+      {
+        "family": "Zhai",
+        "given": "Chong"
+      },
+      {
+        "family": "Liu",
+        "given": "Chenhan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "The Innovation Energy",
+    "volume": "3",
+    "issue": "2",
+    "page": "100158",
+    "DOI": "10.59717/j.xinn-energy.2026.100158"
+  },
+  {
+    "id": "kahouadji2022numerical",
+    "type": "article-journal",
+    "title": "A numerical investigation of three-dimensional falling liquid films",
+    "author": [
+      {
+        "family": "Kahouadji",
+        "given": "Lyes"
+      },
+      {
+        "family": "Batchvarov",
+        "given": "Assen"
+      },
+      {
+        "family": "Adebayo",
+        "given": "Idris T."
+      },
+      {
+        "family": "Jenkins",
+        "given": "Zachary"
+      },
+      {
+        "family": "Shin",
+        "given": "Seungwon"
+      },
+      {
+        "family": "Chergui",
+        "given": "Jalel"
+      },
+      {
+        "family": "Juric",
+        "given": "Damir"
+      },
+      {
+        "family": "Matar",
+        "given": "Omar K."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Environmental Fluid Mechanics",
+    "volume": "22",
+    "issue": "2-3",
+    "page": "367-382",
+    "DOI": "10.1007/s10652-022-09849-2"
+  },
+  {
+    "id": "kharangate2015computational",
+    "type": "article-journal",
+    "title": "Computational modeling of turbulent evaporating falling films",
+    "author": [
+      {
+        "family": "Kharangate",
+        "given": "C. R."
+      },
+      {
+        "family": "et al.",
+        "given": ""
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    }
+  },
+  {
+    "id": "korkua2026perfect",
+    "type": "article-journal",
+    "title": "Perfect-Foresight Flow-Rate Control of a Photovoltaic–Thermal Collector for Thermochemical Storage: An Exergy Upper Bound",
+    "author": [
+      {
+        "family": "Korkua",
+        "given": "Suratsavadee Koonlaboon"
+      },
+      {
+        "family": "Funsian",
+        "given": "Krit"
+      },
+      {
+        "family": "Rittiphet",
+        "given": "Choosak"
+      },
+      {
+        "family": "Tajuddin",
+        "given": "Mohammad Faridun Naim"
+      },
+      {
+        "family": "Dash",
+        "given": "Santanu Kumar"
+      },
+      {
+        "family": "Thinsurat",
+        "given": "Kamon"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Energies",
+    "volume": "19",
+    "issue": "17",
+    "page": "3949",
+    "DOI": "10.3390/en19173949"
+  },
+  {
+    "id": "kristi2025energy",
+    "type": "article-journal",
+    "title": "Energy analysis of active photovoltaic cooling system using water flow",
+    "author": [
+      {
+        "family": "Kristi",
+        "given": "Ant. Ardath"
+      },
+      {
+        "family": "Susanto",
+        "given": "Erwin"
+      },
+      {
+        "family": "Risdiyanto",
+        "given": "Agus"
+      },
+      {
+        "family": "Junaedi",
+        "given": "Agus"
+      },
+      {
+        "family": "Darussalam",
+        "given": "Rudi"
+      },
+      {
+        "family": "Rachman",
+        "given": "Noviadi Arief"
+      },
+      {
+        "family": "Fudholi",
+        "given": "Ahmad"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "International Journal of Electrical and Computer Engineering (IJECE)",
+    "volume": "15",
+    "issue": "1",
+    "page": "1-14",
+    "DOI": "10.11591/ijece.v15i1.pp1-14"
+  },
+  {
+    "id": "kurtz2000outdoor",
+    "type": "article-journal",
+    "title": "Outdoor rating conditions for photovoltaic modules and systems",
+    "author": [
+      {
+        "family": "Kurtz",
+        "given": "S."
+      },
+      {
+        "family": "et al.",
+        "given": ""
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lameirinhas2022photovoltaic",
+    "type": "article-journal",
+    "title": "A Photovoltaic Technology Review: History, Fundamentals and Applications",
+    "author": [
+      {
+        "family": "Marques Lameirinhas",
+        "given": "Ricardo A."
+      },
+      {
+        "family": "Torres",
+        "given": "João Paulo N."
+      },
+      {
+        "family": "de Melo Cunha",
+        "given": "João P."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Energies",
+    "volume": "15",
+    "issue": "5",
+    "page": "1823",
+    "DOI": "10.3390/en15051823"
+  },
+  {
+    "id": "lisboa2025design",
+    "type": "article-journal",
+    "title": "Design and Implementation of a Sustainable IoT Embedded System for Monitoring Temperature and Humidity in Photovoltaic Power Plants in the Amazon",
+    "author": [
+      {
+        "family": "Lisboa",
+        "given": "Yasmim"
+      },
+      {
+        "family": "Santos",
+        "given": "Lucas"
+      },
+      {
+        "family": "Lobato",
+        "given": "Elen"
+      },
+      {
+        "family": "Fonseca",
+        "given": "Wellington"
+      },
+      {
+        "family": "Silva",
+        "given": "Kaylane"
+      },
+      {
+        "family": "Rodrigues",
+        "given": "Iris"
+      },
+      {
+        "family": "Silva",
+        "given": "Marcelo"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "Sustainability",
+    "volume": "17",
+    "issue": "6",
+    "page": "2347",
+    "DOI": "10.3390/su17062347"
+  },
+  {
+    "id": "lubis2022implementasi",
+    "type": "article-journal",
+    "title": "Implementasi Pulse Width Modulation (PWM) Pada Penyaluran Limbah Cair Pupuk Kelapa Sawit Berbasis Arduino",
+    "author": [
+      {
+        "family": "Lubis",
+        "given": "Fascal Baramuli"
+      },
+      {
+        "family": "Yanie",
+        "given": "Ahmad"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Journal of Electrical Technology",
+    "volume": "7",
+    "issue": "2",
+    "page": "39-46"
+  },
+  {
+    "id": "mah2019investigating",
+    "type": "article-journal",
+    "title": "Investigating the Performance Improvement of a Photovoltaic System in a Tropical Climate using Water Cooling Method",
+    "author": [
+      {
+        "family": "Mah",
+        "given": "Chia-Yi"
+      },
+      {
+        "family": "Lim",
+        "given": "Boon-Han"
+      },
+      {
+        "family": "Wong",
+        "given": "Chee-Woon"
+      },
+      {
+        "family": "Tan",
+        "given": "Ming-Hui"
+      },
+      {
+        "family": "Chong",
+        "given": "Kok-Keong"
+      },
+      {
+        "family": "Lai",
+        "given": "An-Chow"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "Energy Procedia",
+    "volume": "159",
+    "page": "78-83",
+    "DOI": "10.1016/j.egypro.2018.12.022"
+  },
+  {
+    "id": "mah2019performance",
+    "type": "article-journal",
+    "title": "Performance Improvement Optimisation of a Photovoltaic System located at the Tropical Climate using Water-Film Cooling Method",
+    "author": [
+      {
+        "family": "Mah",
+        "given": "Chia-Yi"
+      },
+      {
+        "family": "Lim",
+        "given": "Boon-Han"
+      },
+      {
+        "family": "Wong",
+        "given": "Chee-Woon"
+      },
+      {
+        "family": "Tan",
+        "given": "Ming-Hui"
+      },
+      {
+        "family": "Chong",
+        "given": "Kok-Keong"
+      },
+      {
+        "family": "Lai",
+        "given": "An-Chow"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "IOP Conference Series: Earth and Environmental Science",
+    "volume": "268",
+    "issue": "1",
+    "page": "012033",
+    "DOI": "10.1088/1755-1315/268/1/012033"
+  },
+  {
+    "id": "mahdafiqia2026pengaturan",
+    "type": "article-journal",
+    "title": "Pengaturan Kecepatan Pompa Air pada Media Tanam Hidroponik Berbasis IoT",
+    "author": [
+      {
+        "family": "Mahdafiqia",
+        "given": "Muharram"
+      },
+      {
+        "literal": "Rosdiana"
+      },
+      {
+        "literal": "Ezwarsyah"
+      },
+      {
+        "literal": "Taufiq"
+      },
+      {
+        "family": "Meliala",
+        "given": "Selamat"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Transmisi: Jurnal Ilmiah Teknik Elektro",
+    "volume": "28",
+    "issue": "1",
+    "page": "40-50",
+    "DOI": "10.14710/transmisi.28.1.40-50"
+  },
+  {
+    "id": "manowska2023mqtt",
+    "type": "article-journal",
+    "title": "The Use of the MQTT Protocol in Measurement, Monitoring and Control Systems as Part of the Implementation of Energy Management Systems",
+    "author": [
+      {
+        "family": "Manowska",
+        "given": "A."
+      },
+      {
+        "family": "et al.",
+        "given": ""
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    }
+  },
+  {
+    "id": "martinchivelet2022assessment",
+    "type": "article-journal",
+    "title": "Assessment of PV Module Temperature Models for Building-Integrated Photovoltaics (BIPV)",
+    "author": [
+      {
+        "family": "Martín-Chivelet",
+        "given": "Nuria"
+      },
+      {
+        "family": "Polo",
+        "given": "Jesús"
+      },
+      {
+        "family": "Sanz-Saiz",
+        "given": "Carlos"
+      },
+      {
+        "family": "Núñez Benítez",
+        "given": "Lucy Tamara"
+      },
+      {
+        "family": "Alonso-Abella",
+        "given": "Miguel"
+      },
+      {
+        "family": "Cuenca",
+        "given": "José"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Sustainability",
+    "volume": "14",
+    "issue": "3",
+    "page": "1500",
+    "DOI": "10.3390/su14031500"
+  },
+  {
+    "id": "mascarenhas2013a",
+    "type": "article-journal",
+    "title": "Investigation of eddy diffusivity and heat transfer coefficient for free-falling turbulent liquid films subjected to sensible heating",
+    "author": [
+      {
+        "family": "Mascarenhas",
+        "given": "N."
+      },
+      {
+        "family": "Mudawar",
+        "given": "I."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mascarenhas2013b",
+    "type": "article-journal",
+    "title": "Study of the influence of interfacial waves on heat transfer in turbulent falling films",
+    "author": [
+      {
+        "family": "Mascarenhas",
+        "given": "N."
+      },
+      {
+        "family": "Mudawar",
+        "given": "I."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    }
+  },
+  {
+    "id": "maxim2019ds18b20",
+    "type": "report",
+    "title": "DS18B20: Programmable Resolution 1-Wire Digital Thermometer",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "URL": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf"
+  },
+  {
+    "id": "meflah2023estimation",
+    "type": "article-journal",
+    "title": "Estimation models of photovoltaic module operating temperature under various climatic conditions",
+    "author": [
+      {
+        "family": "Meflah",
+        "given": "Aissa"
+      },
+      {
+        "family": "Aouchiche",
+        "given": "Imen"
+      },
+      {
+        "family": "Berkane",
+        "given": "Smain"
+      },
+      {
+        "family": "Chekired",
+        "given": "Fathia"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "Indonesian Journal of Electrical Engineering and Computer Science",
+    "volume": "32",
+    "issue": "1",
+    "page": "13-20",
+    "DOI": "10.11591/ijeecs.v32.i1.pp13-20"
+  },
+  {
+    "id": "mimouni2026design",
+    "type": "article-journal",
+    "title": "Design and Experimental Validation of a Low-Cost Edge-IoT Architecture for Sustainable Photovoltaic Monitoring and Adaptive MPPT Control",
+    "author": [
+      {
+        "family": "Mimouni",
+        "given": "Abdelmalek"
+      },
+      {
+        "family": "Chahet",
+        "given": "Youssef"
+      },
+      {
+        "family": "El Amrani",
+        "given": "Aumeur"
+      },
+      {
+        "family": "Azeroual",
+        "given": "Mohamed"
+      },
+      {
+        "family": "El Amraoui",
+        "given": "Mohamed"
+      },
+      {
+        "family": "Ayat",
+        "given": "Yassine"
+      },
+      {
+        "family": "Bejjit",
+        "given": "Lahcen"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Sustainability",
+    "volume": "18",
+    "issue": "16",
+    "page": "8126",
+    "DOI": "10.3390/su18168126"
+  },
+  {
+    "id": "mostafa2022scits",
+    "type": "article-journal",
+    "title": "SciTS: A Benchmark for Time-Series Databases in Scientific Experiments and Industrial Internet of Things",
+    "author": [
+      {
+        "family": "Mostafa",
+        "given": "J."
+      },
+      {
+        "family": "et al.",
+        "given": ""
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mudawar1993mass",
+    "type": "article-journal",
+    "title": "Mass and momentum transport in smooth falling liquid films laminarized at relatively high Reynolds numbers",
+    "author": [
+      {
+        "family": "Mudawar",
+        "given": "I."
+      },
+      {
+        "family": "Houpt",
+        "given": "R. A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1993
+        ]
+      ]
+    }
+  },
+  {
+    "id": "nguyen2018labonachip",
+    "type": "article-journal",
+    "title": "From Lab on a Chip to Point of Care Devices: The Role of Open Source Microcontrollers",
+    "author": [
+      {
+        "family": "Nguyen",
+        "given": "H. Q."
+      },
+      {
+        "family": "et al.",
+        "given": ""
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    }
+  },
+  {
+    "id": "nguyen2025experimental",
+    "type": "article-journal",
+    "title": "Experimental Comparison of Water-Based Cooling Methods for PV Modules in Tropical Conditions",
+    "author": [
+      {
+        "family": "Nguyen",
+        "given": "Nam Quyen"
+      },
+      {
+        "family": "Beloev",
+        "given": "Hristo Ivanov"
+      },
+      {
+        "family": "Nguyen",
+        "given": "Huy Bich"
+      },
+      {
+        "family": "Nguyen",
+        "given": "Van Lanh"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "Energies",
+    "volume": "18",
+    "issue": "19",
+    "page": "5054",
+    "DOI": "10.3390/en18195054"
+  },
+  {
+    "id": "nizetic2016water",
+    "type": "article-journal",
+    "title": "Water spray cooling technique applied on a photovoltaic panel: The performance response",
+    "author": [
+      {
+        "family": "Nižetić",
+        "given": "S."
+      },
+      {
+        "family": "et al.",
+        "given": ""
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    }
+  },
+  {
+    "id": "novak2023energy",
+    "type": "article-journal",
+    "title": "Energy-efficient smart solar system cooling for real-time dynamic weather changes in mild-climate regions",
+    "author": [
+      {
+        "family": "Novak",
+        "given": "Milan"
+      },
+      {
+        "family": "Vohnout",
+        "given": "Rudolf"
+      },
+      {
+        "family": "Landkamer",
+        "given": "Ladislav"
+      },
+      {
+        "family": "Budik",
+        "given": "Ondrej"
+      },
+      {
+        "family": "Eider",
+        "given": "Markus"
+      },
+      {
+        "family": "Mukherjee",
+        "given": "Amrit"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "Renewable and Sustainable Energy Reviews",
+    "volume": "182",
+    "page": "113347",
+    "DOI": "10.1016/j.rser.2023.113347"
+  },
+  {
+    "id": "novak2026energy",
+    "type": "article-journal",
+    "title": "Energy-aware IoT architecture for active cooling of photovoltaic panels under dynamic weather conditions",
+    "author": [
+      {
+        "family": "Novak",
+        "given": "Milan"
+      },
+      {
+        "family": "Landkamer",
+        "given": "Ladislav"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Energy Conversion and Management: X",
+    "volume": "30",
+    "page": "101743",
+    "DOI": "10.1016/j.ecmx.2026.101743"
+  },
+  {
+    "id": "onsemi20211n5817",
+    "type": "report",
+    "title": "1N5817, 1N5818, 1N5819: Axial Lead Schottky Barrier Rectifiers (1.0 A, 20--40 V)",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    }
+  },
+  {
+    "id": "pastuszak2022photovoltaic",
+    "type": "article-journal",
+    "title": "Photovoltaic Cell Generations and Current Research Directions for Their Development",
+    "author": [
+      {
+        "family": "Pastuszak",
+        "given": "Justyna"
+      },
+      {
+        "family": "Węgierek",
+        "given": "Paweł"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Materials",
+    "volume": "15",
+    "issue": "16",
+    "page": "5542",
+    "DOI": "10.3390/ma15165542"
+  },
+  {
+    "id": "plauska2023performance",
+    "type": "article-journal",
+    "title": "Performance Evaluation of C/C++, MicroPython, Rust and TinyGo Programming Languages on ESP32 Microcontroller",
+    "author": [
+      {
+        "family": "Plauska",
+        "given": "I."
+      },
+      {
+        "family": "et al.",
+        "given": ""
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    }
+  },
+  {
+    "id": "poti2023intelligent",
+    "type": "article-journal",
+    "title": "Intelligent solar photovoltaic power forecasting",
+    "author": [
+      {
+        "family": "Poti",
+        "given": "Keaobaka D."
+      },
+      {
+        "family": "Naidoo",
+        "given": "Raj M."
+      },
+      {
+        "family": "Mbungu",
+        "given": "Nsilulu T."
+      },
+      {
+        "family": "Bansal",
+        "given": "Ramesh C."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "Energy Reports",
+    "volume": "9",
+    "page": "343-352",
+    "DOI": "10.1016/j.egyr.2023.09.004"
+  },
+  {
+    "id": "raad2026enhancing",
+    "type": "article-journal",
+    "title": "Enhancing photovoltaic performance through water-based cooling: A comprehensive review of passive and active techniques",
+    "author": [
+      {
+        "family": "Raad",
+        "given": "Hassan"
+      },
+      {
+        "family": "Ali",
+        "given": "Samer"
+      },
+      {
+        "family": "Faraj",
+        "given": "Jalal"
+      },
+      {
+        "family": "Castelain",
+        "given": "Cathy"
+      },
+      {
+        "family": "Chahine",
+        "given": "Khaled"
+      },
+      {
+        "family": "Khaled",
+        "given": "Mahmoud"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Applied Thermal Engineering",
+    "volume": "283",
+    "page": "128943",
+    "DOI": "10.1016/j.applthermaleng.2025.128943"
+  },
+  {
+    "id": "rachmad2023efficiency",
+    "type": "article-journal",
+    "title": "Efficiency Comparison of Asynchronous and Synchronous Buck Converter with Variation in Duty Cycle and Output Current",
+    "author": [
+      {
+        "family": "Rachmad",
+        "given": "Ralfi Wibowo"
+      },
+      {
+        "family": "Abuzairi",
+        "given": "Tomy"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "Buletin Ilmiah Sarjana Teknik Elektro",
+    "volume": "5",
+    "issue": "1",
+    "page": "41-55",
+    "DOI": "10.12928/biste.v5i1.7386"
+  },
+  {
+    "id": "razykov2011solar",
+    "type": "article-journal",
+    "title": "Solar photovoltaic electricity: Current status and future prospects",
+    "author": [
+      {
+        "family": "Razykov",
+        "given": "T. M."
+      },
+      {
+        "family": "et al.",
+        "given": ""
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    }
+  },
+  {
+    "id": "rittiphet2026energy",
+    "type": "article-journal",
+    "title": "Energy and Exergy Potential of a Flow-Controlled Photovoltaic–Thermal Collector for Charging Thermochemical Energy Storage Under Intermittent Tropical Irradiance",
+    "author": [
+      {
+        "family": "Rittiphet",
+        "given": "Choosak"
+      },
+      {
+        "family": "Korkua",
+        "given": "Suratsavadee Koonlaboon"
+      },
+      {
+        "family": "Funsian",
+        "given": "Krit"
+      },
+      {
+        "family": "Tajuddin",
+        "given": "Mohammad Faridun Naim bin"
+      },
+      {
+        "family": "Dash",
+        "given": "Santanu Kumar"
+      },
+      {
+        "family": "Thinsurat",
+        "given": "Kamon"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Energies",
+    "volume": "19",
+    "issue": "14",
+    "page": "3436",
+    "DOI": "10.3390/en19143436"
+  },
+  {
+    "id": "rynoson2025evaluation",
+    "type": "article-journal",
+    "title": "Evaluation of reverse transposition and separation methods for global tilted irradiance: Insights from high-latitude data",
+    "author": [
+      {
+        "family": "Rynoson",
+        "given": "Marieke"
+      },
+      {
+        "family": "Ma Lu",
+        "given": "Silvia"
+      },
+      {
+        "family": "Munkhammar",
+        "given": "Joakim"
+      },
+      {
+        "family": "Campana",
+        "given": "Pietro Elia"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "Solar Energy",
+    "volume": "297",
+    "page": "113597",
+    "DOI": "10.1016/j.solener.2025.113597"
+  },
+  {
+    "id": "shojaeefard2023experimental",
+    "type": "article-journal",
+    "title": "Experimental and Numerical Investigation of the Effect of Water Cooling on the Temperature Distribution of Photovoltaic Modules Using Copper Pipes",
+    "author": [
+      {
+        "family": "Shojaeefard",
+        "given": "Mohammad Hassan"
+      },
+      {
+        "family": "Sakran",
+        "given": "Noor Barzan"
+      },
+      {
+        "family": "Sharfabadi",
+        "given": "Mohammad Mazidi"
+      },
+      {
+        "family": "Hussein",
+        "given": "Omar A."
+      },
+      {
+        "family": "Mohammed",
+        "given": "Hussein A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "Energies",
+    "volume": "16",
+    "issue": "10",
+    "page": "4102",
+    "DOI": "10.3390/en16104102"
+  },
+  {
+    "id": "silalahi2021indonesia",
+    "type": "article-journal",
+    "title": "Indonesia’s Vast Solar Energy Potential",
+    "author": [
+      {
+        "family": "Silalahi",
+        "given": "David Firnando"
+      },
+      {
+        "family": "Blakers",
+        "given": "Andrew"
+      },
+      {
+        "family": "Stocks",
+        "given": "Matthew"
+      },
+      {
+        "family": "Lu",
+        "given": "Bin"
+      },
+      {
+        "family": "Cheng",
+        "given": "Cheng"
+      },
+      {
+        "family": "Hayes",
+        "given": "Liam"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Energies",
+    "volume": "14",
+    "issue": "17",
+    "page": "5424",
+    "DOI": "10.3390/en14175424"
+  },
+  {
+    "id": "silva2021long",
+    "type": "article-journal",
+    "title": "A Long-Term Analysis of the Architecture and Operation of Water Film Cooling System for Commercial PV Modules",
+    "author": [
+      {
+        "family": "Silva",
+        "given": "Vinícius"
+      },
+      {
+        "family": "Martinez",
+        "given": "Julio"
+      },
+      {
+        "family": "Heideier",
+        "given": "Raphael"
+      },
+      {
+        "family": "Bernal",
+        "given": "Jonathas"
+      },
+      {
+        "family": "Gimenes",
+        "given": "André"
+      },
+      {
+        "family": "Udaeta",
+        "given": "Miguel"
+      },
+      {
+        "family": "Saidel",
+        "given": "Marco"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Energies",
+    "volume": "14",
+    "issue": "6",
+    "page": "1515",
+    "DOI": "10.3390/en14061515"
+  },
+  {
+    "id": "sitompul2024implementation",
+    "type": "article-journal",
+    "title": "Implementation of Digital Feedback Control with Change Rate Limiter in Regulating Water Flow Rate Using Arduino",
+    "author": [
+      {
+        "family": "Sitompul",
+        "given": "Erwin"
+      },
+      {
+        "family": "Putra",
+        "given": "Ridha Muhlita"
+      },
+      {
+        "family": "Tarigan",
+        "given": "Hendra"
+      },
+      {
+        "family": "Silitonga",
+        "given": "Arthur"
+      },
+      {
+        "family": "Bukhori",
+        "given": "Iksan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Buletin Ilmiah Sarjana Teknik Elektro",
+    "volume": "6",
+    "issue": "1",
+    "page": "72-82",
+    "DOI": "10.12928/biste.v6i1.10234"
+  },
+  {
+    "id": "skoplaki2009temperature",
+    "type": "article-journal",
+    "title": "On the temperature dependence of photovoltaic module electrical performance: A review of efficiency/power correlations",
+    "author": [
+      {
+        "family": "Skoplaki",
+        "given": "E."
+      },
+      {
+        "family": "Palyvos",
+        "given": "J. A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    }
+  },
+  {
+    "id": "stoica2025open",
+    "type": "article-journal",
+    "title": "Open-Source Smart Wireless IoT Solar Sensor",
+    "author": [
+      {
+        "family": "Stoica",
+        "given": "Victor-Valentin"
+      },
+      {
+        "family": "Pălăcean",
+        "given": "Alexandru-Viorel"
+      },
+      {
+        "family": "Trancă",
+        "given": "Dumitru-Cristian"
+      },
+      {
+        "family": "Stancu",
+        "given": "Florin-Alexandru"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "Applied Sciences",
+    "volume": "15",
+    "issue": "20",
+    "page": "11059",
+    "DOI": "10.3390/app152011059"
+  },
+  {
+    "id": "switalski2025evolution",
+    "type": "article-journal",
+    "title": "Evolution of Programmable Boards as a Response to Market Changes and Technological Paradigm Developments",
+    "author": [
+      {
+        "family": "Świtalski",
+        "given": "P."
+      },
+      {
+        "family": "Górecki",
+        "given": "K."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  },
+  {
+    "id": "ti2022ina228",
+    "type": "report",
+    "title": "INA228: 85-V, 20-Bit, Ultra-Precise Power/Energy/Charge Monitor with I2C Interface",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tomayahu2024analisis",
+    "type": "article-journal",
+    "title": "Analisis Pengaruh Variasi Laju Aliran Air pada Sistem Pendinginan Modul Fotovoltaik dengan Simulasi CFD (Computational Fluid Dynamics)",
+    "author": [
+      {
+        "family": "Tomayahu",
+        "given": "Syafril Agustion"
+      },
+      {
+        "family": "Rozaq",
+        "given": "M. Sya'banur"
+      },
+      {
+        "family": "Romadhon",
+        "given": "Rahmat"
+      },
+      {
+        "family": "Pradipta",
+        "given": "Justin"
+      },
+      {
+        "family": "Haq",
+        "given": "Irsyad N."
+      },
+      {
+        "family": "Leksono",
+        "given": "Edi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Jurnal Otomasi Kontrol dan Instrumentasi",
+    "volume": "16",
+    "issue": "2",
+    "page": "151-161",
+    "DOI": "10.5614/joki.2024.16.2.9"
+  },
+  {
+    "id": "tran2023exploring",
+    "type": "article-journal",
+    "title": "Exploring Hybrid Models For Short-Term Local Weather Forecasting in IoT Environment",
+    "author": [
+      {
+        "family": "Tran",
+        "given": "Toai Kim"
+      },
+      {
+        "family": "Senkerik",
+        "given": "Roman"
+      },
+      {
+        "family": "Vo",
+        "given": "Hanh Thi Xuan"
+      },
+      {
+        "family": "Vo",
+        "given": "Huan Minh"
+      },
+      {
+        "family": "Ulrich",
+        "given": "Adam"
+      },
+      {
+        "family": "Musil",
+        "given": "Marek"
+      },
+      {
+        "family": "Zelinka",
+        "given": "Ivan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "MENDEL",
+    "volume": "29",
+    "issue": "2",
+    "page": "295-306",
+    "DOI": "10.13164/mendel.2023.2.295"
+  },
+  {
+    "id": "usman2024water",
+    "type": "article-journal",
+    "title": "Water Pump Control System using Pulse Width Modulation Method Based on Arduino Uno R3",
+    "author": [
+      {
+        "family": "Usman",
+        "given": "Dani"
+      },
+      {
+        "family": "Permana",
+        "given": "Dimas Surya"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Mekanika: Majalah Ilmiah Mekanika",
+    "volume": "23",
+    "issue": "2",
+    "page": "136-155",
+    "DOI": "10.20961/mekanika.v23i2.89449"
+  },
+  {
+    "id": "uzorka2026experimental",
+    "type": "article-journal",
+    "title": "Experimental study of cooling techniques for improving solar panel efficiency in hot climates",
+    "author": [
+      {
+        "family": "Uzorka",
+        "given": "Afam"
+      },
+      {
+        "family": "Mugabe",
+        "given": "James"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Energy Conversion and Management: X",
+    "volume": "32",
+    "page": "102461",
+    "DOI": "10.1016/j.ecmx.2026.102461"
+  },
+  {
+    "id": "valdestirado2025enhanced",
+    "type": "article-journal",
+    "title": "Enhanced Design and Characterization of a Wearable IMU for High-Frequency Motion Capture",
+    "author": [
+      {
+        "family": "Valdés-Tirado",
+        "given": "Diego"
+      },
+      {
+        "family": "Carro",
+        "given": "Gonzalo García"
+      },
+      {
+        "family": "Alvarez",
+        "given": "Juan C."
+      },
+      {
+        "family": "Álvarez",
+        "given": "Diego"
+      },
+      {
+        "family": "López",
+        "given": "Antonio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "Sensors",
+    "volume": "25",
+    "issue": "19",
+    "page": "6224",
+    "DOI": "10.3390/s25196224"
+  },
+  {
+    "id": "wahono2026sistem",
+    "type": "article-journal",
+    "title": "Sistem Monitoring Tegangan, Arus dan Daya pada Panel Surya Tracking untuk Pengisian Baterai Berbasis IoT Menggunakan ESP32",
+    "author": [
+      {
+        "family": "Wahono",
+        "given": "Wahyu Tri"
+      },
+      {
+        "family": "Risdhayanti",
+        "given": "Anindya Dwi"
+      },
+      {
+        "literal": "Herwandi"
+      },
+      {
+        "family": "Kusuma",
+        "given": "Adi Candra"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Jurnal Elkolind",
+    "volume": "13",
+    "issue": "1",
+    "page": "195-204",
+    "DOI": "10.33795/elkolind.v13i1.10252"
+  },
+  {
+    "id": "wei2020wave",
+    "type": "article-journal",
+    "title": "Wave characteristics of the falling liquid film in the development region at high Reynolds numbers",
+    "author": [
+      {
+        "family": "Wei",
+        "given": "Zongyao"
+      },
+      {
+        "family": "Wang",
+        "given": "Yifei"
+      },
+      {
+        "family": "Wu",
+        "given": "Ziwei"
+      },
+      {
+        "family": "Peng",
+        "given": "Xin"
+      },
+      {
+        "family": "Yu",
+        "given": "Guangsuo"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Chemical Engineering Science",
+    "volume": "215",
+    "page": "115454",
+    "DOI": "10.1016/j.ces.2019.115454"
+  },
+  {
+    "id": "xu2024novel",
+    "type": "article-journal",
+    "title": "A novel prediction model for the solar radiation absorptivity and reflectivity of cooling photovoltaic panels with water layer",
+    "author": [
+      {
+        "family": "Xu",
+        "given": "Hang"
+      },
+      {
+        "family": "Ran",
+        "given": "Maoyu"
+      },
+      {
+        "family": "Wang",
+        "given": "Jiangkun"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Energy Reports",
+    "volume": "12",
+    "page": "5769-5782",
+    "DOI": "10.1016/j.egyr.2024.11.046"
+  },
+  {
+    "id": "yadav2024ray",
+    "type": "article-journal",
+    "title": "Ray tracing design-optimization \\& experimental validation of water based optical filter to reduce solar PV module heating",
+    "author": [
+      {
+        "family": "Yadav",
+        "given": "Satish Kumar"
+      },
+      {
+        "family": "Vishnu Varma",
+        "given": "K.S."
+      },
+      {
+        "family": "Khatoon",
+        "given": "Sidra"
+      },
+      {
+        "family": "Chakraborty",
+        "given": "Vishwadeep"
+      },
+      {
+        "family": "Singh",
+        "given": "Jyotsna"
+      },
+      {
+        "family": "Singh",
+        "given": "Rajendra Bahadur"
+      },
+      {
+        "family": "Hasnain",
+        "given": "S.M. Mozammil"
+      },
+      {
+        "family": "Zairov",
+        "given": "Rustem"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Case Studies in Thermal Engineering",
+    "volume": "63",
+    "page": "105271",
+    "DOI": "10.1016/j.csite.2024.105271"
+  },
+  {
+    "id": "yfs401datasheet",
+    "type": "report",
+    "title": "High Precision PVC Water Flow Sensor YF-S401 (1--5 L/min)"
+  },
+  {
+    "id": "yu2014experimental",
+    "type": "article-journal",
+    "title": "Experimental study of water film flow on large vertical and inclined flat plate",
+    "author": [
+      {
+        "family": "Yu",
+        "given": "Y.-Q."
+      },
+      {
+        "family": "Cheng",
+        "given": "X."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    }
+  },
+  {
+    "id": "zakaria2023simple",
+    "type": "article-journal",
+    "title": "Simple Control System Training for Students and Teachers of Vocational School in Purwakarta",
+    "author": [
+      {
+        "family": "Zakaria",
+        "given": "Diky"
+      },
+      {
+        "family": "Putri",
+        "given": "Dewi Indriati Hadi"
+      },
+      {
+        "family": "Wahid",
+        "given": "Muhammad Rizalul"
+      },
+      {
+        "family": "Prayudha",
+        "given": "Rezka Bunaiya"
+      },
+      {
+        "family": "Salman",
+        "given": "Fauzie"
+      },
+      {
+        "family": "Alrasyid",
+        "given": "Alimudinsyah"
+      },
+      {
+        "family": "Hamzah",
+        "given": "Muhammad Bilal"
+      },
+      {
+        "family": "Pamungkas",
+        "given": "Agung Satria"
+      },
+      {
+        "family": "Nazhif",
+        "given": "Dany Syauqi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "REKA ELKOMIKA: Jurnal Pengabdian kepada Masyarakat",
+    "volume": "4",
+    "issue": "3",
+    "page": "255-262",
+    "DOI": "10.26760/rekaelkomika.v4i3.255-262"
+  },
+  {
+    "id": "zhang2021assessment",
+    "type": "paper-conference",
+    "title": "An Assessment of and Access to NASA CERES Hourly Solar Irradiance Data Products Using POWER Web Services",
+    "author": [
+      {
+        "family": "Zhang",
+        "given": "Taiping"
+      },
+      {
+        "family": "Stackhouse",
+        "given": "Jr., Paul W."
+      },
+      {
+        "family": "Macpherson",
+        "given": "Bradley"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the ISES Solar World Congress 2021",
+    "page": "1-12",
+    "publisher": "International Solar Energy Society",
+    "DOI": "10.18086/swc.2021.37.07"
+  },
+  {
+    "id": "zhao2022performance",
+    "type": "article-journal",
+    "title": "Performance analysis of a solar photovoltaic power generation system with spray cooling",
+    "author": [
+      {
+        "family": "Zhao",
+        "given": "Yulong"
+      },
+      {
+        "family": "Gong",
+        "given": "Siyuan"
+      },
+      {
+        "family": "Zhang",
+        "given": "Caihong"
+      },
+      {
+        "family": "Ge",
+        "given": "Minghui"
+      },
+      {
+        "family": "Xie",
+        "given": "Liyao"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Case Studies in Thermal Engineering",
+    "volume": "29",
+    "page": "101723",
+    "DOI": "10.1016/j.csite.2021.101723"
+  },
+  {
+    "id": "zheliazkov2020researching",
+    "type": "article-journal",
+    "title": "Researching the efficiency of buck converter synchronous rectifier",
+    "author": [
+      {
+        "literal": "Zheliazkov, Yehor"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Technology Audit and Production Reserves",
+    "volume": "4",
+    "issue": "1(54)",
+    "page": "44-50",
+    "DOI": "10.15587/2706-5448.2020.207893"
   }
 ]

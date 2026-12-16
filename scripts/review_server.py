@@ -33,8 +33,11 @@ MARKS_LOCK = threading.Lock()
 
 
 def roots(repo=REPO):
+    default_ref = Path.home() / "Projects" / "Skripsi" / "jurnal"
+    if not default_ref.is_dir():
+        default_ref = Path.home() / "SKRIPSI" / "REFERENSI SKRIPSI"
     return {
-        "referensi": Path(os.environ.get("REVIEW_DESK_REFERENSI") or os.environ.get("ELIOS_REFERENSI") or Path.home() / "SKRIPSI" / "REFERENSI SKRIPSI").expanduser(),
+        "referensi": Path(os.environ.get("REVIEW_DESK_REFERENSI") or os.environ.get("ELIOS_REFERENSI") or default_ref).expanduser(),
         "books": Path(os.environ.get("REVIEW_DESK_BOOKS") or os.environ.get("ELIOS_BOOKS") or repo / "books").expanduser(),
     }
 
