@@ -16,6 +16,7 @@
       <button id="tabPages" role="tab">Halaman PDF</button>
       <button id="tabCites" role="tab" title="Kutipan, parafrase, dan daftar pustaka">Sitasi</button>
     </div>
+    <button id="writeModeBtn" class="write-toggle" title="Aktifkan/matikan penulisan visual langsung di halaman">✏ Mode Tulis</button>
     <select id="refSelect" title="Branch to review"></select>
     <button class="ghost" id="refreshBtn" title="Muat ulang naskah dan catatan">↻ Segarkan</button>
     <span id="status"></span>
@@ -29,7 +30,20 @@
   <main>
     <nav class="outline" id="outline"></nav>
     <div id="viewport">
+      <div id="writeBanner" class="write-banner hidden"></div>
       <div class="doc" id="doc"><p class="muted" style="text-align:center">Loading…</p></div>
+      <div id="blkMenu" class="blk-menu hidden" role="menu">
+        <button type="button" data-bm="para" id="bmPara">¶ Paragraf baru</button>
+        <button type="button" data-bm="h2" id="bmH2">H2 Subbab baru</button>
+        <button type="button" data-bm="h3" id="bmH3">H3 Sub-subbab baru</button>
+        <hr>
+        <button type="button" data-bm="image" id="bmImage">🖼 Gambar</button>
+        <button type="button" data-bm="table" id="bmTable">▦ Tabel</button>
+        <button type="button" data-bm="math" id="bmMath">∑ Rumus</button>
+        <hr>
+        <button type="button" data-bm="code" id="bmCode">&lt;/&gt; Edit kode Typst</button>
+        <button type="button" data-bm="delete" id="bmDelete" class="danger">🗑 Hapus blok ini</button>
+      </div>
       <div id="pages" class="hidden"></div>
       <div id="cites" class="hidden"></div>
       <div id="selbar" class="hidden">

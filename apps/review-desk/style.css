@@ -285,3 +285,42 @@ dialog select, dialog textarea { width: 100%; border: 1px solid var(--line); bor
 .cite-pick-item { text-align: left; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; display: flex; flex-direction: column; gap: 2px; }
 .cite-pick-item:hover { background: var(--accent-soft); border-color: var(--accent); }
 .cite-pick-item .ct-title { font-size: 12px; color: var(--muted); }
+
+/* ---------- inline visual write mode (Approach B: Notion/Word-like on paper) ---------- */
+.write-toggle { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.write-toggle.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.write-banner { position: sticky; top: 0; z-index: 15; background: #eef4ff; color: #193b88; border-bottom: 1px solid #c9dafc; padding: 7px 16px; font-size: 12.5px; text-align: center; }
+
+body.write-mode .doc .blk[data-vkind="paragraph"],
+body.write-mode .doc .blk[data-vkind="heading"],
+body.write-mode .doc .blk[data-vkind="placeholder"] { cursor: text; }
+body.write-mode .doc .blk[data-vkind="paragraph"]:hover,
+body.write-mode .doc .blk[data-vkind="heading"]:hover,
+body.write-mode .doc .blk[data-vkind="placeholder"]:hover { outline: 1px dashed #9db8ee; background: #f8faff; }
+body.write-mode .doc .blk[data-vkind="placeholder"] .placeholder { cursor: text; padding: 2px 6px; border-radius: 4px; }
+
+.doc .add-blk-btn { display: none; font-size: 13px; font-weight: 700; padding: 0 7px; line-height: 20px; color: var(--accent); border-color: #b7ccf7; background: #f4f8ff; }
+.doc .add-blk-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+body.write-mode .doc .blk:hover > .gutter > .add-blk-btn,
+body.write-mode .doc .blk.v-editing > .gutter > .add-blk-btn,
+body.write-mode .doc .blk[data-vkind="placeholder"] > .gutter > .add-blk-btn { display: inline-block; }
+body.write-mode .doc .blk[data-vkind="placeholder"] > .gutter { display: flex; }
+
+.doc .blk.v-editing { outline: 2px solid var(--accent) !important; background: #fff !important; border-radius: 4px; padding: 4px 6px; margin-left: -6px; margin-right: -6px; z-index: 10; }
+.doc .blk.v-editing > .gutter { display: none !important; }
+.v-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-family: var(--ui); font-size: 12px; text-indent: 0; margin: -2px 0 6px; padding: 4px 6px; background: #f4f7fc; border: 1px solid #c9dafc; border-radius: 6px; }
+.v-bar button { font-size: 12px; padding: 2px 8px; }
+.v-bar .v-sep { width: 1px; height: 16px; background: var(--line); margin: 0 2px; }
+.v-bar .v-spacer { flex: 1; }
+.v-editable { outline: none; min-height: 1.5em; }
+.v-editable:empty::before { content: attr(data-ph); color: var(--muted); font-style: italic; pointer-events: none; }
+.v-editable div, .v-editable p { margin: 0 0 .5em; }
+.v-cite { display: inline-flex; align-items: center; gap: 2px; background: #e6edfb; color: #0b3d91; border: 1px solid #b7ccf7; border-radius: 4px; padding: 0 4px; font-family: var(--ui); font-size: 11.5px; vertical-align: baseline; text-indent: 0; user-select: none; }
+.v-cite-x { border: 0; background: transparent; color: #5c75a8; padding: 0 2px; font-size: 12px; line-height: 1; cursor: pointer; }
+.v-cite-x:hover { color: var(--danger); }
+
+.blk-menu { position: fixed; z-index: 50; min-width: 195px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.16); padding: 5px; display: flex; flex-direction: column; gap: 2px; }
+.blk-menu button { text-align: left; border: 0; background: transparent; padding: 6px 10px; border-radius: 5px; font-size: 13px; }
+.blk-menu button:hover { background: var(--accent-soft); color: var(--accent); }
+.blk-menu button.danger:hover { background: #fdecea; color: var(--danger); }
+.blk-menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 2px; }

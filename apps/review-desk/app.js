@@ -7,6 +7,7 @@ import { storageKey, signIn, freshSession, signedUrl } from "./lib/supabase.js";
 import { BANK_PATH, MENDELEY_PATH, UNREVIEWED, REVIEWED_LABEL, insertSnippet, citedKeys, parseMendeleyBib, libraryRows, bankPassages, matches, approvePassage, addPassage, splitSentences, usedIn, verifiedKeys } from "./lib/citations.js";
 import { t, kindText } from "./lib/i18n.js";
 import { wrapSelection, prefixLines, insertAtCursor, buildTableTypst, buildFigureTypst, buildEquationTypst, MATH_SYMBOLS, MATH_TEMPLATES } from "./lib/editor-tools.js";
+import { sliceLines, spliceFileLines, insertAfterLine, classifyBlock, extractHeadingParts, typstInlineToVisualHtml, visualNodesToTypst } from "./lib/visual-editor.js";
 
 const LOCK_PATH = "thesis/typst/structure.lock.json";
 const CSL_PATH = "thesis/references/REFERENCES_REVIEWED.csl.json";
@@ -29,6 +30,7 @@ const S = {
   gh: null, ref: null, commit: null, lock: null, csl: null, files: new Map(), result: null,
   marks: [], markState: "open", markKind: "", markPart: "", markBlock: null,
   labelsReady: false, images: new Map(), sel: null, view: "read", editor: null, pdfLoadedFor: null, pdfBlobUrl: null,
+  writeMode: false, inline: null, insertTarget: { mode: "editor" },
   cites: { loadedFor: null, query: "", filter: "all" }, activeMark: null, restore: null, bank: null,
 };
 
@@ -99,7 +101,19 @@ function applyLang() {
   $("citeDlgTitle").textContent = tr("citeTitle");
   $("citeSearch").placeholder = tr("citeSearchPh");
   $("citeCancel").textContent = tr("closeBtn");
+  // Write Mode & Block Menu
+  $("writeModeBtn").textContent = S.writeMode ? tr("writeModeOn") : tr("writeModeBtn");
+  $("writeBanner").textContent = tr("writeBanner");
+  $("bmPara").textContent = tr("bmPara");
+  $("bmH2").textContent = tr("bmH2");
+  $("bmH3").textContent = tr("bmH3");
+  $("bmImage").textContent = tr("bmImage");
+  $("bmTable").textContent = tr("bmTable");
+  $("bmMath").textContent = tr("bmMath");
+  $("bmCode").textContent = tr("bmCode");
+  $("bmDelete").textContent = tr("bmDelete");
   // Update gutter buttons already rendered
+  document.querySelectorAll('.gutter button[data-act="add"]').forEach((b) => { b.title = tr("addBlockTitle"); });
   document.querySelectorAll('.gutter button[data-act="mark"]').forEach((b) => { b.textContent = tr("markBtn"); });
   document.querySelectorAll('.gutter button[data-act="edit"]').forEach((b) => { b.textContent = tr("editBtn"); });
   if (!$("side").classList.contains("hidden") && $("side").dataset.mode === "marks") showMarks();
@@ -355,15 +369,27 @@ function addPdfIcons(root) {
 }
 
 function decorate(root) {
+  const byId = new Map((S.result?.blocks || []).map((b) => [b.id, b]));
   for (const el of root.querySelectorAll(".blk[data-file]")) {
+    const block = byId.get(el.id);
+    if (block) {
+      const raw = sliceLines(S.files.get(block.file) || "", block.startLine, block.endLine);
+      el.dataset.vkind = classifyBlock(block, raw);
+    }
     const g = document.createElement("span");
     g.className = "gutter";
-    g.innerHTML = `<button data-act="mark" title="${escapeHtml(tr("markBtn"))}">${escapeHtml(tr("markBtn"))}</button><button data-act="edit" title="${escapeHtml(tr("editBtn"))}">${escapeHtml(tr("editBtn"))}</button>`;
+    g.innerHTML = `<button data-act="add" class="add-blk-btn" title="${escapeHtml(tr("addBlockTitle"))}">+</button><button data-act="mark" title="${escapeHtml(tr("markBtn"))}">${escapeHtml(tr("markBtn"))}</button><button data-act="edit" title="${escapeHtml(tr("editBtn"))}">${escapeHtml(tr("editBtn"))}</button>`;
     el.prepend(g);
   }
 }
 
-$("doc").addEventListener("click", (ev) => {
+$("doc").addEventListener("click", async (ev) => {
+  // Inside active inline editor
+  if (S.inline && S.inline.el.contains(ev.target)) {
+    const rmCite = ev.target.closest(".v-cite-x");
+    if (rmCite) { rmCite.closest(".v-cite")?.remove(); return; }
+    return;
+  }
   const pdfBtn = ev.target.closest(".cite-pdf");
   if (pdfBtn) {
     const list = pdfPassages(pdfBtn.dataset.key, pdfBtn.dataset.supp, pdfBtn.closest(".blk")?.textContent || "");
@@ -371,7 +397,7 @@ $("doc").addEventListener("click", (ev) => {
     return;
   }
   const citeEl = ev.target.closest(".cite[data-cite]");
-  if (citeEl && !window.getSelection()?.toString()) {
+  if (citeEl && !S.writeMode && !window.getSelection()?.toString()) {
     const list = pdfPassages(citeEl.dataset.cite, citeEl.dataset.supp || "", citeEl.closest(".blk")?.textContent || "");
     if (list.length) { openSource(citeEl.dataset.cite, list, 0); return; }
     const rec = (S.csl || []).find((r) => r.id === citeEl.dataset.cite);
@@ -379,15 +405,33 @@ $("doc").addEventListener("click", (ev) => {
     return;
   }
   const hl = ev.target.closest("mark.q-hl");
-  if (hl && !window.getSelection()?.toString()) { S.sideRequested = true; S.markBlock = hl.closest(".blk").id; S.markState = "open"; showMarks(); return; }
+  if (hl && !S.writeMode && !window.getSelection()?.toString()) { S.sideRequested = true; S.markBlock = hl.closest(".blk").id; S.markState = "open"; showMarks(); return; }
   const btn = ev.target.closest(".gutter button, .badge");
-  if (!btn) return;
-  const blk = btn.closest(".blk");
-  const block = S.result.blocks.find((b) => b.id === blk.id);
-  if (btn.classList.contains("badge")) { S.sideRequested = true; S.markBlock = block.id; S.markState = "open"; showMarks(); return; }
-  const sel = { file: block.file, startLine: block.startLine, endLine: block.endLine, quote: block.text.slice(0, 600), section: block.section };
-  if (btn.dataset.act === "mark") showMarkForm(sel);
-  else openEditor(block.file, block.startLine);
+  if (btn) {
+    const blk = btn.closest(".blk");
+    const block = S.result.blocks.find((b) => b.id === blk.id);
+    if (btn.classList.contains("badge")) { S.sideRequested = true; S.markBlock = block.id; S.markState = "open"; showMarks(); return; }
+    if (btn.dataset.act === "add") { openBlockMenu(btn, block); return; }
+    const sel = { file: block.file, startLine: block.startLine, endLine: block.endLine, quote: block.text.slice(0, 600), section: block.section };
+    if (btn.dataset.act === "mark") showMarkForm(sel);
+    else openEditor(block.file, block.startLine);
+    return;
+  }
+  // In Write Mode, clicking directly on an editable block opens inline visual editing on the paper
+  if (S.writeMode && !window.getSelection()?.toString()) {
+    const blk = ev.target.closest(".blk[data-file]");
+    if (!blk) return;
+    const block = S.result.blocks.find((b) => b.id === blk.id);
+    if (!block) return;
+    if (["paragraph", "heading", "placeholder"].includes(blk.dataset.vkind)) {
+      if (S.inline) await finishInlineEdit(true);
+      const freshEl = $(block.id) || blk;
+      const freshBlock = S.result.blocks.find((b) => b.file === block.file && b.startLine === block.startLine) || block;
+      startInlineEdit(freshEl, freshBlock);
+    } else {
+      openBlockMenu(blk, block);
+    }
+  }
 });
 
 function buildOutline() {
@@ -643,15 +687,15 @@ async function reloadText(sha) {
 }
 
 async function pollBranch() {
-  let sha = S.editor ? null : S.pendingCommit;
+  let sha = (S.editor || S.inline) ? null : S.pendingCommit;
   if (!sha) {
     const r = await S.gh.changed(`ref:${S.ref}`, S.gh.repoPath(`/git/ref/heads/${encodePath(S.ref)}`));
     if (r.same) return false;
     sha = r.data.object.sha;
   }
   if (sha === S.commit) return false;
-  if (S.editor) {
-    if (S.pendingCommit !== sha) { S.pendingCommit = sha; markUpdated("New version waiting; close the editor to load it"); }
+  if (S.editor || S.inline) {
+    if (S.pendingCommit !== sha) { S.pendingCommit = sha; markUpdated("New version waiting; finish editing to load it"); }
     return false;
   }
   S.pendingCommit = null;
@@ -1746,11 +1790,23 @@ $("edToolbar").addEventListener("click", (ev) => {
   if (fmt === "ul") return applyEditResult(prefixLines(text, a, b, "- ", "Poin pertama"));
   if (fmt === "ol") return applyEditResult(prefixLines(text, a, b, "+ ", "Item pertama"));
   const tool = btn.dataset.tool;
+  S.insertTarget = { mode: "editor" };
   if (tool === "image") openImageDialog();
   else if (tool === "table") openTableDialog();
   else if (tool === "math") openMathDialog();
   else if (tool === "cite") openCiteDialog();
 });
+
+async function commitInsertedSnippet(snippet) {
+  if (S.insertTarget?.mode === "inline-block" && S.insertTarget.block) {
+    const blk = S.insertTarget.block;
+    S.insertTarget = { mode: "editor" };
+    await mutateFileBlock(blk.file, (text) => insertAfterLine(text, blk.endLine, snippet), `Insert block in ${partName(blk.file)}`);
+    return;
+  }
+  const ta = $("edText");
+  applyEditResult(insertAtCursor(ta.value, ta.selectionStart, ta.selectionEnd, snippet));
+}
 
 // 1. Image upload & insert dialog
 let pendingImg = null;
@@ -1791,8 +1847,7 @@ $("imgInsert").onclick = async () => {
       width: $("imgWidth").value,
       source: $("imgSource").value.trim(),
     });
-    const ta = $("edText");
-    applyEditResult(insertAtCursor(ta.value, ta.selectionStart, ta.selectionEnd, snippet));
+    await commitInsertedSnippet(snippet);
     $("imgDlg").close();
     toast(`${S.lang === "en" ? "Image uploaded" : "Gambar diunggah"}: <code>${escapeHtml(res.filename)}</code>`);
   } catch (e) {
@@ -1829,11 +1884,10 @@ $("tabDelRow").onclick = () => { if (tabRows.length > 1) { tabRows.pop(); render
 $("tabAddCol").onclick = () => { tabRows.forEach((r, i) => r.push(i === 0 ? `Kolom ${r.length + 1}` : "")); renderTabGrid(); };
 $("tabDelCol").onclick = () => { if ((tabRows[0]?.length || 0) > 1) { tabRows.forEach((r) => r.pop()); renderTabGrid(); } };
 $("tabCancel").onclick = () => $("tableDlg").close();
-$("tabInsert").onclick = () => {
+$("tabInsert").onclick = async () => {
   const snippet = buildTableTypst({ rows: tabRows, caption: $("tabCaption").value.trim() || "Judul Tabel", hasHeader: $("tabHeader").checked });
-  const ta = $("edText");
-  applyEditResult(insertAtCursor(ta.value, ta.selectionStart, ta.selectionEnd, snippet));
   $("tableDlg").close();
+  await commitInsertedSnippet(snippet);
 };
 
 // 3. Visual Equation builder dialog
@@ -1872,12 +1926,11 @@ $("mathSymbols").onclick = (ev) => {
 $("mathExpr").addEventListener("input", updateMathPreview);
 $("mathMode").addEventListener("change", updateMathPreview);
 $("mathCancel").onclick = () => $("mathDlg").close();
-$("mathInsert").onclick = () => {
+$("mathInsert").onclick = async () => {
   const snippet = buildEquationTypst({ expr: $("mathExpr").value, display: $("mathMode").value === "display" });
   if (!snippet) return;
-  const ta = $("edText");
-  applyEditResult(insertAtCursor(ta.value, ta.selectionStart, ta.selectionEnd, snippet));
   $("mathDlg").close();
+  await commitInsertedSnippet(snippet);
 };
 
 // 4. Citation picker dialog
@@ -1903,13 +1956,253 @@ $("citeCancel").onclick = () => $("citeDlg").close();
 $("citeResults").onclick = (ev) => {
   const item = ev.target.closest("button[data-id]");
   if (!item) return;
+  const key = item.dataset.id;
+  if (S.insertTarget?.mode === "inline-cite" && S.inline) {
+    insertCiteChipInline(key, S.insertTarget.range);
+    S.insertTarget = { mode: "editor" };
+    $("citeDlg").close();
+    return;
+  }
   const ta = $("edText");
-  applyEditResult(insertAtCursor(ta.value, ta.selectionStart, ta.selectionEnd, `#cite(<${item.dataset.id}>)`));
+  applyEditResult(insertAtCursor(ta.value, ta.selectionStart, ta.selectionEnd, `#cite(<${key}>)`));
   $("citeDlg").close();
 };
+
+// ---------- inline visual write mode (Approach B: Notion/Word-like on paper) ----------
+
+function setWriteMode(on) {
+  S.writeMode = !!on;
+  document.body.classList.toggle("write-mode", S.writeMode);
+  $("writeModeBtn").classList.toggle("on", S.writeMode);
+  $("writeModeBtn").textContent = S.writeMode ? tr("writeModeOn") : tr("writeModeBtn");
+  $("writeBanner").classList.toggle("hidden", !S.writeMode);
+  $("selbar").classList.add("hidden");
+  closeBlockMenu();
+  if (S.writeMode && S.view !== "read") setView("read");
+  if (!S.writeMode && S.inline) finishInlineEdit(true);
+}
+$("writeModeBtn").onclick = () => setWriteMode(!S.writeMode);
+
+async function mutateFileBlock(file, transform, message) {
+  const anchor = readingAnchor();
+  const meta = await S.gh.fileMeta(file, S.ref);
+  const current = meta.content ? decodeBase64Utf8(meta.content) : await S.gh.fileText(file, S.ref);
+  const next = transform(current);
+  if (next === current) return false;
+  await commitFile({ path: file, text: next, sha: meta.sha, message, branchName: partLabel(file) || "edit", prBody: message });
+  restoreAnchor(anchor);
+  return true;
+}
+
+function insertCiteChipInline(key, savedRange) {
+  if (!S.inline) return;
+  const ed = S.inline.editEl;
+  ed.focus();
+  const rec = (S.csl || []).find((r) => r.id === key);
+  const label = rec ? citeLabel(rec) : key;
+  const chip = document.createElement("span");
+  chip.className = "v-cite";
+  chip.dataset.cite = key;
+  chip.contentEditable = "false";
+  chip.innerHTML = `(${escapeHtml(label)})<button type="button" class="v-cite-x" tabindex="-1" title="×">×</button>`;
+  const space = document.createTextNode(" ");
+  const sel = window.getSelection();
+  if (savedRange && ed.contains(savedRange.commonAncestorContainer)) {
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+    savedRange.deleteContents();
+    savedRange.insertNode(space);
+    savedRange.insertNode(chip);
+    savedRange.setStartAfter(space);
+    savedRange.collapse(true);
+  } else {
+    ed.appendChild(document.createTextNode(" "));
+    ed.appendChild(chip);
+    ed.appendChild(space);
+  }
+}
+
+function startInlineEdit(blkEl, block, selectAll = false) {
+  closeBlockMenu();
+  const fileText = S.files.get(block.file) || "";
+  const raw = sliceLines(fileText, block.startLine, block.endLine);
+  const kind = classifyBlock(block, raw);
+  if (!["paragraph", "heading", "placeholder"].includes(kind)) return;
+
+  const bibMap = new Map((S.csl || []).map((r) => [r.id, r]));
+  let headingPrefix = "";
+  let initialHtml = "";
+  if (kind === "placeholder") {
+    initialHtml = "";
+  } else if (kind === "heading") {
+    const hp = extractHeadingParts(raw);
+    headingPrefix = hp ? `${hp.hashes} ` : "== ";
+    initialHtml = hp ? typstInlineToVisualHtml(hp.text, bibMap) : "";
+  } else {
+    initialHtml = typstInlineToVisualHtml(raw, bibMap);
+  }
+
+  const originalHtml = blkEl.innerHTML;
+  blkEl.classList.add("v-editing");
+
+  const bar = document.createElement("div");
+  bar.className = "v-bar";
+  bar.innerHTML = `
+    ${kind === "heading" ? "" : `<button type="button" data-vact="bold" title="${escapeHtml(tr("tbBold"))}"><b>B</b></button><button type="button" data-vact="italic" title="${escapeHtml(tr("tbItalic"))}"><i>I</i></button><button type="button" data-vact="cite">❝ ${escapeHtml(tr("tbCite"))}</button><span class="v-sep"></span>`}
+    <span class="v-spacer"></span>
+    <button type="button" data-vact="code">${escapeHtml(tr("vCode"))}</button>
+    <button type="button" data-vact="cancel">${escapeHtml(tr("vCancel"))}</button>
+    <button type="button" data-vact="save" class="primary">${escapeHtml(tr("vSave"))}</button>
+  `;
+
+  const ed = document.createElement("div");
+  ed.className = "v-editable";
+  ed.contentEditable = "true";
+  ed.dataset.ph = tr("vPlaceholderPh");
+  ed.innerHTML = initialHtml;
+
+  blkEl.innerHTML = "";
+  blkEl.appendChild(bar);
+  blkEl.appendChild(ed);
+
+  S.inline = { block, el: blkEl, kind, raw, headingPrefix, originalHtml, editEl: ed, barEl: bar };
+
+  bar.addEventListener("mousedown", (ev) => {
+    // Keep selection inside contenteditable when clicking B / I / Cite
+    if (ev.target.closest("button[data-vact='bold'], button[data-vact='italic'], button[data-vact='cite']")) ev.preventDefault();
+  });
+  bar.addEventListener("click", async (ev) => {
+    const b = ev.target.closest("button[data-vact]");
+    if (!b) return;
+    ev.stopPropagation();
+    const act = b.dataset.vact;
+    if (act === "bold") { document.execCommand("bold"); ed.focus(); }
+    else if (act === "italic") { document.execCommand("italic"); ed.focus(); }
+    else if (act === "cite") {
+      const sel = window.getSelection();
+      const range = sel && sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+      S.insertTarget = { mode: "inline-cite", range };
+      openCiteDialog();
+    } else if (act === "code") {
+      const target = S.inline.block;
+      cancelInlineEdit();
+      openEditor(target.file, target.startLine);
+    } else if (act === "cancel") cancelInlineEdit();
+    else if (act === "save") await finishInlineEdit(true);
+  });
+
+  ed.addEventListener("keydown", async (ev) => {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") {
+      ev.preventDefault();
+      await finishInlineEdit(true);
+    } else if (ev.key === "Escape") {
+      ev.preventDefault();
+      cancelInlineEdit();
+    } else if (ev.key === "Enter" && kind === "heading") {
+      ev.preventDefault();
+      const targetFile = block.file;
+      const afterLine = block.endLine;
+      await finishInlineEdit(true);
+      await addBlockAndEdit(targetFile, afterLine, "#placeholder()", false);
+    }
+  });
+
+  ed.focus();
+  if (selectAll && ed.firstChild) {
+    const range = document.createRange();
+    range.selectNodeContents(ed);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+}
+
+function cancelInlineEdit() {
+  if (!S.inline) return;
+  const { el, originalHtml } = S.inline;
+  el.classList.remove("v-editing");
+  el.innerHTML = originalHtml;
+  S.inline = null;
+}
+
+async function finishInlineEdit(save = true) {
+  if (!S.inline) return;
+  const cur = S.inline;
+  if (!save) { cancelInlineEdit(); return; }
+  const serialized = visualNodesToTypst(cur.editEl);
+  let nextBlock = serialized;
+  if (cur.kind === "heading") {
+    const single = serialized.replace(/\n+/g, " ").trim();
+    nextBlock = single ? `${cur.headingPrefix}${single}` : cur.raw;
+  } else if (!serialized && cur.kind === "placeholder") {
+    cancelInlineEdit();
+    return;
+  }
+  S.inline = null;
+  if (nextBlock === cur.raw.trim()) {
+    cur.el.classList.remove("v-editing");
+    cur.el.innerHTML = cur.originalHtml;
+    return;
+  }
+  try {
+    await mutateFileBlock(cur.block.file, (text) => spliceFileLines(text, cur.block.startLine, cur.block.endLine, nextBlock), `Edit ${partName(cur.block.file)}`);
+    toast(tr("vSavedToast"), 3000);
+  } catch (e) {
+    writeError(e);
+  }
+}
+
+async function addBlockAndEdit(file, afterLine, snippet, selectAll = false) {
+  await mutateFileBlock(file, (text) => insertAfterLine(text, afterLine, snippet), `Add block in ${partName(file)}`);
+  const created = S.result.blocks.find((b) => b.file === file && b.startLine > afterLine);
+  if (created && $(created.id)) {
+    startInlineEdit($(created.id), created, selectAll);
+  }
+}
+
+// Notion-style "+" block inserter menu
+let menuBlock = null;
+function openBlockMenu(anchorEl, block) {
+  menuBlock = block;
+  const menu = $("blkMenu");
+  menu.classList.remove("hidden");
+  const r = anchorEl.getBoundingClientRect();
+  const top = Math.min(window.innerHeight - menu.offsetHeight - 12, Math.max(54, r.bottom + 4));
+  const left = Math.min(window.innerWidth - menu.offsetWidth - 12, Math.max(12, r.left));
+  menu.style.top = `${top}px`;
+  menu.style.left = `${left}px`;
+}
+function closeBlockMenu() {
+  $("blkMenu").classList.add("hidden");
+  menuBlock = null;
+}
+document.addEventListener("click", (ev) => {
+  if (!$("blkMenu").classList.contains("hidden") && !ev.target.closest("#blkMenu, .add-blk-btn")) closeBlockMenu();
+});
+$("blkMenu").addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button[data-bm]");
+  if (!b || !menuBlock) return;
+  const target = menuBlock;
+  closeBlockMenu();
+  if (S.inline) await finishInlineEdit(true);
+  const act = b.dataset.bm;
+  if (act === "para") return addBlockAndEdit(target.file, target.endLine, "#placeholder()", false);
+  if (act === "h2") return addBlockAndEdit(target.file, target.endLine, "== Judul Subbab Baru", true);
+  if (act === "h3") return addBlockAndEdit(target.file, target.endLine, "=== Judul Sub-subbab Baru", true);
+  if (act === "image") { S.insertTarget = { mode: "inline-block", block: target }; return openImageDialog(); }
+  if (act === "table") { S.insertTarget = { mode: "inline-block", block: target }; return openTableDialog(); }
+  if (act === "math") { S.insertTarget = { mode: "inline-block", block: target }; return openMathDialog(); }
+  if (act === "code") return openEditor(target.file, target.startLine);
+  if (act === "delete") {
+    const raw = sliceLines(S.files.get(target.file) || "", target.startLine, target.endLine).trim();
+    if (raw !== "#placeholder()" && !confirm(tr("vDeleteConfirm"))) return;
+    await mutateFileBlock(target.file, (text) => spliceFileLines(text, target.startLine, target.endLine, ""), `Delete block in ${partName(target.file)}`);
+    toast(tr("vDeletedToast"), 3000);
+  }
+});
 
 // ---------- start ----------
 
 applyLang();
-window.addEventListener("beforeunload", (e) => { if (S.editor && $("edText").value !== S.editor.original) e.preventDefault(); });
+window.addEventListener("beforeunload", (e) => { if ((S.editor && $("edText").value !== S.editor.original) || S.inline) e.preventDefault(); });
 connect();
