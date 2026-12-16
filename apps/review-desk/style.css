@@ -32,19 +32,20 @@ a { color: var(--accent); }
 /* ---------- top bar ---------- */
 header.top {
   position: fixed; inset: 0 0 auto 0; height: 48px; z-index: 30;
-  display: flex; align-items: center; gap: 10px; padding: 0 12px;
-  background: var(--panel); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; padding: 0 12px;
+  background: var(--panel); border-bottom: 1px solid var(--line); overflow: hidden;
 }
-header.top .brand { font-weight: 650; white-space: nowrap; }
+header.top button { white-space: nowrap; flex: none; }
+header.top .brand { font-weight: 650; white-space: nowrap; flex: none; }
 header.top .brand small { font-weight: 400; color: var(--muted); margin-left: 6px; }
-header.top .spacer { flex: 1; }
+header.top .spacer { flex: 1; min-width: 4px; }
 .tabs { flex: none; display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-.tabs button { border: 0; border-radius: 0; padding: 5px 12px; }
+.tabs button { border: 0; border-radius: 0; padding: 5px 10px; }
 .tabs button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-#refSelect { max-width: 220px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-#updated { font-size: 12px; color: var(--muted); white-space: nowrap; transition: opacity .6s; opacity: .55; }
+#refSelect { max-width: 200px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+#updated { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; transition: opacity .6s; opacity: .55; }
 #updated.flash { color: #1a7f37; opacity: 1; }
-#status { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30vw; }
+#status { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
 #marksBtn .count { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 11px; margin-left: 4px; }
 
 /* ---------- layout ---------- */
