@@ -201,6 +201,46 @@ def csl_to_bibtex(records):
     return "\n\n".join(entries) + ("\n" if entries else "")
 
 
+def format_typst_error(raw_msg):
+    """Turn raw Typst compiler diagnostics into a concise, human-friendly message."""
+    msg = str(raw_msg or "").strip()
+    m_loc = re.search(r"([\w./\\-]+\.typ):(\d+):(\d+)", msg)
+    m_err = re.search(r"error:\s*(.+)", msg)
+    reason = m_err.group(1).strip() if m_err else msg.splitlines()[0] if msg else "Gagal meng-compile dokumen."
+    if m_loc:
+        fname = Path(m_loc.group(1)).name
+        line = m_loc.group(2)
+        return f"Kesalahan di {fname} baris {line}: {reason}"
+    return f"Gagal compile PDF: {reason}"
+
+
+ALLOWED_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
+MAX_IMAGE_BYTES = 10 * 1024 * 1024
+
+
+def save_uploaded_image(repo, filename, b64_data):
+    """Save an uploaded image safely into thesis/typst/figures/uploads/."""
+    ext = Path(filename or "").suffix.lower()
+    if ext not in ALLOWED_IMAGE_EXTS:
+        return 400, {"message": f"Format gambar tidak didukung ({ext or 'kosong'}). Gunakan PNG, JPG, WEBP, atau SVG."}
+    try:
+        raw = base64.b64decode(b64_data, validate=True)
+    except Exception:
+        return 400, {"message": "Data gambar base64 tidak valid."}
+    if not raw or len(raw) > MAX_IMAGE_BYTES:
+        return 400, {"message": "Ukuran gambar kosong atau melebihi batas 10 MB."}
+    stem = re.sub(r"[^a-zA-Z0-9_-]+", "_", Path(filename).stem).strip("_")[:50] or "gambar"
+    up_dir = repo / "thesis" / "typst" / "figures" / "uploads"
+    up_dir.mkdir(parents=True, exist_ok=True)
+    target = up_dir / f"{stem}{ext}"
+    if target.exists():
+        stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+        target = up_dir / f"{stem}_{stamp}{ext}"
+    target.write_bytes(raw)
+    rel = target.relative_to(repo).as_posix()
+    return 201, {"path": rel, "rel_from_chapter": f"../figures/uploads/{target.name}", "filename": target.name}
+
+
 def build_local_pdf(repo):
     """Compile thesis/typst/main.typ into build/thesis.pdf and write build/build.json."""
     lock_file = repo / "thesis" / "typst" / "structure.lock.json"
@@ -228,7 +268,7 @@ def build_local_pdf(repo):
             ignored = ("liberation serif", "tex gyre termes", "times new roman")
             warnings_text = "\n".join(str(w) for w in warnings if not any(f in str(w).lower() for f in ignored))
         except Exception as exc:
-            return 422, {"error": f"Typst compile error: {exc}"}
+            return 422, {"error": format_typst_error(exc), "detail": str(exc).strip()}
     elif shutil.which("typst"):
         proc = subprocess.run(
             ["typst", "compile", "--root", str(repo), str(main_file), str(pdf_out)],
@@ -238,7 +278,8 @@ def build_local_pdf(repo):
         ver_proc = subprocess.run(["typst", "--version"], capture_output=True, text=True)
         typst_ver = ver_proc.stdout.strip().replace("typst ", "")
         if proc.returncode != 0:
-            return 422, {"error": (proc.stderr or proc.stdout or "Typst compile failed").strip()}
+            raw_err = (proc.stderr or proc.stdout or "Typst compile failed").strip()
+            return 422, {"error": format_typst_error(raw_err), "detail": raw_err}
         warnings_text = proc.stderr.strip()
     else:
         return 501, {
@@ -317,6 +358,9 @@ def make_handler(repo, root_map):
                 self.send_response(200)
                 self.send_header("Content-Type", ctype)
                 self.send_header("Content-Length", str(len(data)))
+                if (query.get("download") or [""])[0] in ("1", "true"):
+                    dl_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", (query.get("filename") or [target.name])[0]) or target.name
+                    self.send_header("Content-Disposition", f'attachment; filename="{dl_name}"')
                 self.end_headers()
                 self.wfile.write(data)
                 return
@@ -400,6 +444,14 @@ def make_handler(repo, root_map):
 
             if path == "/api/build-pdf":
                 code, payload = build_local_pdf(repo)
+                return self.send_json(code, payload)
+
+            if path == "/api/upload-image":
+                try:
+                    body = self.read_json_body()
+                except Exception as exc:
+                    return self.send_json(400, {"message": f"Invalid JSON: {exc}"})
+                code, payload = save_uploaded_image(repo, body.get("filename", ""), body.get("data", ""))
                 return self.send_json(code, payload)
 
             if path == "/api/marks":

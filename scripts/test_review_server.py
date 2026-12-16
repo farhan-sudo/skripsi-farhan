@@ -182,6 +182,33 @@ class ReviewServerApiTest(unittest.TestCase):
         self.assertIn("year = {2025}", bib)
         self.assertIn("journal = {Jurnal Contoh}", bib)
 
+    def test_upload_image_and_pdf_download_header(self):
+        tiny_png = base64.b64encode(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR").decode("ascii")
+        st, _, raw = self.req("POST", "/api/upload-image", body={"filename": "diagram saya.png", "data": tiny_png})
+        self.assertEqual(st, 201)
+        res = json.loads(raw)
+        self.assertEqual(res["path"], "thesis/typst/figures/uploads/diagram_saya.png")
+        self.assertEqual(res["rel_from_chapter"], "../figures/uploads/diagram_saya.png")
+        self.assertTrue((self.root / res["path"]).is_file())
+
+        # Reject non-image extension
+        st_bad, _, _ = self.req("POST", "/api/upload-image", body={"filename": "hack.exe", "data": tiny_png})
+        self.assertEqual(st_bad, 400)
+
+        # Download attachment header on build/thesis.pdf
+        (self.root / "build").mkdir(exist_ok=True)
+        (self.root / "build" / "thesis.pdf").write_bytes(b"%PDF-1.4\n")
+        st_dl, hdr_dl, _ = self.req("GET", "/api/file?path=local/thesis.pdf&download=1&filename=skripsi.pdf")
+        self.assertEqual(st_dl, 200)
+        self.assertIn("attachment", hdr_dl.get("Content-Disposition", ""))
+        self.assertIn("skripsi.pdf", hdr_dl.get("Content-Disposition", ""))
+
+    def test_format_typst_error(self):
+        msg = rs.format_typst_error("error: unclosed delimiter\n  ┌─ thesis/typst/chapters/bab-2.typ:42:5")
+        self.assertIn("bab-2.typ", msg)
+        self.assertIn("42", msg)
+        self.assertIn("unclosed delimiter", msg)
+
 
 if __name__ == "__main__":
     unittest.main()

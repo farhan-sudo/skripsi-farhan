@@ -10,19 +10,20 @@
 <body>
   <header class="top">
     <button class="ghost" id="outlineBtn" title="Outline">☰</button>
-    <div class="brand">Review Desk<small>skripsi</small></div>
+    <div class="brand">Review Desk<small id="brandSub">skripsi</small></div>
     <div class="tabs" role="tablist">
-      <button id="tabRead" class="on" role="tab">Read</button>
-      <button id="tabPages" role="tab">Pages</button>
-      <button id="tabCites" role="tab" title="Quotations, paraphrases and the reference library">Citations</button>
+      <button id="tabRead" class="on" role="tab">Baca</button>
+      <button id="tabPages" role="tab">Halaman PDF</button>
+      <button id="tabCites" role="tab" title="Kutipan, parafrase, dan daftar pustaka">Sitasi</button>
     </div>
     <select id="refSelect" title="Branch to review"></select>
-    <button class="ghost" id="refreshBtn" title="Reload text and marks from GitHub now (keeps your place)">↻ Refresh</button>
+    <button class="ghost" id="refreshBtn" title="Muat ulang naskah dan catatan">↻ Segarkan</button>
     <span id="status"></span>
-    <span id="updated" class="updated" title="The page checks GitHub every 25 seconds while this tab is open"></span>
+    <span id="updated" class="updated" title="Otomatis menyegarkan perubahan"></span>
     <span class="spacer"></span>
-    <button id="marksBtn" title="Review marks">Marks<span class="count" id="markCount">0</span></button>
-    <button class="ghost" id="settingsBtn" title="Settings">⚙︎</button>
+    <button id="marksBtn" title="Catatan revisi"><span id="marksBtnLabel">Catatan</span><span class="count" id="markCount">0</span></button>
+    <button class="ghost lang-btn" id="langBtn" title="Ganti Bahasa / Switch Language">ID</button>
+    <button class="ghost" id="settingsBtn" title="Pengaturan">⚙︎</button>
   </header>
 
   <main>
@@ -41,11 +42,25 @@
 
   <div id="editor" class="hidden">
     <div class="bar">
-      <button id="edClose">← Back</button>
+      <button id="edClose">← Kembali</button>
       <span class="file" id="edFile"></span>
       <span class="muted" id="edLines"></span>
       <input id="edMessage" placeholder="Describe the change (becomes the commit and PR title)">
-      <button class="primary" id="edSave">Propose change</button>
+      <button class="primary" id="edSave">Simpan</button>
+    </div>
+    <div class="ed-toolbar" id="edToolbar" role="toolbar" aria-label="Editor formatting">
+      <button type="button" data-fmt="bold" title="Tebal / Bold"><b>B</b></button>
+      <button type="button" data-fmt="italic" title="Miring / Italic"><i>I</i></button>
+      <span class="tb-sep"></span>
+      <button type="button" data-fmt="h2" id="tbH2">Subbab</button>
+      <button type="button" data-fmt="h3" id="tbH3">Sub-subbab</button>
+      <button type="button" data-fmt="ul" id="tbList">• Poin</button>
+      <button type="button" data-fmt="ol" id="tbNumList">1. Nomor</button>
+      <span class="tb-sep"></span>
+      <button type="button" data-tool="image" id="tbImage">🖼 Gambar</button>
+      <button type="button" data-tool="table" id="tbTable">▦ Tabel</button>
+      <button type="button" data-tool="math" id="tbMath">∑ Rumus</button>
+      <button type="button" data-tool="cite" id="tbCite">❝ Sitasi</button>
     </div>
     <div class="warn hidden" id="edWarn"></div>
     <div class="split">
@@ -53,6 +68,76 @@
       <div class="preview"><div class="doc" id="edPreview"></div></div>
     </div>
   </div>
+
+  <dialog id="imgDlg" aria-labelledby="imgDlgTitle">
+    <h2 id="imgDlgTitle">Sisipkan Gambar</h2>
+    <label for="imgFile" id="imgFileLabel">Pilih file gambar (.png, .jpg, .webp, .svg)</label>
+    <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+    <div id="imgPreviewWrap" class="img-prev hidden"><img id="imgPreview" alt="Preview"></div>
+    <label for="imgCaption" id="imgCaptionLabel">Keterangan gambar (Caption)</label>
+    <input id="imgCaption" placeholder="Contoh: Skema pendinginan panel surya">
+    <label for="imgSource" id="imgSourceLabel">Sumber (opsional)</label>
+    <input id="imgSource" placeholder="Contoh: Dokumentasi pribadi atau #cite(<kunci>)">
+    <label for="imgWidth" id="imgWidthLabel">Lebar gambar</label>
+    <select id="imgWidth">
+      <option value="50%">Kecil (50%)</option>
+      <option value="75%" selected>Sedang (75%)</option>
+      <option value="90%">Besar (90%)</option>
+    </select>
+    <p class="err" id="imgErr"></p>
+    <div class="row">
+      <button type="button" id="imgCancel">Batal</button>
+      <button type="button" id="imgInsert" class="primary">Sisipkan</button>
+    </div>
+  </dialog>
+
+  <dialog id="tableDlg" aria-labelledby="tableDlgTitle">
+    <h2 id="tableDlgTitle">Sisipkan Tabel</h2>
+    <label for="tabCaption" id="tabCaptionLabel">Judul tabel (Caption)</label>
+    <input id="tabCaption" placeholder="Contoh: Hasil pengujian sistem pendingin">
+    <div class="tab-controls">
+      <button type="button" id="tabAddRow">+ Baris</button>
+      <button type="button" id="tabDelRow">- Baris</button>
+      <button type="button" id="tabAddCol">+ Kolom</button>
+      <button type="button" id="tabDelCol">- Kolom</button>
+      <label class="inline-chk"><input type="checkbox" id="tabHeader" checked> <span id="tabHeaderLabel">Baris pertama sebagai header tabel</span></label>
+    </div>
+    <div class="tab-grid-wrap"><table id="tabGrid" class="tab-grid"></table></div>
+    <div class="row">
+      <button type="button" id="tabCancel">Batal</button>
+      <button type="button" id="tabInsert" class="primary">Sisipkan</button>
+    </div>
+  </dialog>
+
+  <dialog id="mathDlg" aria-labelledby="mathDlgTitle">
+    <h2 id="mathDlgTitle">Sisipkan Rumus (Equation)</h2>
+    <label for="mathMode" id="mathModeLabel">Posisi rumus</label>
+    <select id="mathMode">
+      <option value="display" id="mathOptDisplay">Tengah halaman (Display)</option>
+      <option value="inline" id="mathOptInline">Di dalam kalimat (Inline)</option>
+    </select>
+    <label id="mathTemplatesLabel">Template cepat</label>
+    <div id="mathTemplates" class="math-chips"></div>
+    <label id="mathSymbolsLabel">Klik simbol untuk menyisipkan</label>
+    <div id="mathSymbols" class="math-chips"></div>
+    <label for="mathExpr" id="mathInputLabel">Ekspresi rumus (format Typst math)</label>
+    <textarea id="mathExpr" rows="3" placeholder="P = V times I"></textarea>
+    <label id="mathPreviewLabel">Pratinjau rumus</label>
+    <div id="mathPrev" class="math-prev"></div>
+    <div class="row">
+      <button type="button" id="mathCancel">Batal</button>
+      <button type="button" id="mathInsert" class="primary">Sisipkan</button>
+    </div>
+  </dialog>
+
+  <dialog id="citeDlg" aria-labelledby="citeDlgTitle">
+    <h2 id="citeDlgTitle">Sisipkan Sitasi dari Daftar Pustaka</h2>
+    <input id="citeSearch" type="search" placeholder="Cari penulis, tahun, atau judul…">
+    <div id="citeResults" class="cite-picker-list"></div>
+    <div class="row">
+      <button type="button" id="citeCancel">Tutup</button>
+    </div>
+  </dialog>
 
   <dialog id="uses" aria-labelledby="usesTitle">
     <h2 id="usesTitle"></h2>
@@ -76,11 +161,16 @@
   </dialog>
 
   <dialog id="settings">
-    <h2>Pengaturan Penyimpanan</h2>
-    <label for="setMode">Mode penyimpanan</label>
+    <h2 id="settingsTitle">Pengaturan</h2>
+    <label for="setLang" id="setLangLabel">Bahasa antarmuka</label>
+    <select id="setLang">
+      <option value="id">Bahasa Indonesia (ID)</option>
+      <option value="en">English (EN)</option>
+    </select>
+    <label for="setMode" id="setModeLabel">Mode penyimpanan</label>
     <select id="setMode">
-      <option value="local">Lokal — Komputer ini (tanpa GitHub)</option>
-      <option value="github">GitHub — Repository online</option>
+      <option value="local" id="optModeLocal">Lokal — Komputer ini (tanpa GitHub)</option>
+      <option value="github" id="optModeGithub">GitHub — Repository online</option>
     </select>
     <p class="muted" id="localHint">Mode Lokal aktif: semua perubahan naskah, catatan (Marks), dan sitasi langsung tersimpan di folder komputer Anda tanpa perlu akun atau token GitHub.</p>
     <div id="ghFields">

@@ -1,10 +1,12 @@
 import { GitHub, encodePath } from "./lib/github.js";
 import { LocalClient } from "./lib/local.js";
-import { renderThesis, renderFile, resolveRefs, escapeHtml } from "./lib/typst-html.js";
+import { renderThesis, renderFile, renderInline, citeLabel, resolveRefs, escapeHtml } from "./lib/typst-html.js";
 import { MARK_KINDS, LABELS, kindLabel, buildIssue, parseIssue, locateMark, partLabel, sortMarks } from "./lib/marks.js";
 import { refUrl, findQuote, hasText } from "./lib/pdfquote.js";
 import { storageKey, signIn, freshSession, signedUrl } from "./lib/supabase.js";
 import { BANK_PATH, MENDELEY_PATH, UNREVIEWED, REVIEWED_LABEL, insertSnippet, citedKeys, parseMendeleyBib, libraryRows, bankPassages, matches, approvePassage, addPassage, splitSentences, usedIn, verifiedKeys } from "./lib/citations.js";
+import { t, kindText } from "./lib/i18n.js";
+import { wrapSelection, prefixLines, insertAtCursor, buildTableTypst, buildFigureTypst, buildEquationTypst, MATH_SYMBOLS, MATH_TEMPLATES } from "./lib/editor-tools.js";
 
 const LOCK_PATH = "thesis/typst/structure.lock.json";
 const CSL_PATH = "thesis/references/REFERENCES_REVIEWED.csl.json";
@@ -12,6 +14,7 @@ const BUILD_BRANCH = "review-build";
 const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
 const PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
 const CFG_KEY = "reviewDesk.cfg";
+const LANG_KEY = "reviewDesk.lang";
 const DEFAULTS = { mode: "local", token: "", repo: "farhan-sudo/skripsi-farhan", base: "main" };
 // Supabase (U44): project URL, anon/publishable key, bucket, e-mail and the session. Never the password.
 const SB_KEY = "reviewDesk.supabase";
@@ -22,10 +25,91 @@ const $ = (id) => document.getElementById(id);
 const S = {
   cfg: { ...DEFAULTS, ...JSON.parse(localStorage.getItem(CFG_KEY) || "{}") },
   sb: { ...SB_DEFAULTS, ...JSON.parse(localStorage.getItem(SB_KEY) || "{}") },
+  lang: localStorage.getItem(LANG_KEY) || "id",
   gh: null, ref: null, commit: null, lock: null, csl: null, files: new Map(), result: null,
   marks: [], markState: "open", markKind: "", markPart: "", markBlock: null,
-  labelsReady: false, images: new Map(), sel: null, view: "read", editor: null, pdfLoadedFor: null,
+  labelsReady: false, images: new Map(), sel: null, view: "read", editor: null, pdfLoadedFor: null, pdfBlobUrl: null,
   cites: { loadedFor: null, query: "", filter: "all" }, activeMark: null, restore: null, bank: null,
+};
+
+const tr = (key) => t(S.lang, key);
+
+function applyLang() {
+  document.documentElement.lang = S.lang;
+  $("brandSub").textContent = tr("brandSub");
+  $("tabRead").textContent = tr("tabRead");
+  $("tabPages").textContent = tr("tabPages");
+  $("tabCites").textContent = tr("tabCites");
+  $("refreshBtn").textContent = tr("refresh");
+  $("marksBtnLabel").textContent = tr("marksBtn");
+  $("langBtn").textContent = S.lang.toUpperCase();
+  $("selMark").textContent = tr("markBtn");
+  $("selEdit").textContent = tr("editBtn");
+  $("edClose").textContent = tr("backBtn");
+  $("edSave").textContent = S.gh?.isLocal ? tr("saveLocal") : S.ref?.startsWith("review/") ? tr("saveBranch") : tr("proposeChange");
+  // Toolbar labels
+  $("tbH2").textContent = tr("tbH2");
+  $("tbH3").textContent = tr("tbH3");
+  $("tbList").textContent = `• ${tr("tbList")}`;
+  $("tbNumList").textContent = `1. ${tr("tbNumList")}`;
+  $("tbImage").textContent = `🖼 ${tr("tbImage")}`;
+  $("tbTable").textContent = `▦ ${tr("tbTable")}`;
+  $("tbMath").textContent = `∑ ${tr("tbMath")}`;
+  $("tbCite").textContent = `❝ ${tr("tbCite")}`;
+  // Settings dialog
+  $("settingsTitle").textContent = tr("settingsTitle");
+  $("setLangLabel").textContent = tr("uiLang");
+  $("setModeLabel").textContent = tr("storageMode");
+  $("optModeLocal").textContent = tr("modeLocal");
+  $("optModeGithub").textContent = tr("modeGithub");
+  $("localHint").textContent = tr("localHint");
+  $("setSave").textContent = tr("saveConnect");
+  $("setForget").textContent = tr("forgetToken");
+  $("setCancel").textContent = tr("cancelBtn");
+  // Visual insert dialogs
+  $("imgDlgTitle").textContent = tr("imgTitle");
+  $("imgFileLabel").textContent = tr("imgFile");
+  $("imgCaptionLabel").textContent = tr("imgCaption");
+  $("imgCaption").placeholder = tr("imgCaptionPh");
+  $("imgSourceLabel").textContent = tr("imgSource");
+  $("imgSource").placeholder = tr("imgSourcePh");
+  $("imgWidthLabel").textContent = tr("imgWidth");
+  $("imgCancel").textContent = tr("cancelBtn");
+  $("imgInsert").textContent = tr("insertBtn");
+  $("tableDlgTitle").textContent = tr("tabTitle");
+  $("tabCaptionLabel").textContent = tr("tabCaption");
+  $("tabCaption").placeholder = tr("tabCaptionPh");
+  $("tabAddRow").textContent = tr("tabAddRow");
+  $("tabDelRow").textContent = tr("tabDelRow");
+  $("tabAddCol").textContent = tr("tabAddCol");
+  $("tabDelCol").textContent = tr("tabDelCol");
+  $("tabHeaderLabel").textContent = tr("tabHeaderOpt");
+  $("tabCancel").textContent = tr("cancelBtn");
+  $("tabInsert").textContent = tr("insertBtn");
+  $("mathDlgTitle").textContent = tr("mathTitle");
+  $("mathModeLabel").textContent = tr("mathMode");
+  $("mathOptDisplay").textContent = tr("mathDisplay");
+  $("mathOptInline").textContent = tr("mathInline");
+  $("mathTemplatesLabel").textContent = tr("mathTemplates");
+  $("mathSymbolsLabel").textContent = tr("mathSymbols");
+  $("mathInputLabel").textContent = tr("mathInput");
+  $("mathPreviewLabel").textContent = tr("mathPreview");
+  $("mathCancel").textContent = tr("cancelBtn");
+  $("mathInsert").textContent = tr("insertBtn");
+  $("citeDlgTitle").textContent = tr("citeTitle");
+  $("citeSearch").placeholder = tr("citeSearchPh");
+  $("citeCancel").textContent = tr("closeBtn");
+  // Update gutter buttons already rendered
+  document.querySelectorAll('.gutter button[data-act="mark"]').forEach((b) => { b.textContent = tr("markBtn"); });
+  document.querySelectorAll('.gutter button[data-act="edit"]').forEach((b) => { b.textContent = tr("editBtn"); });
+  if (!$("side").classList.contains("hidden") && $("side").dataset.mode === "marks") showMarks();
+  if (S.view === "pages") { S.pdfLoadedFor = null; loadPages(); }
+}
+
+$("langBtn").onclick = () => {
+  S.lang = S.lang === "id" ? "en" : "id";
+  localStorage.setItem(LANG_KEY, S.lang);
+  applyLang();
 };
 
 // ---------- small UI helpers ----------
@@ -66,6 +150,7 @@ function syncModeUi(mode) {
 }
 
 function openSettings(message = "") {
+  $("setLang").value = S.lang;
   $("setMode").value = S.cfg.mode || "local";
   syncModeUi($("setMode").value);
   $("setToken").value = S.cfg.token;
@@ -105,6 +190,12 @@ $("settingsBtn").onclick = () => openSettings();
 $("setCancel").onclick = () => $("settings").close();
 $("setForget").onclick = () => { S.cfg.token = ""; localStorage.setItem(CFG_KEY, JSON.stringify(S.cfg)); $("setToken").value = ""; toast("Token removed from this browser."); };
 $("setSave").onclick = async () => {
+  const newLang = $("setLang").value || "id";
+  if (newLang !== S.lang) {
+    S.lang = newLang;
+    localStorage.setItem(LANG_KEY, S.lang);
+    applyLang();
+  }
   S.cfg = {
     mode: $("setMode").value || "local",
     token: $("setToken").value.trim(),
@@ -267,7 +358,7 @@ function decorate(root) {
   for (const el of root.querySelectorAll(".blk[data-file]")) {
     const g = document.createElement("span");
     g.className = "gutter";
-    g.innerHTML = '<button data-act="mark" title="Mark this paragraph">Mark</button><button data-act="edit" title="Edit this paragraph">Edit</button>';
+    g.innerHTML = `<button data-act="mark" title="${escapeHtml(tr("markBtn"))}">${escapeHtml(tr("markBtn"))}</button><button data-act="edit" title="${escapeHtml(tr("editBtn"))}">${escapeHtml(tr("editBtn"))}</button>`;
     el.prepend(g);
   }
 }
@@ -694,7 +785,7 @@ function applyMarks() {
 
 function kindChip(kind) {
   const k = MARK_KINDS.find((x) => x.id === kind) || MARK_KINDS[MARK_KINDS.length - 1];
-  return `<span class="chip" style="background:#${k.color}33">${escapeHtml(k.label)}</span>`;
+  return `<span class="chip" style="background:#${k.color}33">${escapeHtml(kindText(S.lang, k.id, k.label))}</span>`;
 }
 
 function partName(file) {
@@ -705,6 +796,7 @@ function partName(file) {
 function showMarks() {
   const side = $("side");
   side.classList.remove("hidden");
+  side.dataset.mode = "marks";
   let list = S.result ? sortMarks(S.marks, S.result.blocks) : S.marks;
   if (S.markKind) list = list.filter((m) => m.kind === S.markKind);
   if (S.markPart) list = list.filter((m) => partLabel(m.file) === S.markPart);
@@ -713,28 +805,28 @@ function showMarks() {
   const parts = [...new Set(S.marks.map((m) => partLabel(m.file)).filter(Boolean))].sort();
   const keep = captureSide(side);
   side.innerHTML = `
-    <h3>Review marks<button class="ghost close" id="sideClose" title="Close">×</button></h3>
+    <h3>${escapeHtml(tr("marksHeading"))}<button class="ghost close" id="sideClose" title="${escapeHtml(tr("closeBtn"))}">×</button></h3>
     <div class="filters">
-      <select id="fState"><option value="open">Open</option><option value="applied">Selesai diproses (applied)</option><option value="closed">Closed</option><option value="all">All</option></select>
-      <select id="fKind"><option value="">All kinds</option>${MARK_KINDS.map((k) => `<option value="${k.id}">${escapeHtml(k.label)}</option>`).join("")}</select>
-      <select id="fPart"><option value="">Whole thesis</option>${parts.map((p) => `<option>${p}</option>`).join("")}</select>
+      <select id="fState"><option value="open">${escapeHtml(tr("stateOpen"))}</option><option value="applied">${escapeHtml(tr("stateApplied"))}</option><option value="closed">${escapeHtml(tr("stateClosed"))}</option><option value="all">${escapeHtml(tr("stateAll"))}</option></select>
+      <select id="fKind"><option value="">${escapeHtml(tr("allKinds"))}</option>${MARK_KINDS.map((k) => `<option value="${k.id}">${escapeHtml(kindText(S.lang, k.id, k.label))}</option>`).join("")}</select>
+      <select id="fPart"><option value="">${escapeHtml(tr("wholeThesis"))}</option>${parts.map((p) => `<option>${p}</option>`).join("")}</select>
       ${S.markBlock ? '<button id="fClear">Show all</button>' : ""}
     </div>
-    ${S.markState === "applied" && list.some((m) => m.state === "open") ? `<div class="applied-bar"><span>${list.length} mark${list.length === 1 ? "" : "s"} already processed by Claude.</span><button id="resolveApplied" class="primary">Resolve all applied</button></div>` : ""}
-    ${list.length ? "" : `<p class="muted">${S.marks.length ? "No marks match these filters." : "No marks yet. Select text in the thesis, or hover a paragraph, and choose <b>Mark</b>."}</p>`}
+    ${S.markState === "applied" && list.some((m) => m.state === "open") ? `<div class="applied-bar"><span>${list.length} mark${list.length === 1 ? "" : "s"} already processed.</span><button id="resolveApplied" class="primary">Resolve all applied</button></div>` : ""}
+    ${list.length ? "" : `<p class="muted">${S.marks.length ? tr("noMarksFilter") : tr("noMarks")}</p>`}
     ${list.map((m) => `
       <div class="mark-item ${m.state}${m.applied ? " applied" : ""}" data-n="${m.number}">
-        <div>${kindChip(m.kind)} ${m.applied ? `<span class="chip applied" title="Claude applied this and the pull request is merged. Click Mark resolved to finish it.">✓ Selesai diproses</span> ` : ""}${m.agentReady && !m.applied ? '<span class="chip" title="Accepted: Claude will propose the fix as a pull request">accepted</span>' : ""}${m.dismissed ? ' <span class="chip" title="Dismissed: the thesis checks will not raise it again">dismissed</span>' : ""}${m.check ? ` <span class="chip" title="Raised by the thesis checks">check ${escapeHtml(m.check)}</span>` : ""}</div>
+        <div>${kindChip(m.kind)} ${m.applied ? `<span class="chip applied">✓ ${escapeHtml(tr("stateApplied"))}</span> ` : ""}${m.agentReady && !m.applied ? '<span class="chip">accepted</span>' : ""}${m.dismissed ? ' <span class="chip">dismissed</span>' : ""}${m.check ? ` <span class="chip">check ${escapeHtml(m.check)}</span>` : ""}</div>
         <div style="margin-top:6px">${escapeHtml((m.comment || "(no comment)").split(/\n\n\*\*(?:Question|Pertanyaan):\*\*/)[0])}</div>
         ${m.question ? `<div class="question"><b>Pertanyaan:</b> ${escapeHtml(m.question.text)}</div>` : ""}
         ${m.quote ? `<blockquote>${escapeHtml(m.quote.length > 220 ? m.quote.slice(0, 219) + "…" : m.quote)}</blockquote>` : ""}
-        <div class="meta">${escapeHtml(partName(m.file))} · line ${m.startLine}${m.endLine !== m.startLine ? `–${m.endLine}` : ""} · ${m.url ? `<a href="${m.url}" target="_blank" rel="noopener">#${m.number}</a>` : `#${m.number}`}${m.blockId ? "" : " · <i>text not found on this branch</i>"}</div>
+        <div class="meta">${escapeHtml(partName(m.file))} · line ${m.startLine}${m.endLine !== m.startLine ? `–${m.endLine}` : ""} · ${m.url ? `<a href="${m.url}" target="_blank" rel="noopener">#${m.number}</a>` : `#${m.number}`}${m.blockId ? "" : " · <i>text not found</i>"}</div>
         <div class="actions">
-          ${m.blockId ? '<button data-act="go">Go to</button>' : ""}
-          <button data-act="edit">Edit text</button>
-          ${m.state === "open" && !m.agentReady ? '<button data-act="accept" class="primary" title="Let Claude write the fix as a pull request">Accept</button>' : ""}
-          ${m.state === "open" ? '<button data-act="close">Mark resolved</button>' : ""}
-          ${m.state === "open" ? '<button data-act="dismiss" title="Won\'t fix: close it, and the thesis checks will not raise it again">Dismiss</button>' : ""}
+          ${m.blockId ? `<button data-act="go">${escapeHtml(tr("goTo"))}</button>` : ""}
+          <button data-act="edit">${escapeHtml(tr("editText"))}</button>
+          ${m.state === "open" && !m.agentReady ? `<button data-act="accept" class="primary">${escapeHtml(tr("accept"))}</button>` : ""}
+          ${m.state === "open" ? `<button data-act="close">${escapeHtml(tr("markResolved"))}</button>` : ""}
+          ${m.state === "open" ? `<button data-act="dismiss">${escapeHtml(tr("dismiss"))}</button>` : ""}
         </div>
         <div class="accept-form hidden">
           ${m.question?.yes_no ? '<div class="row"><button data-act="answer" data-answer="Ya">Ya</button><button data-act="answer" data-answer="Tidak">Tidak</button><span class="muted">or explain below</span></div>' : ""}
@@ -871,7 +963,7 @@ async function acceptMark(m, note) {
 
 $("marksBtn").onclick = () => {
   const side = $("side");
-  if (!side.classList.contains("hidden") && side.querySelector("h3")?.textContent === "Review marks") side.classList.add("hidden");
+  if (!side.classList.contains("hidden") && side.dataset.mode === "marks") side.classList.add("hidden");
   else { S.markBlock = null; S.sideRequested = true; showMarks(); }
 };
 
@@ -886,6 +978,7 @@ function goToBlock(id) {
 function showMarkForm(sel) {
   const side = $("side");
   side.classList.remove("hidden");
+  side.dataset.mode = "new-mark";
   let kind = "typo";
   side.innerHTML = `
     <h3>New mark<button class="ghost close" id="sideClose" title="Close">×</button></h3>
@@ -1012,7 +1105,7 @@ async function openEditor(file, line, mark = null) {
   $("edWarn").innerHTML = warn.join("<br>");
   $("edWarn").classList.toggle("hidden", !warn.length);
   $("edMessage").classList.toggle("hidden", !!S.gh?.isLocal);
-  $("edSave").textContent = S.gh?.isLocal ? "Simpan" : S.ref.startsWith("review/") ? "Save to branch" : "Propose change";
+  $("edSave").textContent = S.gh?.isLocal ? tr("saveLocal") : S.ref.startsWith("review/") ? tr("saveBranch") : tr("proposeChange");
   $("edText").value = text;
   $("editor").classList.remove("hidden");
   $("selbar").classList.add("hidden");
@@ -1132,28 +1225,28 @@ $("tabCites").onclick = () => setView("cites");
 
 async function triggerLocalBuild() {
   const btn = $("buildPdfBtn");
-  if (btn) { btn.disabled = true; btn.textContent = "Meng-compile PDF…"; }
+  if (btn) { btn.disabled = true; btn.textContent = tr("compilingPdf"); }
   try {
     await S.gh.buildPdf();
     S.gh.etags?.clear();
     S.pdfLoadedFor = null;
     await loadPages();
-    toast("PDF berhasil di-compile secara lokal.");
+    toast(tr("pdfCompiledToast"));
   } catch (e) {
     toast(escapeHtml(e.message), 9000);
-    if (btn) { btn.disabled = false; btn.textContent = "Compile PDF"; }
+    if (btn) { btn.disabled = false; btn.textContent = tr("recompilePdf"); }
   }
 }
 
 async function loadPages() {
   if (S.pdfLoadedFor === S.commit) return;
   const box = $("pages");
-  box.innerHTML = '<p class="info">Loading the compiled PDF…</p>';
+  box.innerHTML = `<p class="info">${escapeHtml(tr("loadingPdf"))}</p>`;
   let build;
   try { build = JSON.parse(await S.gh.fileText(`${S.ref}/build.json`, BUILD_BRANCH)); }
   catch {
     if (S.gh?.isLocal) {
-      box.innerHTML = `<p class="info">Belum ada PDF lokal. Klik tombol di bawah untuk meng-compile naskah Typst langsung di komputer Anda.<br><br><button id="buildPdfBtn" class="primary">Compile PDF Sekarang</button></p>`;
+      box.innerHTML = `<p class="info">${escapeHtml(tr("noLocalPdf"))}<br><br><button id="buildPdfBtn" class="primary">${escapeHtml(tr("compileNow"))}</button></p>`;
       $("buildPdfBtn").onclick = triggerLocalBuild;
     } else {
       box.innerHTML = `<p class="info">No compiled PDF for <b>${escapeHtml(S.ref)}</b> yet. The <i>Review build</i> GitHub Action makes one on every push to the main branch and to <code>review/…</code> branches; it can also be started by hand from the Actions tab.</p>`;
@@ -1162,16 +1255,23 @@ async function loadPages() {
   }
   const stale = build.sha !== S.commit;
   const verifyCls = build.verify === "PASSED" ? "okmsg" : "err";
-  const localBtn = S.gh?.isLocal ? ` <button id="buildPdfBtn" style="margin-left:8px">Compile Ulang PDF</button>` : "";
-  const head = `<p class="info">Built by Typst ${escapeHtml(build.typst || "")} from ${short(build.sha)} on ${new Date(build.built_at).toLocaleString()}. <span class="${verifyCls}">verify: ${escapeHtml(build.verify)}</span>${stale ? ` · <b>Naskah berubah sejak build terakhir</b>${S.gh?.isLocal ? "" : "; a new build should appear in a few minutes."}` : ""}${localBtn}${build.verify !== "PASSED" && build.verify_tail ? `<br><code style="white-space:pre-wrap">${escapeHtml(build.verify_tail)}</code>` : ""}</p>`;
-  box.innerHTML = head + '<p class="info">Downloading pages…</p>';
+  const dlHref = S.gh?.isLocal ? S.gh.pdfDownloadUrl("skripsi.pdf") : "#";
+  const localBtn = S.gh?.isLocal ? ` <button id="buildPdfBtn" style="margin-left:8px">${escapeHtml(tr("recompilePdf"))}</button>` : "";
+  const dlBtn = ` <a id="downloadPdfBtn" class="btn-link primary" style="margin-left:6px" href="${escapeHtml(dlHref)}" download="skripsi.pdf">⬇ ${escapeHtml(tr("downloadPdf"))}</a>`;
+  const head = `<p class="info">Typst ${escapeHtml(build.typst || "")} · ${short(build.sha)} · ${new Date(build.built_at).toLocaleString()} · <span class="${verifyCls}">verify: ${escapeHtml(build.verify)}</span>${stale ? ` · <b>${escapeHtml(tr("staleLocal"))}</b>` : ""}${localBtn}${dlBtn}${build.verify !== "PASSED" && build.verify_tail ? `<br><code style="white-space:pre-wrap">${escapeHtml(build.verify_tail)}</code>` : ""}</p>`;
+  box.innerHTML = head + `<p class="info">${escapeHtml(tr("loadingPdf"))}</p>`;
   if (S.gh?.isLocal && $("buildPdfBtn")) $("buildPdfBtn").onclick = triggerLocalBuild;
   try {
     const [pdfjs, data] = await Promise.all([import(PDFJS), S.gh.fileBytes(`${S.ref}/thesis.pdf`, BUILD_BRANCH)]);
     pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
-    const pdf = await pdfjs.getDocument({ data }).promise;
+    const pdf = await pdfjs.getDocument({ data: data.slice(0) }).promise;
     box.innerHTML = head;
     if (S.gh?.isLocal && $("buildPdfBtn")) $("buildPdfBtn").onclick = triggerLocalBuild;
+    if (!S.gh?.isLocal && $("downloadPdfBtn")) {
+      if (S.pdfBlobUrl) URL.revokeObjectURL(S.pdfBlobUrl);
+      S.pdfBlobUrl = URL.createObjectURL(new Blob([data], { type: "application/pdf" }));
+      $("downloadPdfBtn").href = S.pdfBlobUrl;
+    }
     const obs = new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) { obs.unobserve(en.target); drawPage(pdf, en.target); }
     }, { root: $("viewport"), rootMargin: "1200px" });
@@ -1623,7 +1723,193 @@ async function saveBank(change, message, details) {
   await commitFile({ path: BANK_PATH, text: next, sha: meta.sha, message, branchName: "citations", prBody });
 }
 
+// ---------- visual editor toolbar & insert dialogs ----------
+
+function applyEditResult(res) {
+  const ta = $("edText");
+  ta.value = res.text;
+  ta.focus();
+  ta.setSelectionRange(res.selStart, res.selEnd);
+  renderPreview();
+}
+
+$("edToolbar").addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button");
+  if (!btn || !S.editor) return;
+  const ta = $("edText");
+  const { selectionStart: a, selectionEnd: b, value: text } = ta;
+  const fmt = btn.dataset.fmt;
+  if (fmt === "bold") return applyEditResult(wrapSelection(text, a, b, "*", "*", "teks tebal"));
+  if (fmt === "italic") return applyEditResult(wrapSelection(text, a, b, "#emph[", "]", "istilah asing"));
+  if (fmt === "h2") return applyEditResult(prefixLines(text, a, b, "== ", "Judul Subbab"));
+  if (fmt === "h3") return applyEditResult(prefixLines(text, a, b, "=== ", "Judul Sub-subbab"));
+  if (fmt === "ul") return applyEditResult(prefixLines(text, a, b, "- ", "Poin pertama"));
+  if (fmt === "ol") return applyEditResult(prefixLines(text, a, b, "+ ", "Item pertama"));
+  const tool = btn.dataset.tool;
+  if (tool === "image") openImageDialog();
+  else if (tool === "table") openTableDialog();
+  else if (tool === "math") openMathDialog();
+  else if (tool === "cite") openCiteDialog();
+});
+
+// 1. Image upload & insert dialog
+let pendingImg = null;
+function openImageDialog() {
+  pendingImg = null;
+  $("imgFile").value = "";
+  $("imgCaption").value = "";
+  $("imgSource").value = "";
+  $("imgWidth").value = "75%";
+  $("imgErr").textContent = "";
+  $("imgPreviewWrap").classList.add("hidden");
+  $("imgDlg").showModal();
+}
+$("imgCancel").onclick = () => $("imgDlg").close();
+$("imgFile").onchange = () => {
+  const f = $("imgFile").files?.[0];
+  $("imgErr").textContent = "";
+  if (!f) { pendingImg = null; $("imgPreviewWrap").classList.add("hidden"); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = String(reader.result || "");
+    const b64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
+    pendingImg = { filename: f.name, data: b64 };
+    $("imgPreview").src = dataUrl;
+    $("imgPreviewWrap").classList.remove("hidden");
+  };
+  reader.readAsDataURL(f);
+};
+$("imgInsert").onclick = async () => {
+  if (!pendingImg) { $("imgErr").textContent = S.lang === "en" ? "Please choose an image file first." : "Pilih file gambar terlebih dahulu."; return; }
+  if (!S.gh?.isLocal) { $("imgErr").textContent = S.lang === "en" ? "Image upload is available in Local Mode." : "Upload gambar langsung tersedia pada Mode Lokal."; return; }
+  $("imgInsert").disabled = true;
+  try {
+    const res = await S.gh.uploadImage(pendingImg);
+    const snippet = buildFigureTypst({
+      relPath: res.rel_from_chapter,
+      caption: $("imgCaption").value.trim() || pendingImg.filename,
+      width: $("imgWidth").value,
+      source: $("imgSource").value.trim(),
+    });
+    const ta = $("edText");
+    applyEditResult(insertAtCursor(ta.value, ta.selectionStart, ta.selectionEnd, snippet));
+    $("imgDlg").close();
+    toast(`${S.lang === "en" ? "Image uploaded" : "Gambar diunggah"}: <code>${escapeHtml(res.filename)}</code>`);
+  } catch (e) {
+    $("imgErr").textContent = e.message;
+  } finally {
+    $("imgInsert").disabled = false;
+  }
+};
+
+// 2. Visual Table grid builder dialog
+let tabRows = [];
+function renderTabGrid() {
+  const tbl = $("tabGrid");
+  tbl.innerHTML = tabRows.map((row, r) => `<tr>${row.map((cell, c) => `<td><input data-r="${r}" data-c="${c}" value="${escapeHtml(cell)}"></td>`).join("")}</tr>`).join("");
+}
+function openTableDialog() {
+  tabRows = [
+    ["No", "Parameter", "Nilai"],
+    ["1", "", ""],
+    ["2", "", ""],
+  ];
+  $("tabCaption").value = "";
+  $("tabHeader").checked = true;
+  renderTabGrid();
+  $("tableDlg").showModal();
+}
+$("tabGrid").addEventListener("input", (ev) => {
+  const inp = ev.target.closest("input");
+  if (!inp) return;
+  tabRows[Number(inp.dataset.r)][Number(inp.dataset.c)] = inp.value;
+});
+$("tabAddRow").onclick = () => { tabRows.push(Array(tabRows[0]?.length || 3).fill("")); renderTabGrid(); };
+$("tabDelRow").onclick = () => { if (tabRows.length > 1) { tabRows.pop(); renderTabGrid(); } };
+$("tabAddCol").onclick = () => { tabRows.forEach((r, i) => r.push(i === 0 ? `Kolom ${r.length + 1}` : "")); renderTabGrid(); };
+$("tabDelCol").onclick = () => { if ((tabRows[0]?.length || 0) > 1) { tabRows.forEach((r) => r.pop()); renderTabGrid(); } };
+$("tabCancel").onclick = () => $("tableDlg").close();
+$("tabInsert").onclick = () => {
+  const snippet = buildTableTypst({ rows: tabRows, caption: $("tabCaption").value.trim() || "Judul Tabel", hasHeader: $("tabHeader").checked });
+  const ta = $("edText");
+  applyEditResult(insertAtCursor(ta.value, ta.selectionStart, ta.selectionEnd, snippet));
+  $("tableDlg").close();
+};
+
+// 3. Visual Equation builder dialog
+function updateMathPreview() {
+  const expr = $("mathExpr").value.trim();
+  const display = $("mathMode").value === "display";
+  if (!expr) { $("mathPrev").innerHTML = '<span class="muted">…</span>'; return; }
+  const raw = display ? `$ ${expr} $` : `$${expr}$`;
+  $("mathPrev").innerHTML = renderInline(raw, { bib: new Map(), cited: new Set() });
+}
+function openMathDialog() {
+  $("mathTemplates").innerHTML = MATH_TEMPLATES.map((tpl) => `<button type="button" data-expr="${escapeHtml(tpl.expr)}">${escapeHtml(tpl.label)}</button>`).join("");
+  $("mathSymbols").innerHTML = MATH_SYMBOLS.map((sym) => `<button type="button" data-sym="${escapeHtml(sym.insert)}" title="${escapeHtml(sym.title)}">${escapeHtml(sym.label)}</button>`).join("");
+  $("mathMode").value = "display";
+  $("mathExpr").value = "";
+  updateMathPreview();
+  $("mathDlg").showModal();
+  $("mathExpr").focus();
+}
+$("mathTemplates").onclick = (ev) => {
+  const b = ev.target.closest("button[data-expr]");
+  if (!b) return;
+  $("mathExpr").value = b.dataset.expr;
+  updateMathPreview();
+};
+$("mathSymbols").onclick = (ev) => {
+  const b = ev.target.closest("button[data-sym]");
+  if (!b) return;
+  const ta = $("mathExpr");
+  const r = insertAtCursor(ta.value, ta.selectionStart, ta.selectionEnd, b.dataset.sym);
+  ta.value = r.text;
+  ta.focus();
+  ta.setSelectionRange(r.selStart, r.selEnd);
+  updateMathPreview();
+};
+$("mathExpr").addEventListener("input", updateMathPreview);
+$("mathMode").addEventListener("change", updateMathPreview);
+$("mathCancel").onclick = () => $("mathDlg").close();
+$("mathInsert").onclick = () => {
+  const snippet = buildEquationTypst({ expr: $("mathExpr").value, display: $("mathMode").value === "display" });
+  if (!snippet) return;
+  const ta = $("edText");
+  applyEditResult(insertAtCursor(ta.value, ta.selectionStart, ta.selectionEnd, snippet));
+  $("mathDlg").close();
+};
+
+// 4. Citation picker dialog
+function renderCitePicker() {
+  const q = $("citeSearch").value.trim().toLowerCase();
+  const list = (S.csl || []).filter((r) => {
+    if (!q) return true;
+    const lbl = citeLabel(r).toLowerCase();
+    return lbl.includes(q) || (r.title || "").toLowerCase().includes(q) || (r.id || "").toLowerCase().includes(q);
+  }).slice(0, 40);
+  $("citeResults").innerHTML = list.length
+    ? list.map((r) => `<button type="button" class="cite-pick-item" data-id="${escapeHtml(r.id)}"><b>${escapeHtml(citeLabel(r))}</b><span class="ct-title">${escapeHtml(r.title || r.id)}</span></button>`).join("")
+    : `<p class="muted">${escapeHtml(tr("citeEmpty"))}</p>`;
+}
+function openCiteDialog() {
+  $("citeSearch").value = "";
+  renderCitePicker();
+  $("citeDlg").showModal();
+  $("citeSearch").focus();
+}
+$("citeSearch").addEventListener("input", renderCitePicker);
+$("citeCancel").onclick = () => $("citeDlg").close();
+$("citeResults").onclick = (ev) => {
+  const item = ev.target.closest("button[data-id]");
+  if (!item) return;
+  const ta = $("edText");
+  applyEditResult(insertAtCursor(ta.value, ta.selectionStart, ta.selectionEnd, `#cite(<${item.dataset.id}>)`));
+  $("citeDlg").close();
+};
+
 // ---------- start ----------
 
+applyLang();
 window.addEventListener("beforeunload", (e) => { if (S.editor && $("edText").value !== S.editor.original) e.preventDefault(); });
 connect();

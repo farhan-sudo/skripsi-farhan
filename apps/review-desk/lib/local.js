@@ -113,4 +113,12 @@ export class LocalClient {
   buildPdf() {
     return this.request("POST", "/api/build-pdf");
   }
+
+  uploadImage({ filename, data }) {
+    return this.request("POST", "/api/upload-image", { body: { filename, data } });
+  }
+
+  pdfDownloadUrl(filename = "skripsi.pdf") {
+    return `${this.baseUrl}/api/file?path=${encodeURIComponent("local/thesis.pdf")}&download=1&filename=${encodeURIComponent(filename)}`;
+  }
 }

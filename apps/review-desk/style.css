@@ -253,3 +253,35 @@ dialog#pdfDlg[open] { display: flex; flex-direction: column; gap: 8px; }
 .pdf-page { position: relative; margin: 0 auto; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
 .pdf-page canvas { display: block; }
 .pdf-hl { position: absolute; background: rgba(255, 213, 0, .45); mix-blend-mode: multiply; border-radius: 2px; pointer-events: none; }
+
+/* ---------- language toggle, PDF download & visual editor toolbar ---------- */
+.lang-btn { font-size: 12px; font-weight: 700; min-width: 34px; border: 1px solid var(--line); }
+.btn-link { display: inline-block; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font-size: 13px; background: #fff; color: var(--ink); vertical-align: middle; }
+.btn-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-link.primary:hover { background: #1c47a6; }
+
+.ed-toolbar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 6px 12px; background: #f8f9fb; border-bottom: 1px solid var(--line); }
+.ed-toolbar button { font-size: 12.5px; padding: 3px 9px; background: #fff; }
+.ed-toolbar .tb-sep { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+
+dialog#imgDlg, dialog#tableDlg, dialog#mathDlg, dialog#citeDlg { max-width: 640px; max-height: 88vh; overflow: auto; }
+dialog select, dialog textarea { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; background: #fff; }
+.img-prev { margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: #f8f9fb; text-align: center; }
+.img-prev img { max-width: 100%; max-height: 180px; border-radius: 4px; }
+.tab-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 10px 0 8px; }
+.tab-controls button { font-size: 12px; padding: 3px 8px; }
+.inline-chk { display: inline-flex !important; align-items: center; gap: 5px; margin: 0 0 0 auto !important; font-weight: 400 !important; font-size: 12.5px !important; }
+.inline-chk input { width: auto; }
+.tab-grid-wrap { overflow: auto; max-height: 260px; border: 1px solid var(--line); border-radius: 6px; }
+.tab-grid { width: 100%; border-collapse: collapse; }
+.tab-grid td { border: 1px solid var(--line); padding: 2px; }
+.tab-grid tr:first-child td { background: #f4f6fa; }
+.tab-grid input { width: 100%; border: 0; padding: 5px 6px; background: transparent; font-size: 13px; }
+.tab-grid input:focus { outline: 2px solid var(--accent); border-radius: 3px; background: #fff; }
+.math-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.math-chips button { font-size: 12.5px; padding: 3px 8px; font-family: var(--paper); }
+.math-prev { min-height: 36px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fafbfc; font-family: var(--paper); font-size: 15px; text-align: center; }
+.cite-picker-list { max-height: 320px; overflow: auto; margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+.cite-pick-item { text-align: left; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; display: flex; flex-direction: column; gap: 2px; }
+.cite-pick-item:hover { background: var(--accent-soft); border-color: var(--accent); }
+.cite-pick-item .ct-title { font-size: 12px; color: var(--muted); }
