@@ -100,10 +100,13 @@ aside.side h3 .close { font-size: 18px; padding: 0 6px; line-height: 1; }
 .doc .typst-code { font-size: 10pt; color: var(--muted); }
 
 /* hover gutter for marking or editing a whole block */
-.doc .blk:hover { background: #f6f8fc; }
-.doc .gutter { position: absolute; left: -2.6cm; top: 0; display: none; gap: 4px; font-family: var(--ui); text-indent: 0; }
-.doc .blk:hover > .gutter { display: flex; }
-@media (max-width: 900px) { .doc .gutter { left: auto; right: -6px; top: -22px; } }
+.doc .blk:hover, .doc .blk:focus-within { background: #f6f8fc; }
+.doc .gutter {
+  position: absolute; right: 100%; top: 0; padding: 0 12px 6px 0;
+  display: none; gap: 4px; font-family: var(--ui); text-indent: 0; z-index: 5;
+}
+.doc .blk:hover > .gutter, .doc .blk:focus-within > .gutter, .doc .gutter:hover { display: flex; }
+@media (max-width: 900px) { .doc .gutter { right: 0; left: auto; top: auto; bottom: 100%; padding: 0 0 4px 0; } }
 .doc .gutter button { font-size: 11px; padding: 1px 6px; }
 
 /* marks */
