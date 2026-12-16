@@ -121,4 +121,32 @@ export class LocalClient {
   pdfDownloadUrl(filename = "skripsi.pdf") {
     return `${this.baseUrl}/api/file?path=${encodeURIComponent("local/thesis.pdf")}&download=1&filename=${encodeURIComponent(filename)}`;
   }
+
+  journalPdfs() {
+    return this.request("GET", "/api/journals");
+  }
+
+  inspectPdf({ filename, data }) {
+    return this.request("POST", "/api/pdf-inspect", { body: { filename, data } });
+  }
+
+  addJournalPdf(payload) {
+    return this.request("POST", "/api/journals", { body: payload });
+  }
+
+  autoMatchCitations() {
+    return this.request("POST", "/api/auto-match-citations");
+  }
+
+  getIdentity() {
+    return this.request("GET", "/api/identity");
+  }
+
+  saveIdentity(payload) {
+    return this.request("PUT", "/api/identity", { body: payload });
+  }
+
+  importDocx(payload) {
+    return this.request("POST", "/api/import-docx", { body: payload });
+  }
 }

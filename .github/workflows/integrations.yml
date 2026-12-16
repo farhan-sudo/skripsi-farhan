@@ -17,8 +17,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: node --test apps/review-desk/test/*.test.mjs
-      - run: python3 -m unittest scripts/test_review_server.py
-      - run: python3 -m py_compile scripts/review_server.py scripts/refs_to_supabase.py scripts/checks/*.py thesis/references/citation_bank/*.py
+      - run: python3 -m unittest scripts/test_review_server.py scripts/test_local_tools.py
+      - run: python3 -m py_compile scripts/review_server.py scripts/local_tools.py scripts/refs_to_supabase.py scripts/checks/*.py thesis/references/citation_bank/*.py
       - run: make check-test
 
   verify:

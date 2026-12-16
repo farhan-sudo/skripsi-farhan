@@ -207,3 +207,47 @@ export function addPassage(bankText, { key, page, quote, rec, mendeley, today = 
   bank.sources = Object.fromEntries(Object.entries(bank.sources).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
   return { text: JSON.stringify(bank, null, 2) + "\n", id, duplicate: false };
 }
+
+// Save or replace a verbatim quote selected directly inside the PDF source viewer,
+// preserving its exact PDF file + page locator (and optional thesis_sentence link).
+export function savePdfPassage(bankText, { key, page, quote, rec, pdf, replaceId = null, thesisSentence = "", today = jakartaToday() }) {
+  const bank = JSON.parse(bankText);
+  const text = (quote || "").replace(/\s+/g, " ").trim();
+  const pg = String(page ?? "").trim();
+  if (!text) throw new Error("Pilih teks di halaman PDF terlebih dahulu.");
+  if (!pg) throw new Error("Nomor halaman PDF tidak valid.");
+  bank.sources = bank.sources || {};
+  const label = rec ? bankLabel(rec) : (bank.sources[key]?.label || key);
+  const src = bank.sources[key] || (bank.sources[key] = { label, library: "IN_REVIEWED_LIBRARY", passages: [] });
+  if (replaceId) {
+    const existing = src.passages.find((p) => p.id === replaceId);
+    if (existing) {
+      existing.page = pg;
+      existing.quote = text;
+      existing.quote_checked = true;
+      existing.origin = "selected-in-pdf";
+      if (pdf) existing.pdf = { root: pdf.root, path: pdf.path, page: Number(pg) || pdf.page || 1 };
+      if (thesisSentence) existing.thesis_sentence = thesisSentence;
+      bank.sources = Object.fromEntries(Object.entries(bank.sources).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+      return { text: JSON.stringify(bank, null, 2) + "\n", id: existing.id, updated: true };
+    }
+  }
+  const dup = src.passages.find((p) => p.quote === text && String(p.page) === pg);
+  if (dup) return { text: null, id: dup.id, duplicate: true };
+  const id = `${label.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 16)}-p${pg.toLowerCase().replace(/[^0-9a-z]+/g, "")}-${src.passages.length + 1}`;
+  const entry = {
+    id,
+    page: pg,
+    quote: text,
+    origin: "selected-in-pdf",
+    quote_checked: true,
+    support: "ya",
+    added: today,
+    pdf: pdf ? { root: pdf.root, path: pdf.path, page: Number(pg) || pdf.page || 1 } : undefined,
+    paraphrase: null,
+  };
+  if (thesisSentence) entry.thesis_sentence = thesisSentence;
+  src.passages.push(entry);
+  bank.sources = Object.fromEntries(Object.entries(bank.sources).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+  return { text: JSON.stringify(bank, null, 2) + "\n", id, updated: false, duplicate: false };
+}

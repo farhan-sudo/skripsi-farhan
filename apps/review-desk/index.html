@@ -17,6 +17,7 @@
       <button id="tabCites" role="tab" title="Kutipan, parafrase, dan daftar pustaka">Sitasi</button>
     </div>
     <button id="writeModeBtn" class="write-toggle" title="Aktifkan/matikan penulisan visual langsung di halaman">✏ Mode Tulis</button>
+    <button id="projBtn" class="ghost" title="Identitas Skripsi, Impor Word, Tambah PDF Jurnal">📋 Proyek</button>
     <select id="refSelect" title="Branch to review"></select>
     <button class="ghost" id="refreshBtn" title="Muat ulang naskah dan catatan">↻ Segarkan</button>
     <span id="status"></span>
@@ -43,6 +44,13 @@
         <hr>
         <button type="button" data-bm="code" id="bmCode">&lt;/&gt; Edit kode Typst</button>
         <button type="button" data-bm="delete" id="bmDelete" class="danger">🗑 Hapus blok ini</button>
+      </div>
+      <div id="projMenu" class="blk-menu hidden" role="menu">
+        <button type="button" data-pm="identity" id="pmIdentity">🎓 Identitas Skripsi (Sampul)</button>
+        <button type="button" data-pm="docx" id="pmDocx">📥 Impor dari Word (.docx)</button>
+        <hr>
+        <button type="button" data-pm="journal" id="pmJournal">📄 + Tambah Jurnal PDF</button>
+        <button type="button" data-pm="automatch" id="pmAutoMatch">✨ Cocokkan Kutipan PDF</button>
       </div>
       <div id="pages" class="hidden"></div>
       <div id="cites" class="hidden"></div>
@@ -171,7 +179,80 @@
       <button id="pdfClose">Tutup</button>
     </div>
     <blockquote id="pdfQuote" class="cite-quote"></blockquote>
+    <div id="pdfSelBar" class="pdf-sel-bar">
+      <span id="pdfSelText" class="muted">Blok teks di halaman PDF untuk menyimpan kutipan baru secara akurat.</span>
+      <div class="pdf-sel-acts">
+        <button type="button" id="pdfReplaceQuote" class="hidden">↻ Ganti Kutipan Ini</button>
+        <button type="button" id="pdfSaveNewQuote" class="primary hidden">+ Simpan jadi Kutipan</button>
+      </div>
+    </div>
     <div id="pdfView" class="pdf-view"></div>
+  </dialog>
+
+  <dialog id="journalDlg" aria-labelledby="jDlgTitle">
+    <h2 id="jDlgTitle">Tambah Jurnal PDF ke Daftar Pustaka</h2>
+    <label for="jFile" id="jFileLbl">Pilih file PDF jurnal</label>
+    <input id="jFile" type="file" accept="application/pdf,.pdf">
+    <p class="muted" id="jInspectStatus"></p>
+    <label for="jTitle" id="jTitleLbl">Judul artikel / buku</label>
+    <input id="jTitle" placeholder="Judul lengkap artikel">
+    <label for="jAuthors" id="jAuthorsLbl">Penulis (pisahkan dengan ; atau &amp;)</label>
+    <input id="jAuthors" placeholder="Al-Ezzi, Athil; Ansari, M.">
+    <div class="two-col">
+      <div><label for="jYear" id="jYearLbl">Tahun terbit</label><input id="jYear" placeholder="2025"></div>
+      <div><label for="jKey" id="jKeyLbl">Kunci sitasi (otomatis)</label><input id="jKey" placeholder="penulis2025kata"></div>
+    </div>
+    <label for="jContainer" id="jContainerLbl">Nama jurnal / penerbit (opsional)</label>
+    <input id="jContainer" placeholder="Applied System Innovation">
+    <label for="jDoi" id="jDoiLbl">DOI (opsional)</label>
+    <input id="jDoi" placeholder="10.xxxx/...">
+    <p class="err" id="jErr"></p>
+    <div class="row">
+      <button type="button" id="jCancel">Batal</button>
+      <button type="button" id="jSave" class="primary">Simpan &amp; Tautkan PDF</button>
+    </div>
+  </dialog>
+
+  <dialog id="identityDlg" aria-labelledby="idDlgTitle">
+    <h2 id="idDlgTitle">Identitas Skripsi (Halaman Sampul)</h2>
+    <label for="idTitle" id="idTitleLbl">Judul Skripsi</label>
+    <textarea id="idTitle" rows="2"></textarea>
+    <div class="two-col">
+      <div><label for="idAuthor" id="idAuthorLbl">Nama Penulis</label><input id="idAuthor"></div>
+      <div><label for="idNim" id="idNimLbl">NIM</label><input id="idNim"></div>
+    </div>
+    <label for="idDegree" id="idDegreeLbl">Gelar / Keterangan</label>
+    <input id="idDegree">
+    <div class="two-col">
+      <div><label for="idProgram" id="idProgramLbl">Program Studi</label><input id="idProgram"></div>
+      <div><label for="idFaculty" id="idFacultyLbl">Fakultas</label><input id="idFaculty"></div>
+    </div>
+    <div class="two-col">
+      <div><label for="idUniv" id="idUnivLbl">Universitas</label><input id="idUniv"></div>
+      <div><label for="idYear" id="idYearLbl">Tahun</label><input id="idYear"></div>
+    </div>
+    <label for="idLogoFile" id="idLogoLbl">Logo Kampus (opsional, .png / .jpg)</label>
+    <input id="idLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+    <p class="muted" id="idLogoStatus"></p>
+    <p class="err" id="idErr"></p>
+    <div class="row">
+      <button type="button" id="idCancel">Batal</button>
+      <button type="button" id="idSave" class="primary">Simpan Sampul</button>
+    </div>
+  </dialog>
+
+  <dialog id="docxDlg" aria-labelledby="docxDlgTitle">
+    <h2 id="docxDlgTitle">Impor Draf dari Word (.docx)</h2>
+    <p class="muted" id="docxWarn">Isi bab target akan diganti dengan hasil impor dari file Word ini (heading, paragraf, sitasi yang cocok, gambar, dan tabel).</p>
+    <label for="docxFile" id="docxFileLbl">Pilih file Word (.docx)</label>
+    <input id="docxFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    <label for="docxChapter" id="docxChapLbl">Masukkan ke bagian / bab</label>
+    <select id="docxChapter"></select>
+    <p class="err" id="docxErr"></p>
+    <div class="row">
+      <button type="button" id="docxCancel">Batal</button>
+      <button type="button" id="docxImport" class="primary">Impor ke Bab</button>
+    </div>
   </dialog>
 
   <dialog id="settings">

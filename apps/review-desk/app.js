@@ -4,7 +4,7 @@ import { renderThesis, renderFile, renderInline, citeLabel, resolveRefs, escapeH
 import { MARK_KINDS, LABELS, kindLabel, buildIssue, parseIssue, locateMark, partLabel, sortMarks } from "./lib/marks.js";
 import { refUrl, findQuote, hasText } from "./lib/pdfquote.js";
 import { storageKey, signIn, freshSession, signedUrl } from "./lib/supabase.js";
-import { BANK_PATH, MENDELEY_PATH, UNREVIEWED, REVIEWED_LABEL, insertSnippet, citedKeys, parseMendeleyBib, libraryRows, bankPassages, matches, approvePassage, addPassage, splitSentences, usedIn, verifiedKeys } from "./lib/citations.js";
+import { BANK_PATH, MENDELEY_PATH, UNREVIEWED, REVIEWED_LABEL, insertSnippet, citedKeys, parseMendeleyBib, libraryRows, bankPassages, matches, approvePassage, addPassage, savePdfPassage, splitSentences, usedIn, verifiedKeys } from "./lib/citations.js";
 import { t, kindText } from "./lib/i18n.js";
 import { wrapSelection, prefixLines, insertAtCursor, buildTableTypst, buildFigureTypst, buildEquationTypst, MATH_SYMBOLS, MATH_TEMPLATES } from "./lib/editor-tools.js";
 import { sliceLines, spliceFileLines, insertAfterLine, classifyBlock, extractHeadingParts, typstInlineToVisualHtml, visualNodesToTypst } from "./lib/visual-editor.js";
@@ -30,7 +30,7 @@ const S = {
   gh: null, ref: null, commit: null, lock: null, csl: null, files: new Map(), result: null,
   marks: [], markState: "open", markKind: "", markPart: "", markBlock: null,
   labelsReady: false, images: new Map(), sel: null, view: "read", editor: null, pdfLoadedFor: null, pdfBlobUrl: null,
-  writeMode: false, inline: null, insertTarget: { mode: "editor" },
+  writeMode: false, inline: null, insertTarget: { mode: "editor" }, journalPdfs: {},
   cites: { loadedFor: null, query: "", filter: "all" }, activeMark: null, restore: null, bank: null,
 };
 
@@ -112,6 +112,42 @@ function applyLang() {
   $("bmMath").textContent = tr("bmMath");
   $("bmCode").textContent = tr("bmCode");
   $("bmDelete").textContent = tr("bmDelete");
+  // Priority 2: Project menu & dialogs
+  $("projBtn").textContent = tr("projBtn");
+  $("pmIdentity").textContent = tr("pmIdentity");
+  $("pmDocx").textContent = tr("pmDocx");
+  $("pmJournal").textContent = tr("pmJournal");
+  $("pmAutoMatch").textContent = tr("pmAutoMatch");
+  $("pdfSaveNewQuote").textContent = tr("pdfSaveNew");
+  $("pdfReplaceQuote").textContent = tr("pdfReplaceCur");
+  $("jDlgTitle").textContent = tr("jDlgTitle");
+  $("jFileLbl").textContent = tr("jFileLbl");
+  $("jTitleLbl").textContent = tr("jTitleLbl");
+  $("jAuthorsLbl").textContent = tr("jAuthorsLbl");
+  $("jYearLbl").textContent = tr("jYearLbl");
+  $("jContainerLbl").textContent = tr("jContainerLbl");
+  $("jDoiLbl").textContent = tr("jDoiLbl");
+  $("jKeyLbl").textContent = tr("jKeyLbl");
+  $("jCancel").textContent = tr("cancelBtn");
+  $("jSave").textContent = tr("jSaveBtn");
+  $("idDlgTitle").textContent = tr("idDlgTitle");
+  $("idTitleLbl").textContent = tr("idTitleLbl");
+  $("idAuthorLbl").textContent = tr("idAuthorLbl");
+  $("idNimLbl").textContent = tr("idNimLbl");
+  $("idDegreeLbl").textContent = tr("idDegreeLbl");
+  $("idProgramLbl").textContent = tr("idProgramLbl");
+  $("idFacultyLbl").textContent = tr("idFacultyLbl");
+  $("idUnivLbl").textContent = tr("idUnivLbl");
+  $("idYearLbl").textContent = tr("idYearLbl");
+  $("idLogoLbl").textContent = tr("idLogoLbl");
+  $("idCancel").textContent = tr("cancelBtn");
+  $("idSave").textContent = tr("idSaveBtn");
+  $("docxDlgTitle").textContent = tr("docxDlgTitle");
+  $("docxWarn").textContent = tr("docxWarn");
+  $("docxFileLbl").textContent = tr("docxFileLbl");
+  $("docxChapLbl").textContent = tr("docxChapLbl");
+  $("docxCancel").textContent = tr("cancelBtn");
+  $("docxImport").textContent = tr("docxImportBtn");
   // Update gutter buttons already rendered
   document.querySelectorAll('.gutter button[data-act="add"]').forEach((b) => { b.title = tr("addBlockTitle"); });
   document.querySelectorAll('.gutter button[data-act="mark"]').forEach((b) => { b.textContent = tr("markBtn"); });
@@ -229,7 +265,9 @@ async function connect() {
       await local.repoInfo();
       S.gh = local;
       $("refSelect").classList.add("hidden");
+      $("projBtn").classList.remove("hidden");
       await loadBranches("local");
+      await loadJournalPdfMap();
       restartPolling();
       await loadRef("local");
       return;
@@ -239,6 +277,7 @@ async function connect() {
     }
   }
   $("refSelect").classList.remove("hidden");
+  $("projBtn").classList.add("hidden");
   if (!S.cfg.token) return openSettings();
   const [owner, repo] = S.cfg.repo.split("/");
   S.gh = new GitHub({ token: S.cfg.token, owner, repo });
@@ -1350,18 +1389,27 @@ async function drawPage(pdf, wrap) {
 
 // ---------- source viewer: a reference PDF opened at a stored quotation ----------
 
-const SRC = { docs: new Map(), doc: null, list: [], i: 0, page: 1, key: "" };
+const SRC = { docs: new Map(), doc: null, list: [], i: 0, page: 1, key: "", selectedText: "" };
+
+function resetPdfSelBar() {
+  SRC.selectedText = "";
+  $("pdfSelText").textContent = tr("pdfSelHint");
+  $("pdfSelText").className = "muted";
+  $("pdfSaveNewQuote").classList.add("hidden");
+  $("pdfReplaceQuote").classList.add("hidden");
+}
 
 async function openSource(key, list, i) {
   Object.assign(SRC, { key, list, i });
   const p = list[i];
   const dlg = $("pdfDlg");
-  const label = S.cites.rows?.find((r) => r.key === key)?.label || S.bank?.sources?.[key]?.label || key;
-  $("pdfTitle").textContent = `${label}, ${S.bank?.page_prefix || "hlm."} ${p.page}`;
-  $("pdfQuote").textContent = p.quote;
+  const label = S.cites.rows?.find((r) => r.key === key)?.label || S.bank?.sources?.[key]?.label || (S.csl?.find((r) => r.id === key) ? citeLabel(S.csl.find((r) => r.id === key)) : key);
+  $("pdfTitle").textContent = p._browseOnly ? `${label} (PDF)` : `${label}, ${S.bank?.page_prefix || "hlm."} ${p.page}`;
+  $("pdfQuote").textContent = p.quote || (S.lang === "en" ? "(No quotation selected yet — drag across text on the PDF below to save one.)" : "(Belum ada kutipan terpilih — blok kalimat langsung di halaman PDF di bawah untuk menyimpannya.)");
   $("pdfOther").innerHTML = list.length > 1 ? list.map((x, j) => `<button data-j="${j}" class="${j === i ? "primary" : ""}">${escapeHtml(x.page)}</button>`).join("") : "";
   $("pdfOpen").removeAttribute("href");
   $("pdfView").innerHTML = '<p class="info">Membuka PDF…</p>';
+  resetPdfSelBar();
   if (!dlg.open) dlg.showModal();
   const opened = await loadSourcePdf(p.pdf);
   if (SRC.list[SRC.i] !== p) return; // another passage was opened meanwhile
@@ -1440,11 +1488,27 @@ async function showSourcePage(n, first = false) {
   canvas.style.width = `${vp.width}px`;
   wrap.appendChild(canvas);
   const note = !hasText(items)
-    ? '<p class="info">Halaman ini hasil pindaian tanpa lapisan teks, sehingga kalimatnya tidak dapat disorot otomatis. Kutipan di atas ada di halaman ini.</p>'
-    : !spans.length ? '<p class="info">Kalimat kutipan tidak ditemukan otomatis di halaman ini. Gunakan ‹ › untuk melihat halaman di sekitarnya.</p>' : "";
+    ? '<p class="info">Halaman ini hasil pindaian tanpa lapisan teks, sehingga kalimatnya tidak dapat disorot otomatis.</p>'
+    : (!p._browseOnly && p.quote && !spans.length) ? '<p class="info">Kalimat kutipan tidak ditemukan otomatis di halaman ini. Gunakan ‹ › untuk melihat halaman lain, lalu blok teks untuk memperbaruinya.</p>' : "";
   box.innerHTML = note;
   box.appendChild(wrap);
+  resetPdfSelBar();
   await page.render({ canvasContext: canvas.getContext("2d"), viewport: page.getViewport({ scale: (cssWidth / base.width) * ratio }) }).promise;
+  // Add selectable transparent text layer over canvas so users can drag-select any sentence to save as quote
+  const textLayer = document.createElement("div");
+  textLayer.className = "pdf-text-layer";
+  for (const it of items) {
+    if (!it.str) continue;
+    const tx = SRC.pdfjs.Util.transform(vp.transform, it.transform);
+    const h = Math.hypot(tx[2], tx[3]) || 10;
+    const sp = document.createElement("span");
+    sp.textContent = it.str + (it.hasEOL ? " " : "");
+    sp.style.left = `${tx[4]}px`;
+    sp.style.top = `${tx[5] - h * 0.88}px`;
+    sp.style.fontSize = `${h}px`;
+    textLayer.appendChild(sp);
+  }
+  wrap.appendChild(textLayer);
   let firstHl = null;
   for (const s of spans) {
     const it = items[s.item];
@@ -1597,6 +1661,7 @@ function renderCites() {
           <option value="reviewed">Reviewed library only</option>
           <option value="mendeley">Mendeley only</option>
         </select>
+        ${S.gh?.isLocal ? `<button type="button" id="ciAddJournal" class="primary">${escapeHtml(tr("addJournalBtn"))}</button><button type="button" id="ciAutoMatch">${escapeHtml(tr("autoMatchBtn"))}</button>` : ""}
       </div>
 
       <h2>Quotations and paraphrases <span class="muted">(${C.passages.length})</span></h2>
@@ -1668,7 +1733,11 @@ function renderCites() {
           <div class="cite-title">${escapeHtml(r.title)}${r.doi ? ` · <a href="https://doi.org/${encodeURI(r.doi)}" target="_blank" rel="noopener">doi:${escapeHtml(r.doi)}</a>` : ""}</div>
           <div class="actions">
             ${showButton(r.key)}
-            ${pdfPassages(r.key).length ? `<button data-act="lib-pdf" class="lib-pdf" title="Buka PDF sumber di halaman kutipan; ${pdfPassages(r.key).length} kutipan dengan halaman PDF"><span class="pdf-btn" aria-hidden="true"></span> PDF sumber</button>` : ""}
+            ${pdfPassages(r.key).length
+              ? `<button data-act="lib-pdf" class="lib-pdf" title="Buka PDF sumber di halaman kutipan; ${pdfPassages(r.key).length} kutipan dengan halaman PDF"><span class="pdf-btn" aria-hidden="true"></span> PDF sumber</button>`
+              : S.journalPdfs?.[r.key]
+                ? `<button data-act="lib-open-pdf" class="lib-pdf" title="Buka file PDF untuk membaca dan memblok kutipan"><span class="pdf-btn" aria-hidden="true"></span> ${escapeHtml(tr("openPdfBtn"))}</button>`
+                : ""}
             ${r.library === "reviewed" ? '<button data-act="copy-cite">Copy #cite</button>' : ""}
             ${C.bank ? '<button data-act="add">Add quote</button>' : ""}
           </div>
@@ -1681,6 +1750,8 @@ function renderCites() {
     </div>`;
   $("ciFilter").value = C.filter;
   $("ciFilter").onchange = (e) => { C.filter = e.target.value; renderCites(); };
+  if ($("ciAddJournal")) $("ciAddJournal").onclick = openJournalDialog;
+  if ($("ciAutoMatch")) $("ciAutoMatch").onclick = runAutoMatchCitations;
   let t;
   $("ciQuery").oninput = (e) => {
     clearTimeout(t);
@@ -1717,6 +1788,11 @@ $("cites").addEventListener("click", async (ev) => {
   const act = btn.dataset.act;
   if (act === "pdf") { openSource(p.key, [p.passage], 0); return; }
   if (act === "lib-pdf") { openSource(row.dataset.key, pdfPassages(row.dataset.key), 0); return; }
+  if (act === "lib-open-pdf") {
+    const loc = S.journalPdfs?.[row.dataset.key];
+    if (loc) openSource(row.dataset.key, [{ page: "1", quote: "", pdf: { ...loc, page: 1 }, _browseOnly: true }], 0);
+    return;
+  }
   if (act === "copy-quote") { await copyText(insertSnippet(p.key, p.passage, { prefix })); toast("Copied. Paste it after the sentence in the Typst source."); }
   if (act === "copy-para") {
     await copyText(insertSnippet(p.key, p.passage, { paraphrase: true, prefix }));
@@ -2178,6 +2254,7 @@ function closeBlockMenu() {
 }
 document.addEventListener("click", (ev) => {
   if (!$("blkMenu").classList.contains("hidden") && !ev.target.closest("#blkMenu, .add-blk-btn")) closeBlockMenu();
+  if (!$("projMenu").classList.contains("hidden") && !ev.target.closest("#projMenu, #projBtn")) $("projMenu").classList.add("hidden");
 });
 $("blkMenu").addEventListener("click", async (ev) => {
   const b = ev.target.closest("button[data-bm]");
@@ -2200,6 +2277,297 @@ $("blkMenu").addEventListener("click", async (ev) => {
     toast(tr("vDeletedToast"), 3000);
   }
 });
+
+// ---------- Priority 2: PDF highlight-to-save quote, Journal PDF upload, Auto-Match, Identity, DOCX ----------
+
+async function loadJournalPdfMap() {
+  if (!S.gh?.isLocal) { S.journalPdfs = {}; return; }
+  try {
+    const res = await S.gh.journalPdfs();
+    S.journalPdfs = res.pdfs || {};
+  } catch { S.journalPdfs = {}; }
+}
+
+// Capture text selection inside the PDF viewer text layer
+function capturePdfSelection() {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed) return;
+  if (!$("pdfView").contains(sel.anchorNode) && !$("pdfView").contains(sel.focusNode)) return;
+  const text = sel.toString().replace(/\s+/g, " ").trim();
+  if (text.length < 8) return;
+  SRC.selectedText = text;
+  const preview = text.length > 110 ? text.slice(0, 109) + "…" : text;
+  $("pdfSelText").textContent = `Hlm. ${SRC.page}: “${preview}”`;
+  $("pdfSelText").className = "";
+  $("pdfSaveNewQuote").classList.remove("hidden");
+  const cur = SRC.list[SRC.i];
+  $("pdfReplaceQuote").classList.toggle("hidden", !cur || !!cur._browseOnly || !cur.id);
+}
+$("pdfView").addEventListener("mouseup", capturePdfSelection);
+$("pdfView").addEventListener("keyup", capturePdfSelection);
+
+async function saveSelectedPdfQuote(replaceExisting = false) {
+  if (!SRC.selectedText) return;
+  const cur = SRC.list[SRC.i];
+  const key = SRC.key;
+  const rec = (S.csl || []).find((r) => r.id === key);
+  const pdf = cur?.pdf ? { root: cur.pdf.root, path: cur.pdf.path, page: SRC.page } : (S.journalPdfs?.[key] ? { ...S.journalPdfs[key], page: SRC.page } : null);
+  const quote = SRC.selectedText;
+  const btn = replaceExisting ? $("pdfReplaceQuote") : $("pdfSaveNewQuote");
+  btn.disabled = true;
+  try {
+    let savedId = null;
+    await saveBank((bankText) => {
+      const r = savePdfPassage(bankText, {
+        key,
+        page: String(SRC.page),
+        quote,
+        rec,
+        pdf,
+        replaceId: replaceExisting ? cur?.id : null,
+      });
+      if (r.duplicate) throw new Error(S.lang === "en" ? "This exact quote is already saved." : "Kutipan yang sama persis sudah tersimpan.");
+      savedId = r.id;
+      return r.text;
+    }, `Save PDF quotation for ${key} p.${SRC.page}`, `- Selected directly in PDF viewer (p.${SRC.page}).`);
+    // Refresh SRC list from updated S.bank and re-render current page with yellow highlight
+    const updatedList = pdfPassages(key);
+    const idx = Math.max(0, updatedList.findIndex((p) => p.id === savedId));
+    if (updatedList.length) {
+      SRC.list = updatedList;
+      SRC.i = idx;
+      $("pdfTitle").textContent = `${S.bank?.sources?.[key]?.label || key}, ${S.bank?.page_prefix || "hlm."} ${updatedList[idx].page}`;
+      $("pdfQuote").textContent = updatedList[idx].quote;
+      $("pdfOther").innerHTML = updatedList.length > 1 ? updatedList.map((x, j) => `<button data-j="${j}" class="${j === idx ? "primary" : ""}">${escapeHtml(x.page)}</button>`).join("") : "";
+      await showSourcePage(SRC.page, false);
+    }
+    toast(S.lang === "en" ? `Saved quotation (p. ${SRC.page}).` : `Kutipan tersimpan (hlm. ${SRC.page}).`);
+  } catch (e) {
+    toast(escapeHtml(e.message), 6000);
+  } finally {
+    btn.disabled = false;
+  }
+}
+$("pdfSaveNewQuote").onclick = () => saveSelectedPdfQuote(false);
+$("pdfReplaceQuote").onclick = () => saveSelectedPdfQuote(true);
+
+// Project Popover Menu (Identity, DOCX Import, Add Journal PDF, Auto-Match)
+$("projBtn").onclick = (ev) => {
+  ev.stopPropagation();
+  const menu = $("projMenu");
+  if (!menu.classList.contains("hidden")) { menu.classList.add("hidden"); return; }
+  menu.classList.remove("hidden");
+  const r = $("projBtn").getBoundingClientRect();
+  menu.style.top = `${r.bottom + 4}px`;
+  menu.style.left = `${Math.min(window.innerWidth - menu.offsetWidth - 12, Math.max(12, r.left))}px`;
+};
+$("projMenu").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button[data-pm]");
+  if (!b) return;
+  $("projMenu").classList.add("hidden");
+  const act = b.dataset.pm;
+  if (act === "identity") openIdentityDialog();
+  else if (act === "docx") openDocxDialog();
+  else if (act === "journal") openJournalDialog();
+  else if (act === "automatch") runAutoMatchCitations();
+});
+
+// 1. Add Journal PDF Dialog
+let pendingJournalPdf = null;
+function openJournalDialog() {
+  pendingJournalPdf = null;
+  $("jFile").value = "";
+  $("jInspectStatus").textContent = "";
+  $("jTitle").value = "";
+  $("jAuthors").value = "";
+  $("jYear").value = "";
+  $("jContainer").value = "";
+  $("jDoi").value = "";
+  $("jKey").value = "";
+  $("jErr").textContent = "";
+  $("journalDlg").showModal();
+}
+$("jCancel").onclick = () => $("journalDlg").close();
+$("jFile").onchange = () => {
+  const f = $("jFile").files?.[0];
+  $("jErr").textContent = "";
+  if (!f) { pendingJournalPdf = null; return; }
+  $("jInspectStatus").textContent = S.lang === "en" ? "Reading PDF metadata…" : "Membaca metadata PDF…";
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const dataUrl = String(reader.result || "");
+    const b64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
+    pendingJournalPdf = { filename: f.name, data: b64 };
+    try {
+      const meta = await S.gh.inspectPdf(pendingJournalPdf);
+      $("jTitle").value = meta.title || "";
+      $("jAuthors").value = meta.authors || "";
+      $("jYear").value = meta.year || "";
+      $("jContainer").value = meta.container || "";
+      $("jDoi").value = meta.doi || "";
+      $("jKey").value = meta.key || "";
+      $("jInspectStatus").textContent = `${meta.pages || "?"} ${S.lang === "en" ? "pages detected. Verify fields below before saving." : "halaman terdeteksi. Periksa data di bawah sebelum disimpan."}`;
+    } catch (e) {
+      $("jInspectStatus").textContent = "";
+      $("jErr").textContent = e.message;
+    }
+  };
+  reader.readAsDataURL(f);
+};
+$("jSave").onclick = async () => {
+  if (!pendingJournalPdf) { $("jErr").textContent = S.lang === "en" ? "Choose a PDF file first." : "Pilih file PDF terlebih dahulu."; return; }
+  $("jSave").disabled = true;
+  $("jErr").textContent = "";
+  try {
+    const res = await S.gh.addJournalPdf({
+      ...pendingJournalPdf,
+      title: $("jTitle").value.trim(),
+      authors: $("jAuthors").value.trim(),
+      year: $("jYear").value.trim(),
+      container: $("jContainer").value.trim(),
+      doi: $("jDoi").value.trim(),
+      key: $("jKey").value.trim(),
+    });
+    $("journalDlg").close();
+    await loadJournalPdfMap();
+    S.gh.etags?.clear();
+    await loadRef("local");
+    toast(`${S.lang === "en" ? "Journal added" : "Jurnal ditambahkan"}: <b>${escapeHtml(res.label)}</b>`, 6000);
+    // Open immediately in PDF viewer so user can highlight & capture quotes right away
+    openSource(res.key, [{ page: "1", quote: "", pdf: res.pdf, _browseOnly: true }], 0);
+  } catch (e) {
+    $("jErr").textContent = e.message;
+  } finally {
+    $("jSave").disabled = false;
+  }
+};
+
+// 2. Auto-Match Citations from PDFs
+async function runAutoMatchCitations() {
+  if (!S.gh?.isLocal) return;
+  toast(S.lang === "en" ? "Matching thesis citations against local journal PDFs…" : "Sedang mencocokkan sitasi naskah dengan PDF jurnal lokal…", 10000);
+  try {
+    const res = await S.gh.autoMatchCitations();
+    await loadJournalPdfMap();
+    S.gh.etags?.clear();
+    await loadRef("local");
+    toast(S.lang === "en"
+      ? `Auto-match done: +${res.added_passages} new quote(s) across ${res.matched_sources} source(s) (${res.total_sources} total).`
+      : `Selesai mencocokkan PDF: +${res.added_passages} kutipan baru dari ${res.matched_sources} jurnal (total ${res.total_sources} sumber).`, 7000);
+  } catch (e) {
+    toast(escapeHtml(e.message), 8000);
+  }
+}
+
+// 3. Thesis Identity (Cover Page / sampul.typ) Dialog
+let pendingLogoPath = "";
+async function openIdentityDialog() {
+  $("idErr").textContent = "";
+  $("idLogoFile").value = "";
+  try {
+    const id = await S.gh.getIdentity();
+    $("idTitle").value = id.title || "";
+    $("idAuthor").value = id.author || "";
+    $("idNim").value = id.nim || "";
+    $("idDegree").value = id.degree || "";
+    $("idProgram").value = id.program || "";
+    $("idFaculty").value = id.faculty || "";
+    $("idUniv").value = id.university || "";
+    $("idYear").value = id.year || "";
+    pendingLogoPath = id.logo || "";
+    $("idLogoStatus").textContent = pendingLogoPath ? `Logo aktif: ${pendingLogoPath}` : "";
+    $("identityDlg").showModal();
+  } catch (e) {
+    toast(escapeHtml(e.message), 6000);
+  }
+}
+$("idCancel").onclick = () => $("identityDlg").close();
+$("idLogoFile").onchange = () => {
+  const f = $("idLogoFile").files?.[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const dataUrl = String(reader.result || "");
+    const b64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
+    try {
+      const up = await S.gh.uploadImage({ filename: f.name, data: b64 });
+      pendingLogoPath = up.rel_from_chapter;
+      $("idLogoStatus").textContent = `Logo diunggah: ${up.filename}`;
+    } catch (e) {
+      $("idErr").textContent = e.message;
+    }
+  };
+  reader.readAsDataURL(f);
+};
+$("idSave").onclick = async () => {
+  $("idSave").disabled = true;
+  $("idErr").textContent = "";
+  try {
+    await S.gh.saveIdentity({
+      title: $("idTitle").value.trim(),
+      author: $("idAuthor").value.trim(),
+      nim: $("idNim").value.trim(),
+      degree: $("idDegree").value.trim(),
+      program: $("idProgram").value.trim(),
+      faculty: $("idFaculty").value.trim(),
+      university: $("idUniv").value.trim(),
+      year: $("idYear").value.trim(),
+      logo: pendingLogoPath,
+    });
+    $("identityDlg").close();
+    S.gh.etags?.clear();
+    await loadRef("local");
+    toast(S.lang === "en" ? "Cover page updated." : "Identitas & halaman sampul diperbarui.");
+  } catch (e) {
+    $("idErr").textContent = e.message;
+  } finally {
+    $("idSave").disabled = false;
+  }
+};
+
+// 4. Word (.docx) Chapter Importer Dialog
+let pendingDocx = null;
+function openDocxDialog() {
+  pendingDocx = null;
+  $("docxFile").value = "";
+  $("docxErr").textContent = "";
+  const opts = [];
+  for (const c of S.lock?.chapters || []) {
+    opts.push({ value: `thesis/typst/${c.file}`, label: `BAB ${c.number} — ${c.heading}` });
+  }
+  $("docxChapter").innerHTML = opts.map((o) => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join("");
+  $("docxDlg").showModal();
+}
+$("docxCancel").onclick = () => $("docxDlg").close();
+$("docxFile").onchange = () => {
+  const f = $("docxFile").files?.[0];
+  $("docxErr").textContent = "";
+  if (!f) { pendingDocx = null; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = String(reader.result || "");
+    pendingDocx = { filename: f.name, data: dataUrl.includes(",") ? dataUrl.split(",")[1] : "" };
+  };
+  reader.readAsDataURL(f);
+};
+$("docxImport").onclick = async () => {
+  if (!pendingDocx) { $("docxErr").textContent = S.lang === "en" ? "Choose a .docx file first." : "Pilih file Word (.docx) terlebih dahulu."; return; }
+  $("docxImport").disabled = true;
+  $("docxErr").textContent = "";
+  try {
+    const res = await S.gh.importDocx({ chapter: $("docxChapter").value, data: pendingDocx.data });
+    $("docxDlg").close();
+    S.gh.etags?.clear();
+    await loadRef("local");
+    toast(S.lang === "en"
+      ? `Imported ${res.paragraphs} paragraphs, ${res.images} images, ${res.tables} tables into ${res.chapter}.`
+      : `Berhasil mengimpor ${res.paragraphs} paragraf, ${res.images} gambar, ${res.tables} tabel ke ${res.chapter}.`, 7000);
+  } catch (e) {
+    $("docxErr").textContent = e.message;
+  } finally {
+    $("docxImport").disabled = false;
+  }
+};
 
 // ---------- start ----------
 

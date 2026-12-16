@@ -21,11 +21,16 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+import local_tools as lt
 
 REPO = Path(__file__).resolve().parents[1]
 APP = REPO / "apps" / "review-desk"
@@ -331,7 +336,20 @@ def make_handler(repo, root_map):
                     "full_name": f"local ({repo.name})",
                     "default_branch": "local",
                     "typst_available": typst_available(),
+                    "ref_dir": str(root_map.get("referensi", "")),
                 })
+
+            if path == "/api/journals":
+                csl_f = lt.csl_path(repo)
+                csl = json.loads(csl_f.read_text(encoding="utf-8")) if csl_f.is_file() else []
+                pdf_map = lt.map_csl_to_pdfs(csl, root_map.get("referensi"))
+                return self.send_json(200, {
+                    "ref_dir": str(root_map.get("referensi", "")),
+                    "pdfs": {k: {"root": "referensi", "path": rel} for k, rel in pdf_map.items()},
+                })
+
+            if path == "/api/identity":
+                return self.send_json(200, lt.read_identity(repo))
 
             if path == "/api/state":
                 state = compute_state(repo)
@@ -415,6 +433,13 @@ def make_handler(repo, root_map):
 
         def do_PUT(self):
             parsed = urlsplit(self.path)
+            if parsed.path == "/api/identity":
+                try:
+                    body = self.read_json_body()
+                except Exception as exc:
+                    return self.send_json(400, {"message": f"Invalid JSON: {exc}"})
+                code, payload = lt.write_identity(repo, body)
+                return self.send_json(code, payload)
             if parsed.path != "/api/file":
                 return self.send_json(404, {"message": "Unknown endpoint"})
             try:
@@ -452,6 +477,36 @@ def make_handler(repo, root_map):
                 except Exception as exc:
                     return self.send_json(400, {"message": f"Invalid JSON: {exc}"})
                 code, payload = save_uploaded_image(repo, body.get("filename", ""), body.get("data", ""))
+                return self.send_json(code, payload)
+
+            if path == "/api/pdf-inspect":
+                try:
+                    body = self.read_json_body()
+                    raw = base64.b64decode(body.get("data", ""), validate=True)
+                except Exception as exc:
+                    return self.send_json(400, {"message": f"PDF tidak valid: {exc}"})
+                csl_f = lt.csl_path(repo)
+                existing = [r["id"] for r in json.loads(csl_f.read_text(encoding="utf-8"))] if csl_f.is_file() else []
+                return self.send_json(200, lt.inspect_pdf_metadata(raw, body.get("filename", ""), existing))
+
+            if path == "/api/journals":
+                try:
+                    body = self.read_json_body()
+                except Exception as exc:
+                    return self.send_json(400, {"message": f"Invalid JSON: {exc}"})
+                code, payload = lt.add_journal_pdf(repo, root_map.get("referensi"), body)
+                return self.send_json(code, payload)
+
+            if path == "/api/auto-match-citations":
+                code, payload = lt.auto_match_citations(repo, root_map.get("referensi"))
+                return self.send_json(code, payload)
+
+            if path == "/api/import-docx":
+                try:
+                    body = self.read_json_body()
+                except Exception as exc:
+                    return self.send_json(400, {"message": f"Invalid JSON: {exc}"})
+                code, payload = lt.import_docx_to_chapter(repo, body)
                 return self.send_json(code, payload)
 
             if path == "/api/marks":

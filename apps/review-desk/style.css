@@ -325,3 +325,16 @@ body.write-mode .doc .blk[data-vkind="placeholder"] > .gutter { display: flex; }
 .blk-menu button:hover { background: var(--accent-soft); color: var(--accent); }
 .blk-menu button.danger:hover { background: #fdecea; color: var(--danger); }
 .blk-menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 2px; }
+
+/* ---------- selectable PDF text layer + capture bar + Priority 2 dialogs ---------- */
+.pdf-text-layer { position: absolute; inset: 0; overflow: hidden; line-height: 1; user-select: text; -webkit-user-select: text; z-index: 3; }
+.pdf-text-layer span { position: absolute; white-space: pre; color: transparent; cursor: text; transform-origin: 0 0; }
+.pdf-text-layer span::selection { background: rgba(36, 87, 197, .32); color: transparent; }
+.pdf-sel-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; background: #f4f7fc; border: 1px solid #c9dafc; border-radius: 6px; font-size: 12.5px; }
+.pdf-sel-bar > span { flex: 1; min-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdf-sel-acts { display: flex; gap: 6px; flex: none; }
+.pdf-sel-acts button { font-size: 12px; padding: 3px 9px; }
+
+dialog#journalDlg, dialog#identityDlg, dialog#docxDlg { max-width: 580px; max-height: 90vh; overflow: auto; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }

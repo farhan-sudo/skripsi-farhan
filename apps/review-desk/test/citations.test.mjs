@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import {
-  insertSnippet, addPassage, approvePassage, bankPassages, libraryRows, citedKeys, parseMendeleyBib, sha256Hex, matches,
+  insertSnippet, addPassage, savePdfPassage, approvePassage, bankPassages, libraryRows, citedKeys, parseMendeleyBib, sha256Hex, matches,
 } from "../lib/citations.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -137,4 +137,32 @@ test("sentences, passage use and the unverified mark", async () => {
     c: { passages: [{ quote: "", status: "belum_diverifikasi", paraphrase: { reviewed: false } }] },
   } };
   assert.deepEqual([...verifiedKeys(bank)], ["a"]);
+});
+
+test("savePdfPassage adds and replaces PDF-selected quotations with locator", () => {
+  const added = savePdfPassage(EMPTY_BANK, {
+    key,
+    page: "3",
+    quote: "A PV cell converts sunlight directly into electricity.",
+    rec: csl[0],
+    pdf: { root: "referensi", path: "sample.pdf", page: 3 },
+  });
+  assert.equal(added.duplicate, false);
+  const parsed = JSON.parse(added.text);
+  assert.equal(parsed.sources[key].passages[0].pdf.page, 3);
+  assert.equal(parsed.sources[key].passages[0].origin, "selected-in-pdf");
+
+  const replaced = savePdfPassage(added.text, {
+    key,
+    page: "4",
+    quote: "Updated verbatim quote from page four.",
+    rec: csl[0],
+    pdf: { root: "referensi", path: "sample.pdf", page: 4 },
+    replaceId: added.id,
+  });
+  assert.equal(replaced.updated, true);
+  const parsed2 = JSON.parse(replaced.text);
+  assert.equal(parsed2.sources[key].passages.length, 1);
+  assert.equal(parsed2.sources[key].passages[0].page, "4");
+  assert.equal(parsed2.sources[key].passages[0].quote, "Updated verbatim quote from page four.");
 });
